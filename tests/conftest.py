@@ -1,0 +1,7 @@
+import pytest
+
+
+@pytest.fixture
+def sample_data():
+    """Sample fixture for testing."""
+    return {"key": "value"}

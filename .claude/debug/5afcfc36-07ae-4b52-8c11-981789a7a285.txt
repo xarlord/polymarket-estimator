@@ -1,0 +1,57 @@
+2026-01-04T14:41:40.097Z [DEBUG] [SLOW OPERATION DETECTED] fs.existsSync (7.4ms)
+2026-01-04T14:41:40.169Z [DEBUG] [SLOW OPERATION DETECTED] fs.readFileSync (25.4ms)
+2026-01-04T14:41:40.270Z [DEBUG] [LSP MANAGER] initializeLspServerManager() called
+2026-01-04T14:41:40.270Z [DEBUG] [LSP MANAGER] Created manager instance, state=pending
+2026-01-04T14:41:40.270Z [DEBUG] [LSP MANAGER] Starting async initialization (generation 1)
+2026-01-04T14:41:40.317Z [DEBUG] LSP server manager initialized successfully
+2026-01-04T14:41:40.318Z [DEBUG] LSP notification handlers registered successfully for all 0 server(s)
+2026-01-04T14:41:40.319Z [DEBUG] Found 0 plugins (0 enabled, 0 disabled)
+2026-01-04T14:41:40.343Z [DEBUG] Loading skills from: managed=/etc/claude-code/.claude/skills, user=/data/data/com.termux/files/home/.claude/skills, project=[]
+2026-01-04T14:41:40.380Z [DEBUG] installed_plugins.json doesn't exist, returning empty V2 object
+2026-01-04T14:41:40.456Z [DEBUG] Creating shell snapshot for bash (/data/data/com.termux/files/usr/bin/bash)
+2026-01-04T14:41:40.458Z [DEBUG] Looking for shell config file: /data/data/com.termux/files/home/.bashrc
+2026-01-04T14:41:40.458Z [DEBUG] Shell config file not found: /data/data/com.termux/files/home/.bashrc, creating snapshot with Claude Code defaults only
+2026-01-04T14:41:40.458Z [DEBUG] Snapshots directory: /data/data/com.termux/files/home/.claude/shell-snapshots
+2026-01-04T14:41:40.462Z [DEBUG] Creating snapshot at: /data/data/com.termux/files/home/.claude/shell-snapshots/snapshot-bash-1767537700458-7vxdkx.sh
+2026-01-04T14:41:40.462Z [DEBUG] Shell binary exists: true
+2026-01-04T14:41:40.462Z [DEBUG] Execution timeout: 10000ms
+2026-01-04T14:41:40.490Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude/todos/5afcfc36-07ae-4b52-8c11-981789a7a285-agent-5afcfc36-07ae-4b52-8c11-981789a7a285.json.tmp.13547.1767537700490
+2026-01-04T14:41:40.491Z [DEBUG] Temp file written successfully, size: 2 bytes
+2026-01-04T14:41:40.491Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude/todos/5afcfc36-07ae-4b52-8c11-981789a7a285-agent-5afcfc36-07ae-4b52-8c11-981789a7a285.json.tmp.13547.1767537700490 to /data/data/com.termux/files/home/.claude/todos/5afcfc36-07ae-4b52-8c11-981789a7a285-agent-5afcfc36-07ae-4b52-8c11-981789a7a285.json
+2026-01-04T14:41:40.491Z [DEBUG] File /data/data/com.termux/files/home/.claude/todos/5afcfc36-07ae-4b52-8c11-981789a7a285-agent-5afcfc36-07ae-4b52-8c11-981789a7a285.json written atomically
+2026-01-04T14:41:40.531Z [DEBUG] getPluginSkills: Processing 0 enabled plugins
+2026-01-04T14:41:40.532Z [DEBUG] Total plugin skills loaded: 0
+2026-01-04T14:41:40.532Z [DEBUG] Total plugin commands loaded: 0
+2026-01-04T14:41:40.532Z [DEBUG] Registered 0 hooks from 0 plugins
+2026-01-04T14:41:40.566Z [DEBUG] Loaded 0 unique skills (managed: 0, user: 0, project: 0, legacy commands: 0)
+2026-01-04T14:41:40.570Z [DEBUG] getSkills returning: 0 skill dir commands, 0 plugin skills
+2026-01-04T14:41:40.574Z [DEBUG] Total plugin agents loaded: 0
+2026-01-04T14:41:40.634Z [DEBUG] Git remote URL: null
+2026-01-04T14:41:40.634Z [DEBUG] No git remote URL found
+2026-01-04T14:41:40.634Z [DEBUG] Not in a GitHub repository, skipping path mapping update
+2026-01-04T14:41:40.644Z [DEBUG] Shell snapshot created successfully (519 bytes)
+2026-01-04T14:41:40.977Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.13547.1767537700977
+2026-01-04T14:41:40.977Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T14:41:40.978Z [DEBUG] Temp file written successfully, size: 52439 bytes
+2026-01-04T14:41:40.978Z [DEBUG] Applied original permissions to temp file
+2026-01-04T14:41:40.978Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.13547.1767537700977 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T14:41:40.979Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T14:41:41.029Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.13547.1767537701029
+2026-01-04T14:41:41.029Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T14:41:41.031Z [DEBUG] Temp file written successfully, size: 52439 bytes
+2026-01-04T14:41:41.031Z [DEBUG] Applied original permissions to temp file
+2026-01-04T14:41:41.031Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.13547.1767537701029 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T14:41:41.031Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T14:42:07.738Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.13547.1767537727738
+2026-01-04T14:42:07.739Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T14:42:07.743Z [DEBUG] Temp file written successfully, size: 52439 bytes
+2026-01-04T14:42:07.743Z [DEBUG] Applied original permissions to temp file
+2026-01-04T14:42:07.743Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.13547.1767537727738 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T14:42:07.744Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T14:42:07.751Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.13547.1767537727751
+2026-01-04T14:42:07.752Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T14:42:07.754Z [DEBUG] Temp file written successfully, size: 52409 bytes
+2026-01-04T14:42:07.754Z [DEBUG] Applied original permissions to temp file
+2026-01-04T14:42:07.754Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.13547.1767537727751 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T14:42:07.755Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T14:43:17.920Z [DEBUG] Skipping SessionEnd:other hook execution - workspace trust not accepted

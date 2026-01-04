@@ -1,0 +1,756 @@
+2026-01-04T15:29:42.061Z [DEBUG] Watching for changes in setting files /data/data/com.termux/files/home/.claude, /data/data/com.termux/files/home/.claude...
+2026-01-04T15:29:42.118Z [DEBUG] [LSP MANAGER] initializeLspServerManager() called
+2026-01-04T15:29:42.118Z [DEBUG] [LSP MANAGER] Created manager instance, state=pending
+2026-01-04T15:29:42.118Z [DEBUG] [LSP MANAGER] Starting async initialization (generation 1)
+2026-01-04T15:29:42.129Z [DEBUG] LSP server manager initialized successfully
+2026-01-04T15:29:42.130Z [DEBUG] LSP notification handlers registered successfully for all 0 server(s)
+2026-01-04T15:29:42.131Z [DEBUG] Found 0 plugins (0 enabled, 0 disabled)
+2026-01-04T15:29:42.140Z [DEBUG] Stats cache does not exist, returning empty cache
+2026-01-04T15:29:42.140Z [DEBUG] Stats cache empty, processing all historical data in background
+2026-01-04T15:29:42.144Z [DEBUG] Plugin autoupdate: skipped (auto-updater disabled)
+2026-01-04T15:29:42.155Z [DEBUG] Loading skills from: managed=/etc/claude-code/.claude/skills, user=/data/data/com.termux/files/home/.claude/skills, project=[]
+2026-01-04T15:29:42.181Z [DEBUG] installed_plugins.json doesn't exist, returning empty V2 object
+2026-01-04T15:29:42.279Z [DEBUG] Creating shell snapshot for bash (/data/data/com.termux/files/usr/bin/bash)
+2026-01-04T15:29:42.279Z [DEBUG] Looking for shell config file: /data/data/com.termux/files/home/.bashrc
+2026-01-04T15:29:42.280Z [DEBUG] Shell config file not found: /data/data/com.termux/files/home/.bashrc, creating snapshot with Claude Code defaults only
+2026-01-04T15:29:42.280Z [DEBUG] Snapshots directory: /data/data/com.termux/files/home/.claude/shell-snapshots
+2026-01-04T15:29:42.284Z [DEBUG] Creating snapshot at: /data/data/com.termux/files/home/.claude/shell-snapshots/snapshot-bash-1767540582280-3t435g.sh
+2026-01-04T15:29:42.284Z [DEBUG] Shell binary exists: true
+2026-01-04T15:29:42.284Z [DEBUG] Execution timeout: 10000ms
+2026-01-04T15:29:42.320Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767540582320
+2026-01-04T15:29:42.322Z [DEBUG] Temp file written successfully, size: 2 bytes
+2026-01-04T15:29:42.322Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767540582320 to /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json
+2026-01-04T15:29:42.322Z [DEBUG] File /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json written atomically
+2026-01-04T15:29:42.334Z [DEBUG] getPluginSkills: Processing 0 enabled plugins
+2026-01-04T15:29:42.334Z [DEBUG] Total plugin skills loaded: 0
+2026-01-04T15:29:42.334Z [DEBUG] Total plugin commands loaded: 0
+2026-01-04T15:29:42.334Z [DEBUG] Registered 0 hooks from 0 plugins
+2026-01-04T15:29:42.339Z [DEBUG] Total plugin agents loaded: 0
+2026-01-04T15:29:42.339Z [DEBUG] Loaded 0 unique skills (managed: 0, user: 0, project: 0, legacy commands: 0)
+2026-01-04T15:29:42.339Z [DEBUG] getSkills returning: 0 skill dir commands, 0 plugin skills
+2026-01-04T15:29:42.384Z [DEBUG] Git remote URL: null
+2026-01-04T15:29:42.384Z [DEBUG] No git remote URL found
+2026-01-04T15:29:42.384Z [DEBUG] Not in a GitHub repository, skipping path mapping update
+2026-01-04T15:29:42.404Z [DEBUG] Shell snapshot created successfully (519 bytes)
+2026-01-04T15:29:42.553Z [DEBUG] Unknown platform detected, using default paths
+2026-01-04T15:29:45.267Z [DEBUG] Unknown platform detected, using default paths
+2026-01-04T15:29:45.399Z [DEBUG] Initialized versioned plugins system with 0 plugins
+2026-01-04T15:29:45.408Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540585408
+2026-01-04T15:29:45.408Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:29:45.412Z [DEBUG] Temp file written successfully, size: 54055 bytes
+2026-01-04T15:29:45.412Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:29:45.412Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540585408 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:29:45.412Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:29:45.435Z [DEBUG] Skipping SessionStart:startup hook execution - workspace trust not accepted
+2026-01-04T15:29:45.455Z [DEBUG] Skipping SubagentStart:Explore hook execution - workspace trust not accepted
+2026-01-04T15:29:45.485Z [DEBUG] Skipping SubagentStart:Plan hook execution - workspace trust not accepted
+2026-01-04T15:29:45.674Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540585674
+2026-01-04T15:29:45.674Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:29:45.678Z [DEBUG] Temp file written successfully, size: 53979 bytes
+2026-01-04T15:29:45.678Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:29:45.678Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540585674 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:29:45.679Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:29:45.732Z [DEBUG] Official marketplace auto-install skipped: already_attempted
+2026-01-04T15:29:45.733Z [DEBUG] performStartupChecks called
+2026-01-04T15:29:45.734Z [DEBUG] Trust not accepted for current directory - skipping plugin installations
+2026-01-04T15:29:45.757Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540585757
+2026-01-04T15:29:45.757Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:29:45.760Z [DEBUG] Temp file written successfully, size: 54055 bytes
+2026-01-04T15:29:45.760Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:29:45.760Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540585757 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:29:45.760Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:29:45.764Z [DEBUG] Loaded plugins - Enabled: 0, Disabled: 0, Commands: 0, Agents: 0, Errors: 0
+2026-01-04T15:29:45.781Z [DEBUG] Summarizing all 7 messages (~0 tokens)
+2026-01-04T15:29:45.858Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540585858
+2026-01-04T15:29:45.858Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:29:45.860Z [DEBUG] Temp file written successfully, size: 54055 bytes
+2026-01-04T15:29:45.860Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:29:45.860Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540585858 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:29:45.860Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:29:46.213Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:29:48.608Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:29:48.624Z [DEBUG] Summarizing all 11 messages (~0 tokens)
+2026-01-04T15:29:48.740Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:29:48.789Z [DEBUG] Skipping SubagentStop hook execution - workspace trust not accepted
+2026-01-04T15:29:49.830Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:29:49.935Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:29:50.340Z [DEBUG] Skipping SubagentStop hook execution - workspace trust not accepted
+2026-01-04T15:29:57.708Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:29:57.708Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:29:57.709Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:29:57.709Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:29:57.736Z [DEBUG] Skipping UserPromptSubmit hook execution - workspace trust not accepted
+2026-01-04T15:29:57.738Z [DEBUG] FileHistory: Added snapshot for 79c93fd9-52f9-42a2-a1db-2c30f2326434, tracking 0 files
+2026-01-04T15:29:57.804Z [DEBUG] Total plugin output styles loaded: 0
+2026-01-04T15:29:57.823Z [DEBUG] Skills and commands included in Skill tool:
+2026-01-04T15:29:59.672Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:30:01.451Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:30:01.534Z [DEBUG] Skipping Stop hook execution - workspace trust not accepted
+2026-01-04T15:30:01.602Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540601602
+2026-01-04T15:30:01.602Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:30:01.606Z [DEBUG] Temp file written successfully, size: 54092 bytes
+2026-01-04T15:30:01.606Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:30:01.606Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540601602 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:30:01.606Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:30:01.618Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540601618
+2026-01-04T15:30:01.618Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:30:01.620Z [DEBUG] Temp file written successfully, size: 54112 bytes
+2026-01-04T15:30:01.620Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:30:01.620Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540601618 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:30:01.620Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:31:01.643Z [DEBUG] Skipping Notification:idle_prompt hook execution - workspace trust not accepted
+2026-01-04T15:32:12.348Z [DEBUG] Metadata string for init:
+2026-01-04T15:32:12.349Z [DEBUG] <command-message>init</command-message>
+<command-name>/init</command-name>
+2026-01-04T15:32:12.349Z [DEBUG] command-message tags in metadata: 1
+2026-01-04T15:32:12.381Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:32:12.382Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:32:12.382Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:32:12.382Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:32:12.395Z [DEBUG] processPromptSlashCommand creating 3 messages for init
+2026-01-04T15:32:12.395Z [DEBUG] Message 1: <command-message>init</command-message>
+<command-name>/init</command-name>
+2026-01-04T15:32:12.395Z [DEBUG] Message 2 [META]: [{"type":"text","text":"Please analyze this codebase and create a CLAUDE.md file, which will be given to future instances of Claude Code to operate in this repository.\n\nWhat to add:\n1. Commands tha
+2026-01-04T15:32:12.395Z [DEBUG] Message 3: [ATTACHMENT]
+2026-01-04T15:32:12.397Z [DEBUG] Skipping UserPromptSubmit hook execution - workspace trust not accepted
+2026-01-04T15:32:12.452Z [DEBUG] FileHistory: Making snapshot for message 7a25f1e3-574e-4467-9c49-a47011bf379c
+2026-01-04T15:32:12.453Z [DEBUG] FileHistory: Added snapshot for 7a25f1e3-574e-4467-9c49-a47011bf379c, tracking 0 files
+2026-01-04T15:32:12.458Z [DEBUG] UserCommandMessage rendering: "init" (args: "none")
+2026-01-04T15:32:12.458Z [DEBUG] isSkillFormat: false
+2026-01-04T15:32:12.871Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:32:34.937Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:34.963Z [DEBUG] executePreToolHooks called for tool: Task
+2026-01-04T15:32:34.964Z [DEBUG] Skipping PreToolUse:Task hook execution - workspace trust not accepted
+2026-01-04T15:32:35.070Z [DEBUG] Skipping SubagentStart:Explore hook execution - workspace trust not accepted
+2026-01-04T15:32:39.149Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:39.268Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:32:39.269Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:39.370Z [DEBUG] tree-sitter: WASM files not found
+2026-01-04T15:32:39.474Z [DEBUG] No session environment scripts found
+2026-01-04T15:32:39.542Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:41.586Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:42.663Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:42.721Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:32:42.722Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:43.588Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:45.249Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:45.953Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:46.015Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:32:46.015Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:46.162Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:48.435Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:49.395Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:49.499Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:32:49.499Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:49.629Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:51.594Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:52.131Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:52.229Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:32:52.230Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:52.337Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:54.238Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:57.794Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:32:57.880Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:32:57.881Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:58.114Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:32:59.758Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:33:28.711Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:33:28.820Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:33:28.821Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:33:29.014Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:33:31.195Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:33:34.274Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:33:56.602Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:33:56.671Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:33:56.672Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:33:57.122Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:34:00.015Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:34:15.464Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:34:15.585Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:34:15.589Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:34:16.264Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:34:18.582Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:34:22.871Z [DEBUG] UserCommandMessage rendering: "init" (args: "none")
+2026-01-04T15:34:22.871Z [DEBUG] isSkillFormat: false
+2026-01-04T15:34:23.002Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540863002
+2026-01-04T15:34:23.002Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:34:23.004Z [DEBUG] Temp file written successfully, size: 54036 bytes
+2026-01-04T15:34:23.004Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:34:23.004Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540863002 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:34:23.005Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:34:23.015Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540863015
+2026-01-04T15:34:23.015Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:34:23.017Z [DEBUG] Temp file written successfully, size: 54112 bytes
+2026-01-04T15:34:23.018Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:34:23.018Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540863015 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:34:23.018Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:34:30.881Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:34:31.023Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:34:31.024Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:34:31.148Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:34:33.301Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:34:36.397Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:34:36.514Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:34:36.515Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:34:36.567Z [DEBUG] Permission suggestions for Bash: [
+  {
+    "type": "addRules",
+    "rules": [
+      {
+        "toolName": "Read",
+        "ruleContent": "//data/data/com.termux/files/**"
+      }
+    ],
+    "behavior": "allow",
+    "destination": "session"
+  }
+]
+2026-01-04T15:34:36.581Z [DEBUG] executePermissionRequestHooks called for tool: Bash
+2026-01-04T15:34:36.582Z [DEBUG] Skipping PermissionRequest:Bash hook execution - workspace trust not accepted
+2026-01-04T15:34:45.332Z [DEBUG] BigQuery metrics export: trust not established, skipping
+2026-01-04T15:34:56.278Z [DEBUG] UserCommandMessage rendering: "init" (args: "none")
+2026-01-04T15:34:56.278Z [DEBUG] isSkillFormat: false
+2026-01-04T15:34:56.306Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540896306
+2026-01-04T15:34:56.306Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:34:56.309Z [DEBUG] Temp file written successfully, size: 54036 bytes
+2026-01-04T15:34:56.309Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:34:56.310Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540896306 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:34:56.310Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:34:56.323Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540896323
+2026-01-04T15:34:56.323Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:34:56.324Z [DEBUG] Temp file written successfully, size: 54112 bytes
+2026-01-04T15:34:56.325Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:34:56.325Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767540896323 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:34:56.325Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:35:02.330Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:35:10.635Z [DEBUG] Applying permission update: Adding 1 allow rule(s) to destination 'session': ["Read(//data/data/com.termux/files/**)"]
+2026-01-04T15:35:10.738Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:35:11.219Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:35:16.628Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:35:16.738Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:35:16.739Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:35:17.645Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:35:19.223Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:35:23.947Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:35:27.633Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:35:27.742Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:35:27.744Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:35:27.862Z [DEBUG] Permission suggestions for Bash: [
+  {
+    "type": "addRules",
+    "rules": [
+      {
+        "toolName": "Read",
+        "ruleContent": "//storage/emulated/0/**"
+      }
+    ],
+    "behavior": "allow",
+    "destination": "session"
+  }
+]
+2026-01-04T15:35:27.893Z [DEBUG] executePermissionRequestHooks called for tool: Bash
+2026-01-04T15:35:27.894Z [DEBUG] Skipping PermissionRequest:Bash hook execution - workspace trust not accepted
+2026-01-04T15:35:33.906Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:35:36.345Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:35:36.687Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:35:38.584Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:35:41.379Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:35:41.436Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:35:41.437Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:35:41.506Z [DEBUG] Permission suggestions for Bash: [
+  {
+    "type": "addRules",
+    "rules": [
+      {
+        "toolName": "Read",
+        "ruleContent": "//storage/emulated/0/**"
+      }
+    ],
+    "behavior": "allow",
+    "destination": "session"
+  }
+]
+2026-01-04T15:35:41.534Z [DEBUG] executePermissionRequestHooks called for tool: Bash
+2026-01-04T15:35:41.535Z [DEBUG] Skipping PermissionRequest:Bash hook execution - workspace trust not accepted
+2026-01-04T15:35:47.546Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:36:24.842Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:36:25.041Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:36:27.432Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:36:31.033Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:36:31.147Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:36:31.148Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:36:31.266Z [DEBUG] Permission suggestions for Bash: [
+  {
+    "type": "addRules",
+    "rules": [
+      {
+        "toolName": "Read",
+        "ruleContent": "//storage/emulated/0/Documents/**"
+      }
+    ],
+    "behavior": "allow",
+    "destination": "session"
+  }
+]
+2026-01-04T15:36:31.293Z [DEBUG] executePermissionRequestHooks called for tool: Bash
+2026-01-04T15:36:31.294Z [DEBUG] Skipping PermissionRequest:Bash hook execution - workspace trust not accepted
+2026-01-04T15:36:33.853Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:36:34.231Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:36:35.953Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:36:39.160Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:36:39.264Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:36:39.265Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:36:39.361Z [DEBUG] Permission suggestions for Bash: [
+  {
+    "type": "addRules",
+    "rules": [
+      {
+        "toolName": "Read",
+        "ruleContent": "//storage/emulated/0/Download/**"
+      }
+    ],
+    "behavior": "allow",
+    "destination": "session"
+  }
+]
+2026-01-04T15:36:39.393Z [DEBUG] executePermissionRequestHooks called for tool: Bash
+2026-01-04T15:36:39.394Z [DEBUG] Skipping PermissionRequest:Bash hook execution - workspace trust not accepted
+2026-01-04T15:36:45.091Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:36:45.426Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:36:47.957Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:36:51.114Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:36:51.259Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:36:51.260Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:36:51.483Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:36:53.201Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:36:56.197Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:36:56.303Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:36:56.304Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:36:56.584Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:36:58.793Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:37:01.519Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:37:01.669Z [DEBUG] executePreToolHooks called for tool: Read
+2026-01-04T15:37:01.670Z [DEBUG] Skipping PreToolUse:Read hook execution - workspace trust not accepted
+2026-01-04T15:37:03.530Z [DEBUG] Skipping PostToolUse:Read hook execution - workspace trust not accepted
+2026-01-04T15:37:41.451Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:37:51.418Z [DEBUG] Skipping SubagentStop hook execution - workspace trust not accepted
+2026-01-04T15:37:51.428Z [DEBUG] Skipping PostToolUse:Task hook execution - workspace trust not accepted
+2026-01-04T15:37:51.480Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:37:51.480Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:37:51.480Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:37:51.480Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:37:55.434Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:37:56.701Z [DEBUG] Skipping Stop hook execution - workspace trust not accepted
+2026-01-04T15:37:56.781Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767541076781
+2026-01-04T15:37:56.781Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:37:56.785Z [DEBUG] Temp file written successfully, size: 54141 bytes
+2026-01-04T15:37:56.785Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:37:56.785Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767541076781 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:37:56.785Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:37:56.796Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767541076796
+2026-01-04T15:37:56.796Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:37:56.798Z [DEBUG] Temp file written successfully, size: 54169 bytes
+2026-01-04T15:37:56.798Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:37:56.798Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767541076796 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:37:56.798Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:39:45.332Z [DEBUG] BigQuery metrics export: trust not established, skipping
+2026-01-04T15:49:56.313Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:49:56.313Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:49:56.313Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:49:56.313Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:49:56.327Z [DEBUG] Skipping UserPromptSubmit hook execution - workspace trust not accepted
+2026-01-04T15:49:56.330Z [DEBUG] FileHistory: Making snapshot for message 4a6a7b74-f92b-454d-aa64-ffff775567be
+2026-01-04T15:49:56.331Z [DEBUG] FileHistory: Added snapshot for 4a6a7b74-f92b-454d-aa64-ffff775567be, tracking 0 files
+2026-01-04T15:49:58.261Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:50:03.185Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:50:03.246Z [DEBUG] executePreToolHooks called for tool: AskUserQuestion
+2026-01-04T15:50:03.247Z [DEBUG] Skipping PreToolUse:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:50:03.281Z [DEBUG] executePermissionRequestHooks called for tool: AskUserQuestion
+2026-01-04T15:50:03.282Z [DEBUG] Skipping PermissionRequest:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:50:09.297Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:50:23.913Z [DEBUG] Skipping PostToolUse:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:50:23.947Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:50:23.947Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:50:23.947Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:50:23.947Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:50:24.399Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:50:37.106Z [DEBUG] BigQuery metrics export: trust not established, skipping
+2026-01-04T15:50:40.151Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:50:40.206Z [DEBUG] executePreToolHooks called for tool: AskUserQuestion
+2026-01-04T15:50:40.207Z [DEBUG] Skipping PreToolUse:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:50:40.240Z [DEBUG] executePermissionRequestHooks called for tool: AskUserQuestion
+2026-01-04T15:50:40.241Z [DEBUG] Skipping PermissionRequest:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:50:46.254Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:51:01.757Z [DEBUG] Skipping PostToolUse:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:51:01.799Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:51:01.799Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:51:01.799Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:51:01.799Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:51:02.164Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:51:05.515Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:51:05.576Z [DEBUG] Skipping Stop hook execution - workspace trust not accepted
+2026-01-04T15:51:05.634Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767541865634
+2026-01-04T15:51:05.634Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:51:05.636Z [DEBUG] Temp file written successfully, size: 54200 bytes
+2026-01-04T15:51:05.636Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:51:05.636Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767541865634 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:51:05.636Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:51:05.647Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude.json.tmp.25685.1767541865647
+2026-01-04T15:51:05.647Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:51:05.649Z [DEBUG] Temp file written successfully, size: 54234 bytes
+2026-01-04T15:51:05.649Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:51:05.649Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude.json.tmp.25685.1767541865647 to /data/data/com.termux/files/home/.claude.json
+2026-01-04T15:51:05.649Z [DEBUG] File /data/data/com.termux/files/home/.claude.json written atomically
+2026-01-04T15:52:47.948Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:52:47.948Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:52:47.948Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:52:47.948Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:52:47.971Z [DEBUG] Skipping UserPromptSubmit hook execution - workspace trust not accepted
+2026-01-04T15:52:47.972Z [DEBUG] FileHistory: Making snapshot for message 4e4beb2e-2a8f-4a3c-86b3-e55b51a11d0b
+2026-01-04T15:52:47.972Z [DEBUG] FileHistory: Added snapshot for 4e4beb2e-2a8f-4a3c-86b3-e55b51a11d0b, tracking 0 files
+2026-01-04T15:52:50.471Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:52:59.957Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:52:59.998Z [DEBUG] executePreToolHooks called for tool: AskUserQuestion
+2026-01-04T15:52:59.999Z [DEBUG] Skipping PreToolUse:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:53:00.060Z [DEBUG] executePermissionRequestHooks called for tool: AskUserQuestion
+2026-01-04T15:53:00.062Z [DEBUG] Skipping PermissionRequest:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:53:06.074Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:54:45.119Z [DEBUG] Skipping PostToolUse:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:54:45.166Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:54:45.166Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:54:45.166Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:54:45.166Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:54:45.584Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:54:53.650Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:54:53.684Z [DEBUG] executePreToolHooks called for tool: TodoWrite
+2026-01-04T15:54:53.685Z [DEBUG] Skipping PreToolUse:TodoWrite hook execution - workspace trust not accepted
+2026-01-04T15:54:53.706Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767542093706
+2026-01-04T15:54:53.706Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:54:53.711Z [DEBUG] Temp file written successfully, size: 794 bytes
+2026-01-04T15:54:53.711Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:54:53.711Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767542093706 to /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json
+2026-01-04T15:54:53.712Z [DEBUG] File /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json written atomically
+2026-01-04T15:54:53.720Z [DEBUG] Skipping PostToolUse:TodoWrite hook execution - workspace trust not accepted
+2026-01-04T15:54:53.750Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:54:53.750Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:54:53.750Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:54:53.750Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:54:56.752Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:54:56.802Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:54:56.802Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:54:57.904Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:54:57.920Z [DEBUG] Permission suggestions for Bash: [
+  {
+    "type": "addRules",
+    "rules": [
+      {
+        "toolName": "Bash",
+        "ruleContent": "mkdir:*"
+      }
+    ],
+    "behavior": "allow",
+    "destination": "localSettings"
+  }
+]
+2026-01-04T15:54:57.946Z [DEBUG] executePermissionRequestHooks called for tool: Bash
+2026-01-04T15:54:57.947Z [DEBUG] Skipping PermissionRequest:Bash hook execution - workspace trust not accepted
+2026-01-04T15:55:03.958Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:55:07.663Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:55:07.695Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:55:07.695Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:55:07.696Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:55:07.696Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:55:07.950Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:55:09.789Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:55:13.110Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:55:13.172Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:55:13.173Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:55:15.431Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:55:15.447Z [DEBUG] Permission suggestions for Bash: [
+  {
+    "type": "addRules",
+    "rules": [
+      {
+        "toolName": "Bash",
+        "ruleContent": "touch:*"
+      }
+    ],
+    "behavior": "allow",
+    "destination": "localSettings"
+  }
+]
+2026-01-04T15:55:15.471Z [DEBUG] executePermissionRequestHooks called for tool: Bash
+2026-01-04T15:55:15.471Z [DEBUG] Skipping PermissionRequest:Bash hook execution - workspace trust not accepted
+2026-01-04T15:55:21.482Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:55:24.169Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:55:24.203Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:55:24.203Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:55:24.203Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:55:24.203Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:55:24.486Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:55:26.548Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:55:30.427Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:55:30.484Z [DEBUG] executePreToolHooks called for tool: TodoWrite
+2026-01-04T15:55:30.486Z [DEBUG] Skipping PreToolUse:TodoWrite hook execution - workspace trust not accepted
+2026-01-04T15:55:30.512Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767542130512
+2026-01-04T15:55:30.512Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:55:30.515Z [DEBUG] Temp file written successfully, size: 796 bytes
+2026-01-04T15:55:30.515Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:55:30.515Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767542130512 to /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json
+2026-01-04T15:55:30.516Z [DEBUG] File /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json written atomically
+2026-01-04T15:55:30.523Z [DEBUG] Skipping PostToolUse:TodoWrite hook execution - workspace trust not accepted
+2026-01-04T15:55:30.561Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:55:30.561Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:55:30.561Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:55:30.561Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:55:37.106Z [DEBUG] BigQuery metrics export: trust not established, skipping
+2026-01-04T15:55:40.707Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:55:40.750Z [DEBUG] executePreToolHooks called for tool: Write
+2026-01-04T15:55:40.751Z [DEBUG] Skipping PreToolUse:Write hook execution - workspace trust not accepted
+2026-01-04T15:55:40.785Z [DEBUG] Permission suggestions for Write: [
+  {
+    "type": "setMode",
+    "mode": "acceptEdits",
+    "destination": "session"
+  }
+]
+2026-01-04T15:55:40.850Z [DEBUG] executePermissionRequestHooks called for tool: Write
+2026-01-04T15:55:40.851Z [DEBUG] Skipping PermissionRequest:Write hook execution - workspace trust not accepted
+2026-01-04T15:55:46.855Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:56:13.562Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/pyproject.toml.tmp.25685.1767542173562
+2026-01-04T15:56:13.565Z [DEBUG] Temp file written successfully, size: 767 bytes
+2026-01-04T15:56:13.565Z [DEBUG] Renaming /data/data/com.termux/files/home/pyproject.toml.tmp.25685.1767542173562 to /data/data/com.termux/files/home/pyproject.toml
+2026-01-04T15:56:13.565Z [DEBUG] File /data/data/com.termux/files/home/pyproject.toml written atomically
+2026-01-04T15:56:13.624Z [DEBUG] [SLOW OPERATION DETECTED] fs.writeFileSync (46.3ms)
+2026-01-04T15:56:13.626Z [DEBUG] FileHistory: Tracked file modification for /data/data/com.termux/files/home/pyproject.toml
+2026-01-04T15:56:13.667Z [DEBUG] [lspRecommendation] Looking for LSP plugins for .toml
+2026-01-04T15:56:13.673Z [DEBUG] Skipping PostToolUse:Write hook execution - workspace trust not accepted
+2026-01-04T15:56:13.736Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:56:13.736Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:56:13.736Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:56:13.736Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:56:13.738Z [DEBUG] Ripgrep first use test: FAILED (mode=builtin, path=/data/data/com.termux/files/usr/lib/node_modules/@anthropic-ai/claude-code/vendor/ripgrep/arm64-android/rg)
+2026-01-04T15:56:14.036Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:56:22.751Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:56:22.807Z [DEBUG] executePreToolHooks called for tool: TodoWrite
+2026-01-04T15:56:22.808Z [DEBUG] Skipping PreToolUse:TodoWrite hook execution - workspace trust not accepted
+2026-01-04T15:56:22.826Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767542182826
+2026-01-04T15:56:22.826Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:56:22.830Z [DEBUG] Temp file written successfully, size: 798 bytes
+2026-01-04T15:56:22.830Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:56:22.830Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767542182826 to /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json
+2026-01-04T15:56:22.831Z [DEBUG] File /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json written atomically
+2026-01-04T15:56:22.839Z [DEBUG] Skipping PostToolUse:TodoWrite hook execution - workspace trust not accepted
+2026-01-04T15:56:22.865Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:56:22.865Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:56:22.865Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:56:22.865Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:56:29.389Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:56:29.443Z [DEBUG] executePreToolHooks called for tool: Write
+2026-01-04T15:56:29.443Z [DEBUG] Skipping PreToolUse:Write hook execution - workspace trust not accepted
+2026-01-04T15:56:29.471Z [DEBUG] Permission suggestions for Write: [
+  {
+    "type": "setMode",
+    "mode": "acceptEdits",
+    "destination": "session"
+  }
+]
+2026-01-04T15:56:29.485Z [DEBUG] Language not supported while highlighting code, falling back to markdown:
+2026-01-04T15:56:29.500Z [DEBUG] executePermissionRequestHooks called for tool: Write
+2026-01-04T15:56:29.502Z [DEBUG] Skipping PermissionRequest:Write hook execution - workspace trust not accepted
+2026-01-04T15:56:35.508Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:56:41.332Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.pylintrc.tmp.25685.1767542201332
+2026-01-04T15:56:41.335Z [DEBUG] Temp file written successfully, size: 345 bytes
+2026-01-04T15:56:41.335Z [DEBUG] Renaming /data/data/com.termux/files/home/.pylintrc.tmp.25685.1767542201332 to /data/data/com.termux/files/home/.pylintrc
+2026-01-04T15:56:41.336Z [DEBUG] File /data/data/com.termux/files/home/.pylintrc written atomically
+2026-01-04T15:56:41.340Z [DEBUG] FileHistory: Tracked file modification for /data/data/com.termux/files/home/.pylintrc
+2026-01-04T15:56:41.387Z [DEBUG] [lspRecommendation] No file extension found
+2026-01-04T15:56:41.388Z [DEBUG] Skipping PostToolUse:Write hook execution - workspace trust not accepted
+2026-01-04T15:56:41.393Z [DEBUG] Language not supported while highlighting code, falling back to markdown:
+2026-01-04T15:56:41.423Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:56:41.423Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:56:41.423Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:56:41.423Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:56:41.759Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:56:48.035Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:56:48.086Z [DEBUG] executePreToolHooks called for tool: TodoWrite
+2026-01-04T15:56:48.087Z [DEBUG] Skipping PreToolUse:TodoWrite hook execution - workspace trust not accepted
+2026-01-04T15:56:48.103Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767542208103
+2026-01-04T15:56:48.103Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:56:48.105Z [DEBUG] Temp file written successfully, size: 800 bytes
+2026-01-04T15:56:48.106Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:56:48.106Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767542208103 to /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json
+2026-01-04T15:56:48.106Z [DEBUG] File /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json written atomically
+2026-01-04T15:56:48.112Z [DEBUG] Skipping PostToolUse:TodoWrite hook execution - workspace trust not accepted
+2026-01-04T15:56:48.149Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:56:48.149Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:56:48.149Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:56:48.149Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:56:51.970Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:56:52.034Z [DEBUG] executePreToolHooks called for tool: Write
+2026-01-04T15:56:52.035Z [DEBUG] Skipping PreToolUse:Write hook execution - workspace trust not accepted
+2026-01-04T15:56:52.055Z [DEBUG] Permission suggestions for Write: [
+  {
+    "type": "setMode",
+    "mode": "acceptEdits",
+    "destination": "session"
+  }
+]
+2026-01-04T15:56:52.091Z [DEBUG] executePermissionRequestHooks called for tool: Write
+2026-01-04T15:56:52.091Z [DEBUG] Skipping PermissionRequest:Write hook execution - workspace trust not accepted
+2026-01-04T15:56:58.102Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:56:58.120Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/tests/conftest.py.tmp.25685.1767542218120
+2026-01-04T15:56:58.125Z [DEBUG] Temp file written successfully, size: 117 bytes
+2026-01-04T15:56:58.125Z [DEBUG] Renaming /data/data/com.termux/files/home/tests/conftest.py.tmp.25685.1767542218120 to /data/data/com.termux/files/home/tests/conftest.py
+2026-01-04T15:56:58.125Z [DEBUG] File /data/data/com.termux/files/home/tests/conftest.py written atomically
+2026-01-04T15:56:58.130Z [DEBUG] FileHistory: Tracked file modification for /data/data/com.termux/files/home/tests/conftest.py
+2026-01-04T15:56:58.180Z [DEBUG] [lspRecommendation] Looking for LSP plugins for .py
+2026-01-04T15:56:58.182Z [DEBUG] Skipping PostToolUse:Write hook execution - workspace trust not accepted
+2026-01-04T15:56:58.182Z [DEBUG] [binaryCheck] Unknown platform, defaulting to 'which'
+2026-01-04T15:56:58.249Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:56:58.249Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:56:58.249Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:56:58.249Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:56:58.250Z [DEBUG] [binaryCheck] Binary 'pyright-langserver' not found (exit code: 1)
+2026-01-04T15:56:58.250Z [DEBUG] [lspRecommendation] Skipping pyright-lsp@claude-plugins-official (binary 'pyright-langserver' not found)
+2026-01-04T15:56:58.553Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:57:08.791Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:57:08.842Z [DEBUG] executePreToolHooks called for tool: TodoWrite
+2026-01-04T15:57:08.843Z [DEBUG] Skipping PreToolUse:TodoWrite hook execution - workspace trust not accepted
+2026-01-04T15:57:08.860Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767542228860
+2026-01-04T15:57:08.860Z [DEBUG] Preserving file permissions: 100600
+2026-01-04T15:57:08.860Z [DEBUG] Temp file written successfully, size: 802 bytes
+2026-01-04T15:57:08.860Z [DEBUG] Applied original permissions to temp file
+2026-01-04T15:57:08.860Z [DEBUG] Renaming /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json.tmp.25685.1767542228860 to /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json
+2026-01-04T15:57:08.861Z [DEBUG] File /data/data/com.termux/files/home/.claude/todos/9f9898cb-7c8a-455d-a3d5-b0c61a434ed1-agent-9f9898cb-7c8a-455d-a3d5-b0c61a434ed1.json written atomically
+2026-01-04T15:57:08.869Z [DEBUG] Skipping PostToolUse:TodoWrite hook execution - workspace trust not accepted
+2026-01-04T15:57:08.905Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:57:08.905Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:57:08.905Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:57:08.905Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:57:17.765Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:57:17.821Z [DEBUG] executePreToolHooks called for tool: Write
+2026-01-04T15:57:17.821Z [DEBUG] Skipping PreToolUse:Write hook execution - workspace trust not accepted
+2026-01-04T15:57:17.844Z [DEBUG] Permission suggestions for Write: [
+  {
+    "type": "setMode",
+    "mode": "acceptEdits",
+    "destination": "session"
+  }
+]
+2026-01-04T15:57:17.861Z [DEBUG] Language not supported while highlighting code, falling back to markdown:
+2026-01-04T15:57:17.877Z [DEBUG] executePermissionRequestHooks called for tool: Write
+2026-01-04T15:57:17.878Z [DEBUG] Skipping PermissionRequest:Write hook execution - workspace trust not accepted
+2026-01-04T15:57:21.673Z [DEBUG] Writing to temp file: /data/data/com.termux/files/home/.gitignore.tmp.25685.1767542241673
+2026-01-04T15:57:21.674Z [DEBUG] Temp file written successfully, size: 554 bytes
+2026-01-04T15:57:21.674Z [DEBUG] Renaming /data/data/com.termux/files/home/.gitignore.tmp.25685.1767542241673 to /data/data/com.termux/files/home/.gitignore
+2026-01-04T15:57:21.674Z [DEBUG] File /data/data/com.termux/files/home/.gitignore written atomically
+2026-01-04T15:57:21.678Z [DEBUG] FileHistory: Tracked file modification for /data/data/com.termux/files/home/.gitignore
+2026-01-04T15:57:21.713Z [DEBUG] [lspRecommendation] No file extension found
+2026-01-04T15:57:21.714Z [DEBUG] Skipping PostToolUse:Write hook execution - workspace trust not accepted
+2026-01-04T15:57:21.723Z [DEBUG] Language not supported while highlighting code, falling back to markdown:
+2026-01-04T15:57:21.764Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:57:21.764Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:57:21.764Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:57:21.764Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:57:22.070Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:57:25.912Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:57:25.973Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:57:25.974Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:57:27.470Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:57:27.476Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:57:27.478Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:57:27.481Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:57:27.491Z [DEBUG] Permission suggestions for Bash: [
+  {
+    "type": "addRules",
+    "rules": [
+      {
+        "toolName": "Bash",
+        "ruleContent": "git init:*"
+      },
+      {
+        "toolName": "Bash",
+        "ruleContent": "git add:*"
+      },
+      {
+        "toolName": "Bash",
+        "ruleContent": "git commit:*"
+      }
+    ],
+    "behavior": "allow",
+    "destination": "localSettings"
+  }
+]
+2026-01-04T15:57:27.517Z [DEBUG] executePermissionRequestHooks called for tool: Bash
+2026-01-04T15:57:27.518Z [DEBUG] Skipping PermissionRequest:Bash hook execution - workspace trust not accepted
+2026-01-04T15:57:32.091Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:57:50.592Z [DEBUG] Skipping PostToolUseFailure:Bash hook execution - workspace trust not accepted
+2026-01-04T15:57:50.653Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:57:50.653Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:57:50.653Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:57:50.653Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:57:56.592Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:57:56.649Z [DEBUG] executePreToolHooks called for tool: AskUserQuestion
+2026-01-04T15:57:56.650Z [DEBUG] Skipping PreToolUse:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:57:56.679Z [DEBUG] executePermissionRequestHooks called for tool: AskUserQuestion
+2026-01-04T15:57:56.679Z [DEBUG] Skipping PermissionRequest:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:58:02.690Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:58:12.243Z [DEBUG] Skipping PostToolUse:AskUserQuestion hook execution - workspace trust not accepted
+2026-01-04T15:58:12.282Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:58:12.282Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:58:12.283Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:58:12.283Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:58:12.658Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:58:15.868Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:58:15.916Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:58:15.916Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:58:17.151Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:58:17.946Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:58:18.150Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:58:20.516Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:58:20.533Z [DEBUG] Permission suggestions for Bash: [
+  {
+    "type": "addRules",
+    "rules": [
+      {
+        "toolName": "Bash",
+        "ruleContent": "git config:*"
+      },
+      {
+        "toolName": "Bash",
+        "ruleContent": "git branch:*"
+      }
+    ],
+    "behavior": "allow",
+    "destination": "localSettings"
+  }
+]
+2026-01-04T15:58:20.554Z [DEBUG] executePermissionRequestHooks called for tool: Bash
+2026-01-04T15:58:20.554Z [DEBUG] Skipping PermissionRequest:Bash hook execution - workspace trust not accepted
+2026-01-04T15:58:26.565Z [DEBUG] Skipping Notification:permission_prompt hook execution - workspace trust not accepted
+2026-01-04T15:58:29.062Z [DEBUG] Skipping PostToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:58:29.098Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-04T15:58:29.098Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-04T15:58:29.098Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-04T15:58:29.098Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-04T15:58:29.335Z [DEBUG] AutoUpdaterWrapper: Installation type: npm-global
+2026-01-04T15:58:31.315Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:58:33.229Z [DEBUG] Stream started - received first chunk
+2026-01-04T15:58:33.293Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-04T15:58:33.294Z [DEBUG] Skipping PreToolUse:Bash hook execution - workspace trust not accepted
+2026-01-04T15:58:33.324Z [DEBUG] Permission suggestions for Bash: [
+  {
+    "type": "addRules",
+    "rules": [
+      {
+        "toolName": "Bash",
+        "ruleContent": "git add:*"
+      }
+    ],
+    "behavior": "allow",
+    "destination": "localSettings"
+  }
+]
+2026-01-04T15:58:33.345Z [DEBUG] executePermissionRequestHooks called for tool: Bash
+2026-01-04T15:58:33.346Z [DEBUG] Skipping PermissionRequest:Bash hook execution - workspace trust not accepted

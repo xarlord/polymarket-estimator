@@ -1,0 +1,32 @@
+[
+  {
+    "content": "Create project directory structure (src/, tests/, docs/)",
+    "status": "completed",
+    "activeForm": "Creating project directory structure"
+  },
+  {
+    "content": "Initialize pyproject.toml with project config",
+    "status": "completed",
+    "activeForm": "Initializing pyproject.toml"
+  },
+  {
+    "content": "Configure pylint (.pylintrc)",
+    "status": "completed",
+    "activeForm": "Configuring pylint"
+  },
+  {
+    "content": "Set up pytest configuration",
+    "status": "completed",
+    "activeForm": "Setting up pytest"
+  },
+  {
+    "content": "Initialize Git repository",
+    "status": "in_progress",
+    "activeForm": "Initializing Git repository"
+  },
+  {
+    "content": "Create initial SPEC.md",
+    "status": "pending",
+    "activeForm": "Creating SPEC.md"
+  }
+]
