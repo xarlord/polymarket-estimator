@@ -30,3 +30,9 @@ async def get_db() -> AsyncSession:
     """Get database session."""
     async with async_session_maker() as session:
         yield session
+
+
+async def init_db():
+    """Create all tables"""
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
