@@ -1,4 +1,5 @@
 import pytest
+from httpx import AsyncClient, ASGITransport
 from app.main import app
 from app.core.database import get_db
 
@@ -12,12 +13,10 @@ async def test_get_markets_empty(db_session):
     app.dependency_overrides[get_db] = override_get_db
 
     try:
-        from fastapi.testclient import TestClient
-        client = TestClient(app)
-        response = client.get("/api/markets")
-
-        assert response.status_code == 200
-        assert response.json() == []
+        async with AsyncClient(base_url="http://test", transport=ASGITransport(app=app)) as client:
+            response = await client.get("/api/markets")
+            assert response.status_code == 200
+            assert response.json() == []
     finally:
         app.dependency_overrides.clear()
 
@@ -41,13 +40,11 @@ async def test_get_markets_with_data(db_session):
     app.dependency_overrides[get_db] = override_get_db
 
     try:
-        from fastapi.testclient import TestClient
-        client = TestClient(app)
-        response = client.get("/api/markets")
-
-        assert response.status_code == 200
-        data = response.json()
-        assert len(data) == 1
-        assert data[0]["polymarket_id"] == "0x123"
+        async with AsyncClient(base_url="http://test", transport=ASGITransport(app=app)) as client:
+            response = await client.get("/api/markets")
+            assert response.status_code == 200
+            data = response.json()
+            assert len(data) == 1
+            assert data[0]["polymarket_id"] == "0x123"
     finally:
         app.dependency_overrides.clear()

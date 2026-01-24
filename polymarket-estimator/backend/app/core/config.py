@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import ConfigDict, Field, field_validator, ValidationInfo
+from pydantic import ConfigDict, Field, field_validator, model_validator, ValidationInfo
 from pydantic_settings import BaseSettings
 
 
@@ -39,7 +39,7 @@ class Settings(BaseSettings):
         default=False,
         description="Debug mode"
     )
-    environment: Literal["development", "staging", "production"] = Field(
+    environment: Literal["development", "staging", "production", "test"] = Field(
         default="development",
         description="Environment"
     )
@@ -129,13 +129,12 @@ class Settings(BaseSettings):
         """Parse CORS origins from comma-separated string."""
         return [origin.strip() for origin in v.split(",") if origin.strip()]
 
-    @field_validator("database_url")
-    @classmethod
-    def validate_database_url(cls, v: str, info: ValidationInfo) -> str:
+    @model_validator(mode="after")
+    def validate_database_url(self) -> "Settings":
         """Validate database URL based on environment."""
-        if info.data.get("environment") == "test":
-            return "sqlite+aiosqlite:///:memory:"
-        return v
+        if self.environment == "test":
+            self.database_url = "sqlite+aiosqlite:///:memory:"
+        return self
 
 
 @lru_cache
