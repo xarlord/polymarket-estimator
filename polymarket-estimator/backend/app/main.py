@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import get_settings
 from app.core.database import init_db
 from app.api.websocket import manager, websocket_endpoint
-from app.api.routes import markets
+from app.api.routes import markets, correlations
 
 settings = get_settings()
 
@@ -36,6 +36,7 @@ app.add_middleware(
 
 # Routes
 app.include_router(markets.router, prefix="/api", tags=["markets"])
+app.include_router(correlations.router)
 
 
 @app.get("/health")
