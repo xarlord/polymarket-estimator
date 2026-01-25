@@ -55,6 +55,9 @@ class Market(Base):
     signals: Mapped[List["Signal"]] = relationship(
         "Signal", back_populates="market", cascade="all, delete-orphan"
     )
+    momentum_snapshots: Mapped[List["MomentumSnapshot"]] = relationship(
+        "MomentumSnapshot", back_populates="market", cascade="all, delete-orphan"
+    )
 
 
 class OddsSnapshot(Base):

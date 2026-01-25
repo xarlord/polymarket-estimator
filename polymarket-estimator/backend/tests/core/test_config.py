@@ -25,8 +25,8 @@ class TestSettings:
 
     async def test_database_url_default(self):
         """Test default database URL."""
-        settings = Settings()
-        assert "postgresql+asyncpg://" in settings.database_url
+        settings = Settings(environment="development")
+        assert "sqlite+aiosqlite://" in settings.database_url
 
     async def test_database_url_staging_environment(self):
         """Test database URL in staging environment."""

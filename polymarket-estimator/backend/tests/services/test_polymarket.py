@@ -1,10 +1,10 @@
-"""Tests for Polymarket GraphQL client."""
+"""Tests for Polymarket REST client."""
 
 from datetime import datetime, timezone
 from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
-from httpx import Response, Request
+from httpx import Response
 from sqlalchemy import select
 
 from app.models import Market, OddsSnapshot, OrderBookSnapshot
@@ -15,43 +15,45 @@ from app.services.polymarket import PolymarketClient
 def mock_httpx_client():
     """Mock httpx async client."""
     with patch("app.services.polymarket.httpx.AsyncClient") as mock:
-        client = AsyncMock()
-        mock.return_value.__aenter__.return_value = client
+        # Create async context manager mock
+        mock_client = AsyncMock()
+        mock.return_value.__aenter__.return_value = mock_client
         mock.return_value.__aexit__.return_value = None
-        yield client
+        yield mock_client
 
 
 @pytest.fixture
-def polymarket_client(mock_httpx_client):
-    """Create Polymarket client with mocked HTTP client."""
+def polymarket_client():
+    """Create Polymarket client."""
     return PolymarketClient()
 
 
 @pytest.mark.asyncio
 async def test_get_markets_success(polymarket_client, mock_httpx_client):
     """Test successful market data fetch."""
-    # Mock GraphQL response
-    mock_response = Mock(spec=Response)
+    # Mock GET response for /events endpoint
+    mock_response = Mock()
     mock_response.status_code = 200
-    mock_response.json.return_value = {
-        "data": {
+    mock_response.json.return_value = [
+        {
+            "id": "event-1",
             "markets": [
                 {
-                    "id": "market-1",
+                    "slug": "market-1",
                     "question": "Will BTC reach $100k?",
                     "description": "Bitcoin price prediction",
                     "endDate": "2025-12-31T23:59:59Z",
-                    "outcomeType": "BINARY",
-                    "status": "ACTIVE",
-                    "volume": 1000000.0,
-                    "liquidity": 50000.0,
-                    "tokenPrice": 0.65,
+                    "active": True,
+                    "closed": False,
+                    "volumeNum": "1000000.0",
+                    "liquidityNum": "50000.0",
+                    "bestAsk": "0.65",
                 }
-            ]
+            ],
         }
-    }
+    ]
 
-    mock_httpx_client.post.return_value = mock_response
+    mock_httpx_client.get = AsyncMock(return_value=mock_response)
 
     # Execute
     markets = await polymarket_client.get_markets(limit=10)
@@ -61,17 +63,17 @@ async def test_get_markets_success(polymarket_client, mock_httpx_client):
     assert markets[0]["polymarket_id"] == "market-1"
     assert markets[0]["question"] == "Will BTC reach $100k?"
     assert markets[0]["token_price"] == 0.65
-    mock_httpx_client.post.assert_called_once()
+    mock_httpx_client.get.assert_called_once()
 
 
 @pytest.mark.asyncio
 async def test_get_markets_empty_response(polymarket_client, mock_httpx_client):
     """Test handling of empty market response."""
-    mock_response = Mock(spec=Response)
+    mock_response = Mock()
     mock_response.status_code = 200
-    mock_response.json.return_value = {"data": {"markets": []}}
+    mock_response.json.return_value = []
 
-    mock_httpx_client.post.return_value = mock_response
+    mock_httpx_client.get = AsyncMock(return_value=mock_response)
 
     # Execute
     markets = await polymarket_client.get_markets(limit=10)
@@ -83,7 +85,7 @@ async def test_get_markets_empty_response(polymarket_client, mock_httpx_client):
 @pytest.mark.asyncio
 async def test_get_markets_http_error(polymarket_client, mock_httpx_client):
     """Test handling of HTTP errors."""
-    mock_httpx_client.post.side_effect = Exception("Network error")
+    mock_httpx_client.get = AsyncMock(side_effect=Exception("Network error"))
 
     # Execute and verify exception
     with pytest.raises(Exception, match="Network error"):
@@ -93,25 +95,21 @@ async def test_get_markets_http_error(polymarket_client, mock_httpx_client):
 @pytest.mark.asyncio
 async def test_get_market_by_id_success(polymarket_client, mock_httpx_client):
     """Test fetching a specific market by ID."""
-    mock_response = Mock(spec=Response)
+    mock_response = Mock()
     mock_response.status_code = 200
     mock_response.json.return_value = {
-        "data": {
-            "market": {
-                "id": "market-1",
-                "question": "Will BTC reach $100k?",
-                "description": "Bitcoin price prediction",
-                "endDate": "2025-12-31T23:59:59Z",
-                "outcomeType": "BINARY",
-                "status": "ACTIVE",
-                "volume": 1000000.0,
-                "liquidity": 50000.0,
-                "tokenPrice": 0.65,
-            }
-        }
+        "slug": "market-1",
+        "question": "Will BTC reach $100k?",
+        "description": "Bitcoin price prediction",
+        "endDate": "2025-12-31T23:59:59Z",
+        "active": True,
+        "closed": False,
+        "volumeNum": "1000000.0",
+        "liquidityNum": "50000.0",
+        "bestAsk": "0.65",
     }
 
-    mock_httpx_client.post.return_value = mock_response
+    mock_httpx_client.get = AsyncMock(return_value=mock_response)
 
     # Execute
     market = await polymarket_client.get_market_by_id("market-1")
@@ -125,11 +123,10 @@ async def test_get_market_by_id_success(polymarket_client, mock_httpx_client):
 @pytest.mark.asyncio
 async def test_get_market_by_id_not_found(polymarket_client, mock_httpx_client):
     """Test handling of market not found."""
-    mock_response = Mock(spec=Response)
-    mock_response.status_code = 200
-    mock_response.json.return_value = {"data": {"market": None}}
+    mock_response = Mock()
+    mock_response.status_code = 404
 
-    mock_httpx_client.post.return_value = mock_response
+    mock_httpx_client.get = AsyncMock(return_value=mock_response)
 
     # Execute
     market = await polymarket_client.get_market_by_id("nonexistent")
@@ -139,48 +136,37 @@ async def test_get_market_by_id_not_found(polymarket_client, mock_httpx_client):
 
 
 @pytest.mark.asyncio
-async def test_save_market_to_db(polymarket_client, db_session, mock_httpx_client):
+async def test_save_market_to_db(polymarket_client, db_session):
     """Test saving market data to database."""
-    mock_response = Mock(spec=Response)
-    mock_response.status_code = 200
-    mock_response.json.return_value = {
-        "data": {
-            "markets": [
-                {
-                    "id": "market-1",
-                    "question": "Will BTC reach $100k?",
-                    "description": "Bitcoin price prediction",
-                    "endDate": "2025-12-31T23:59:59Z",
-                    "outcomeType": "BINARY",
-                    "status": "ACTIVE",
-                    "volume": 1000000.0,
-                    "liquidity": 50000.0,
-                    "tokenPrice": 0.65,
-                }
-            ]
-        }
+    market_data = {
+        "polymarket_id": "market-1",
+        "question": "Will BTC reach $100k?",
+        "description": "Bitcoin price prediction",
+        "end_date": datetime(2025, 12, 31, 23, 59, 59, tzinfo=timezone.utc),
+        "outcome_type": "BINARY",
+        "status": "ACTIVE",
+        "volume": 1000000.0,
+        "liquidity": 50000.0,
+        "token_price": 0.65,
     }
 
-    mock_httpx_client.post.return_value = mock_response
-
-    # Fetch and save market
-    markets = await polymarket_client.get_markets(limit=10)
-    await polymarket_client.save_market_to_db(markets[0], db_session)
+    # Save market
+    market = await polymarket_client.save_market_to_db(market_data, db_session)
 
     # Verify database
     result = await db_session.execute(
         select(Market).where(Market.polymarket_id == "market-1")
     )
-    market = result.scalar_one()
+    saved_market = result.scalar_one()
 
-    assert market.polymarket_id == "market-1"
-    assert market.question == "Will BTC reach $100k?"
-    assert market.token_price == 0.65
-    assert market.volume == 1000000.0
+    assert saved_market.polymarket_id == "market-1"
+    assert saved_market.question == "Will BTC reach $100k?"
+    assert saved_market.token_price == 0.65
+    assert saved_market.volume == 1000000.0
 
 
 @pytest.mark.asyncio
-async def test_save_market_update_existing(polymarket_client, db_session, mock_httpx_client):
+async def test_save_market_update_existing(polymarket_client, db_session):
     """Test updating an existing market."""
     # Create initial market
     market = Market(
@@ -192,42 +178,31 @@ async def test_save_market_update_existing(polymarket_client, db_session, mock_h
     db_session.add(market)
     await db_session.commit()
 
-    # Fetch updated market data
-    mock_response = Mock(spec=Response)
-    mock_response.status_code = 200
-    mock_response.json.return_value = {
-        "data": {
-            "markets": [
-                {
-                    "id": "market-1",
-                    "question": "Updated question",
-                    "description": "Updated description",
-                    "endDate": "2025-12-31T23:59:59Z",
-                    "outcomeType": "BINARY",
-                    "status": "ACTIVE",
-                    "volume": 2000000.0,
-                    "liquidity": 75000.0,
-                    "tokenPrice": 0.70,
-                }
-            ]
-        }
+    # Updated market data
+    updated_data = {
+        "polymarket_id": "market-1",
+        "question": "Updated question",
+        "description": "Updated description",
+        "end_date": datetime(2025, 12, 31, 23, 59, 59, tzinfo=timezone.utc),
+        "outcome_type": "BINARY",
+        "status": "ACTIVE",
+        "volume": 2000000.0,
+        "liquidity": 75000.0,
+        "token_price": 0.70,
     }
 
-    mock_httpx_client.post.return_value = mock_response
-
-    # Fetch and update market
-    markets = await polymarket_client.get_markets(limit=10)
-    await polymarket_client.save_market_to_db(markets[0], db_session)
+    # Update market
+    await polymarket_client.save_market_to_db(updated_data, db_session)
 
     # Verify update
     result = await db_session.execute(
         select(Market).where(Market.polymarket_id == "market-1")
     )
-    market = result.scalar_one()
+    updated_market = result.scalar_one()
 
-    assert market.question == "Updated question"
-    assert market.token_price == 0.70
-    assert market.volume == 2000000.0
+    assert updated_market.question == "Updated question"
+    assert updated_market.token_price == 0.70
+    assert updated_market.volume == 2000000.0
 
 
 @pytest.mark.asyncio
@@ -316,3 +291,27 @@ async def test_parse_datetime_none(polymarket_client):
     """Test parsing None datetime."""
     dt = polymarket_client.parse_datetime(None)
     assert dt is None
+
+
+@pytest.mark.asyncio
+async def test_transform_market(polymarket_client):
+    """Test market data transformation."""
+    raw_market = {
+        "slug": "test-market",
+        "question": "Test question",
+        "description": "Test description",
+        "endDate": "2025-12-31T23:59:59Z",
+        "active": True,
+        "closed": False,
+        "volumeNum": "1000000",
+        "liquidityNum": "50000",
+        "bestAsk": "0.65",
+    }
+
+    transformed = polymarket_client._transform_market(raw_market)
+
+    assert transformed["polymarket_id"] == "test-market"
+    assert transformed["question"] == "Test question"
+    assert transformed["status"] == "ACTIVE"
+    assert transformed["volume"] == 1000000.0
+    assert transformed["token_price"] == 0.65

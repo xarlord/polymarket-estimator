@@ -1,4 +1,4 @@
-"""Polymarket GraphQL API client."""
+"""Polymarket Gamma API client (REST)."""
 
 from datetime import datetime, timezone
 from typing import Any, Optional
@@ -10,30 +10,30 @@ from app.models import Market, OddsSnapshot, OrderBookSnapshot
 
 
 class PolymarketClient:
-    """Client for interacting with Polymarket's GraphQL API."""
+    """Client for interacting with Polymarket's Gamma REST API."""
 
-    POLYMARKET_API_URL = "https://polymarket.com/api/graphql"
+    POLYMARKET_API_URL = "https://gamma-api.polymarket.com"
 
     def __init__(self, api_url: str = POLYMARKET_API_URL):
         """Initialize the Polymarket client.
 
         Args:
-            api_url: The GraphQL API endpoint URL.
+            api_url: The API base URL.
         """
-        self.api_url = api_url
+        self.api_url = api_url.rstrip("/")
 
     async def get_markets(
         self,
         limit: int = 100,
         offset: int = 0,
-        status: str = "ACTIVE",
+        closed: bool = False,
     ) -> list[dict[str, Any]]:
-        """Fetch a list of markets from Polymarket.
+        """Fetch a list of markets from Polymarket via the events endpoint.
 
         Args:
             limit: Maximum number of markets to fetch.
-            offset: Number of markets to skip.
-            status: Filter by market status (ACTIVE, CLOSED, etc.).
+            offset: Number of markets to skip (for pagination).
+            closed: Whether to include closed markets (default: False).
 
         Returns:
             List of market data dictionaries.
@@ -41,45 +41,37 @@ class PolymarketClient:
         Raises:
             Exception: If the HTTP request fails.
         """
-        query = """
-            query GetMarkets($limit: Int, $offset: Int, $status: String) {
-                markets(limit: $limit, offset: $offset, status: $status) {
-                    id
-                    question
-                    description
-                    endDate
-                    outcomeType
-                    status
-                    volume
-                    liquidity
-                    tokenPrice
-                }
-            }
-        """
-
-        variables = {
+        # Use events endpoint (more efficient as it contains markets)
+        params = {
+            "order": "id",
+            "ascending": "false",
+            "closed": str(closed).lower(),
             "limit": limit,
             "offset": offset,
-            "status": status,
         }
 
         async with httpx.AsyncClient(timeout=30.0) as client:
-            response = await client.post(
-                self.api_url,
-                json={"query": query, "variables": variables},
-                headers={"Content-Type": "application/json"},
+            response = await client.get(
+                f"{self.api_url}/events",
+                params=params,
+                headers={"Accept": "application/json"},
             )
             response.raise_for_status()
-            data = response.json()
+            events_data = response.json()
 
-        markets_data = data.get("data", {}).get("markets", [])
+        # Extract markets from events
+        markets_data = []
+        for event in events_data:
+            if "markets" in event:
+                markets_data.extend(event["markets"])
+
         return [self._transform_market(m) for m in markets_data]
 
     async def get_market_by_id(self, market_id: str) -> Optional[dict[str, Any]]:
-        """Fetch a specific market by its Polymarket ID.
+        """Fetch a specific market by its Polymarket ID (slug).
 
         Args:
-            market_id: The Polymarket market ID.
+            market_id: The Polymarket market slug/ID.
 
         Returns:
             Market data dictionary or None if not found.
@@ -87,35 +79,17 @@ class PolymarketClient:
         Raises:
             Exception: If the HTTP request fails.
         """
-        query = """
-            query GetMarket($id: ID!) {
-                market(id: $id) {
-                    id
-                    question
-                    description
-                    endDate
-                    outcomeType
-                    status
-                    volume
-                    liquidity
-                    tokenPrice
-                }
-            }
-        """
-
-        variables = {"id": market_id}
-
         async with httpx.AsyncClient(timeout=30.0) as client:
-            response = await client.post(
-                self.api_url,
-                json={"query": query, "variables": variables},
-                headers={"Content-Type": "application/json"},
+            response = await client.get(
+                f"{self.api_url}/markets/slug/{market_id}",
+                headers={"Accept": "application/json"},
             )
+            if response.status_code == 404:
+                return None
             response.raise_for_status()
-            data = response.json()
+            market_data = response.json()
 
-        market_data = data.get("data", {}).get("market")
-        if market_data is None:
+        if not market_data:
             return None
 
         return self._transform_market(market_data)
@@ -290,14 +264,27 @@ class PolymarketClient:
         Returns:
             Transformed market data dictionary.
         """
+        # Map Polymarket REST API fields to our internal format
+        # The API returns strings for volume/liquidity, convert to float
+        volume = market_data.get("volumeNum", 0)
+        liquidity = market_data.get("liquidityNum", 0)
+
+        # For binary markets: bestAsk = YES price, bestBid = (1 - YES price) = NO price
+        # Or we can use: YES price = bestAsk, NO price = 1 - bestAsk
+        best_ask = market_data.get("bestAsk", 0)
+        yes_price = float(best_ask) if best_ask else None
+        no_price = 1.0 - yes_price if yes_price else None
+
         return {
-            "polymarket_id": market_data.get("id"),
+            "polymarket_id": market_data.get("slug"),
             "question": market_data.get("question"),
             "description": market_data.get("description"),
             "end_date": self.parse_datetime(market_data.get("endDate")),
-            "outcome_type": market_data.get("outcomeType"),
-            "status": market_data.get("status"),
-            "volume": market_data.get("volume"),
-            "liquidity": market_data.get("liquidity"),
-            "token_price": market_data.get("tokenPrice"),
+            "outcome_type": "BINARY",  # Most Polymarket markets are binary
+            "status": "ACTIVE" if market_data.get("active") and not market_data.get("closed") else "CLOSED",
+            "volume": float(volume) if volume else 0,
+            "liquidity": float(liquidity) if liquidity else 0,
+            "token_price": yes_price,  # Current YES price
+            "yes_price": yes_price,
+            "no_price": no_price,
         }

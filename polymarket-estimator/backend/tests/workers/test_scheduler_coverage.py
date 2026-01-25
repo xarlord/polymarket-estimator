@@ -80,14 +80,14 @@ async def test_scheduler_fetch_job_handles_exception():
 
 @pytest.mark.asyncio
 async def test_scheduler_start_adds_job():
-    """Test scheduler start adds fetch job."""
+    """Test scheduler start adds fetch job and cleanup job."""
     scheduler = Scheduler()
 
     with patch.object(scheduler.scheduler, "add_job") as mock_add_job:
         await scheduler.start()
 
-        # Verify job was added
-        mock_add_job.assert_called_once()
+        # Verify two jobs were added (fetch_markets + cleanup_data)
+        assert mock_add_job.call_count == 2
         assert scheduler.is_running is True
 
 

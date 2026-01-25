@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from sqlalchemy.pool import StaticPool
 
 from app.core.database import Base
-from app.models import Market, OddsSnapshot, OrderBookSnapshot, Correlation, Signal
+from app.models import Market, OddsSnapshot, OrderBookSnapshot, Correlation, Signal, MomentumSnapshot
 
 
 # Use in-memory SQLite for tests
@@ -64,3 +64,13 @@ async def db_session(engine) -> AsyncGenerator[AsyncSession, None]:
 async def db(db_session):
     """Database session fixture (alias for db_session)."""
     return db_session
+
+
+@pytest.fixture(scope="function")
+def mock_redis():
+    """Mock Redis client for testing."""
+    from unittest.mock import AsyncMock
+    mock = AsyncMock()
+    mock.json_get = AsyncMock(return_value=None)
+    mock.json_set = AsyncMock()
+    return mock

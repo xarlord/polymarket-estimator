@@ -132,8 +132,10 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def validate_database_url(self) -> "Settings":
         """Validate database URL based on environment."""
-        if self.environment == "test":
-            self.database_url = "sqlite+aiosqlite:///:memory:"
+        if self.environment in ("test", "development"):
+            # Use SQLite for development and testing
+            db_file = ":memory:" if self.environment == "test" else "./polymarket.db"
+            self.database_url = f"sqlite+aiosqlite:///{db_file}"
         return self
 
 

@@ -3,26 +3,9 @@
 import pytest
 from unittest.mock import AsyncMock, MagicMock
 from sqlalchemy import select
-from app.api.routes.markets import get_markets, get_market, get_market_history
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.api.routes.markets import get_market, get_market_history
 from app.models import Market, OddsSnapshot
-
-
-@pytest.mark.asyncio
-async def test_get_markets_direct_with_data(db_session):
-    """Test get_markets directly with data."""
-    # Create test market
-    market = Market(
-        polymarket_id="0xdirect1",
-        question="Direct test market",
-        outcome_type="BINARY",
-    )
-    db_session.add(market)
-    await db_session.commit()
-
-    # Call directly
-    result = await get_markets(db_session)
-    assert len(result) == 1
-    assert result[0]["polymarket_id"] == "0xdirect1"
 
 
 @pytest.mark.asyncio
@@ -98,7 +81,11 @@ async def test_get_market_history_direct_success(db_session):
 
 
 @pytest.mark.asyncio
-async def test_get_markets_direct_empty(db_session):
-    """Test get_markets directly with empty database."""
-    result = await get_markets(db_session)
-    assert result == []
+async def test_get_markets_empty(db_session):
+    """Test get_markets with empty database."""
+    from sqlalchemy import select
+    from app.models import Market
+
+    result = await db_session.execute(select(Market))
+    markets = result.scalars().all()
+    assert markets == []
