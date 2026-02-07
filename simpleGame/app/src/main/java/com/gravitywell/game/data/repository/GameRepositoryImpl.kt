@@ -7,7 +7,8 @@ import com.gravitywell.game.domain.entity.*
 import com.gravitywell.game.domain.repository.GameRepository
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -122,8 +123,7 @@ class GameRepositoryImpl @Inject constructor(
     }
 
     override suspend fun getLoginStreak(): Int {
-        return gamePreferences.getLoginStreak()
-            .firstOrNull() ?: 0
+        return gamePreferences.getLoginStreak().first()
     }
 
     override suspend fun incrementLoginStreak(): Int {

@@ -211,6 +211,33 @@ enum class ObstacleType {
 }
 
 /**
+ * Daily gravity pattern for procedural generation.
+ * Provides seeded random generation for consistent daily challenges.
+ */
+data class GravityPattern(
+    val seed: Long,
+    val date: String,
+    val sector: Int,
+    val pattern: List<PatternElement> = emptyList()
+)
+
+/**
+ * Pattern element describing a game object placement.
+ */
+data class PatternElement(
+    val type: PatternElementType,
+    val x: Float,
+    val y: Float,
+    val value: Float = 0f
+)
+
+enum class PatternElementType {
+    GRAVITY_WELL,
+    OBSTACLE,
+    COLLECTIBLE
+}
+
+/**
  * Collectible item for bonus points.
  */
 data class Collectible(

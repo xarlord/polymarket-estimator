@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -148,7 +149,7 @@ class GamePreferences @Inject constructor(
         }
         return lastDate.map { date ->
             date == getTodayDate()
-        }.firstOrNull() ?: false
+        }.first() ?: false
     }
 
     /**
@@ -166,20 +167,23 @@ class GamePreferences @Inject constructor(
         val today = getTodayDate()
         val yesterday = LocalDate.now().minusDays(1).format(formatter)
 
-        return dataStore.edit { prefs ->
-            val lastDate = prefs[LAST_PLAYED_DATE]
-            val currentStreak = prefs[LOGIN_STREAK]?.toIntOrNull() ?: 0
+        // Get current values
+        val lastDate = dataStore.data.first()[LAST_PLAYED_DATE]
+        val currentStreak = dataStore.data.first()[LOGIN_STREAK]?.toIntOrNull() ?: 0
 
-            val newStreak = when {
-                lastDate == today -> currentStreak // Already played today
-                lastDate == yesterday -> currentStreak + 1 // Played yesterday, increment
-                else -> 1 // Missed days, reset to 1
-            }
+        val newStreak = when {
+            lastDate == today -> currentStreak // Already played today
+            lastDate == yesterday -> currentStreak + 1 // Played yesterday, increment
+            else -> 1 // Missed days, reset to 1
+        }
 
+        // Update dataStore
+        dataStore.edit { prefs ->
             prefs[LOGIN_STREAK] = newStreak.toString()
             prefs[LAST_PLAYED_DATE] = today
-            newStreak
         }
+
+        return newStreak
     }
 
     /**
