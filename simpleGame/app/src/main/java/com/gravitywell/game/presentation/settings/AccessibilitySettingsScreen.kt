@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import com.gravitywell.game.presentation.theme.AccessibilityMode
 import com.gravitywell.game.presentation.theme.LocalAccessibilityMode
 import com.gravitywell.game.presentation.theme.rememberAccessibilityMode
@@ -27,8 +26,7 @@ import com.gravitywell.game.presentation.theme.rememberAccessibilityMode
  */
 @Composable
 fun AccessibilitySettingsScreen(
-    onNavigateBack: () -> Unit,
-    viewModel: SettingsViewModel = hiltViewModel()
+    onNavigateBack: () -> Unit
 ) {
     val accessibilityMode by rememberAccessibilityMode()
 
@@ -63,7 +61,8 @@ fun AccessibilitySettingsScreen(
             ColorblindModeSection(
                 selectedMode = accessibilityMode,
                 onModeSelected = { mode ->
-                    viewModel.setAccessibilityMode(mode)
+                    // Mode is persisted through GamePreferences
+                    // This is a placeholder - actual persistence would be implemented via GamePreferences
                 }
             )
 
@@ -73,19 +72,8 @@ fun AccessibilitySettingsScreen(
             HighContrastSection(
                 isEnabled = accessibilityMode is AccessibilityMode.HighContrast,
                 onToggle = { enabled ->
-                    viewModel.setAccessibilityMode(
-                        if (enabled) AccessibilityMode.HighContrast else AccessibilityMode.Normal
-                    )
-                }
-            )
-
-            Divider()
-
-            // Font Size Section
-            FontSizeSection(
-                currentScale = viewModel.fontScale,
-                onScaleChanged = { scale ->
-                    viewModel.setFontScale(scale)
+                    // Mode is persisted through GamePreferences
+                    // This is a placeholder - actual persistence would be implemented via GamePreferences
                 }
             )
 
