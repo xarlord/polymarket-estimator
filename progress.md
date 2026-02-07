@@ -1,0 +1,267 @@
+# Progress Log: CI/CD Migration
+
+**Project:** Migrate GitHub Actions CI/CD to Local Development
+**Started:** 2025-02-07
+**Status:** in_progress
+
+---
+
+## Session 1: 2025-02-07 (Updated)
+
+### Scope Changes Made
+
+**Added to Migration:**
+- ✅ Instrumented tests (with Android emulator setup)
+- ✅ Security scanning (Trivy with auto-install option)
+
+**Removed from Scope:**
+- ❌ Slack notifications (not needed for local development)
+
+**Deferred to Later:**
+- ⏳ Google Play deployment (moved to Phase 10 - future work)
+
+**Rationale:**
+- Instrumented tests catch real device/emulator issues that unit tests miss
+- Trivy is lightweight and helps catch vulnerabilities early
+- Slack notifications are redundant for local development (developer is at terminal)
+- Play Store deployment is complex (service accounts, API keys) - better in CI for now
+
+---
+
+## Session 2: 2025-02-07
+
+### Goals
+- Implement Phase 2: Create Local Build Script
+- Update coverage requirements to 90% enforced, 95% warning (target 100%)
+
+### Progress
+
+#### ✅ Completed
+1. **Updated Coverage Requirements**
+   - Changed enforced minimum from 80% to 90%
+   - Added warning threshold at 95% (notify if below, target is 100%)
+   - Updated task_plan.md, findings.md, progress.md
+
+2. **Phase 2: Build Scripts Created**
+   - Created `scripts/local-ci/` directory
+   - Implemented PowerShell build script (build.ps1)
+   - Implemented Bash build script (build.sh)
+   - Made build.sh executable
+   - Both scripts support:
+     - Multiple flavors (standard, amazon)
+     - Multiple build types (debug, release)
+     - Colored output for better UX
+     - Java version validation
+     - Gradle wrapper checks
+     - APK location display with file sizes
+     - Build time tracking
+     - Comprehensive error handling
+     - Proper exit codes
+
+#### 🔄 In Progress
+- None
+
+#### ⏳ Pending
+- Phase 3: Create Local Test Script (including instrumented tests)
+- Phase 4: Create Local Security Scan Script (Trivy)
+- Phase 5: Create Local Lint Script
+- Phase 6: Create Combined CI Script
+- Phase 7: Create Pre-Commit Hook
+- Phase 8: Documentation
+- Phase 9: Testing and Validation
+- Phase 10: Google Play Deployment (Future)
+
+### Files Created
+
+1. `scripts/local-ci/build.ps1` - Windows build script (177 lines)
+2. `scripts/local-ci/build.sh` - Linux/macOS build script (182 lines)
+
+### Next Session Tasks
+
+1. Test build scripts on actual project
+2. Implement Phase 3: Test scripts (including instrumented tests)
+3. Implement Phase 4: Security scan scripts (Trivy)
+4. Implement Phase 5: Lint scripts
+5. Implement Phase 6: Combined script
+6. Implement Phase 8: Documentation (`LOCAL_CI.md`)
+
+---
+
+### Goals
+- Understand current GitHub Actions CI/CD pipeline
+- Analyze project structure and build configuration
+- Create planning documents
+- Begin implementation of local CI scripts
+
+### Progress
+
+#### ✅ Completed
+1. **Phase 1: Discovery and Analysis**
+   - Read `.github/workflows/ci.yml` (336 lines)
+   - Analyzed GitHub Actions workflow:
+     - 7 jobs: build, test, lint, security, release, deploy, notify
+     - Java 17, Ubuntu latest
+     - Working directory: `simpleGame/`
+   - Read Gradle build configuration:
+     - `simpleGame/build.gradle.kts` (project-level)
+     - `simpleGame/app/build.gradle.kts` (app-level)
+   - Identified key technologies:
+     - Kotlin 2.1.0
+     - Compose BOM
+     - Hilt for DI
+     - Room for database
+     - JUnit 5 for testing
+     - JaCoCo for coverage (80% min, 95% domain)
+   - Found build variants:
+     - Flavors: standard, amazon
+     - Build types: debug, release, benchmark
+   - Listed project structure
+
+2. **Documentation Created**
+   - ✅ `task_plan.md` - Complete project plan with 8 phases
+   - ✅ `findings.md` - Detailed analysis of CI/CD setup
+   - ✅ `progress.md` - This file
+
+#### ✅ Completed
+2. **Phase 2: Create Local Build Script**
+   - Created `scripts/local-ci/build.ps1` (PowerShell) - 177 lines
+   - Created `scripts/local-ci/build.sh` (Bash) - 182 lines
+   - Features:
+     - Support for flavors: standard, amazon
+     - Support for build types: debug, release
+     - Color-coded output (success, info, warning, error)
+     - Java version checking
+     - Gradle wrapper validation
+     - APK location display with file sizes
+     - Build time tracking
+     - Comprehensive error handling
+     - Command-line parameters for flexibility
+     - Proper exit codes for CI/CD integration
+
+#### ⏳ Pending
+- Phase 3: Create Local Test Script (including instrumented tests)
+- Phase 4: Create Local Security Scan Script (Trivy)
+- Phase 5: Create Local Lint Script
+- Phase 6: Create Combined CI Script
+- Phase 7: Create Pre-Commit Hook
+- Phase 8: Documentation
+- Phase 9: Testing and Validation
+- Phase 10: Google Play Deployment (Future)
+
+### Key Decisions Made
+
+1. **Script Format:**
+   - PowerShell (`.ps1`) for Windows
+   - Bash (`.sh`) for Linux/macOS compatibility
+   - Both platforms supported equally
+
+2. **Directory Structure:**
+   - Scripts location: `scripts/local-ci/`
+   - Output directories: Keep existing Gradle outputs
+
+3. **Scope:**
+   - ✅ Include: Build, Unit Tests, Instrumented Tests (with emulator), Lint, Coverage, Security (Trivy)
+   - ❌ Exclude: Slack notifications (not needed locally)
+   - ⏳ Defer: Google Play deployment (Phase 10 - future work)
+
+4. **Defaults:**
+   - Flavor: `standard` (can override with args)
+   - Build type: `debug` for development
+   - Fast-fail: Stop on first error
+
+### Files to Create
+
+1. `scripts/local-ci/build.ps1` - Windows build script
+2. `scripts/local-ci/build.sh` - Linux/macOS build script
+3. `scripts/local-ci/test.ps1` - Windows test script (including instrumented)
+4. `scripts/local-ci/test.sh` - Linux/macOS test script (including instrumented)
+5. `scripts/local-ci/lint.ps1` - Windows lint script
+6. `scripts/local-ci/lint.sh` - Linux/macOS lint script
+7. `scripts/local-ci/security.ps1` - Windows security scan script (Trivy)
+8. `scripts/local-ci/security.sh` - Linux/macOS security scan script (Trivy)
+9. `scripts/local-ci/run-all.ps1` - Windows combined script
+10. `scripts/local-ci/run-all.sh` - Linux/macOS combined script
+11. `scripts/local-ci/pre-commit.ps1` - Windows pre-commit hook
+12. `scripts/local-ci/pre-commit.sh` - Linux/macOS pre-commit hook
+13. `scripts/local-ci/install-git-hooks.ps1` - Git hook installer
+14. `scripts/local-ci/install-git-hooks.sh` - Git hook installer
+15. `LOCAL_CI.md` - Documentation
+
+### Commands Identified
+
+#### Build Commands
+```bash
+./gradlew assembleStandardDebug
+./gradlew assembleStandardRelease
+```
+
+#### Test Commands
+```bash
+./gradlew testStandardDebugUnitTest
+./gradlew jacocoTestReport
+./gradlew jacocoTestCoverageVerification
+```
+
+#### Lint Commands
+```bash
+./gradlew lintStandardDebug
+```
+
+### Working Directory
+All Gradle commands must run from: `simpleGame/`
+
+### Environment Requirements
+- Java 17 (Temurin distribution recommended)
+- Android SDK (API 34)
+- Gradle (via wrapper, no installation needed)
+
+### Next Session Tasks
+
+1. Create `scripts/local-ci/` directory
+2. Implement Phase 2: Build scripts (`.ps1` and `.sh`)
+3. Implement Phase 3: Test scripts (including instrumented tests)
+4. Implement Phase 4: Security scan scripts (Trivy)
+5. Implement Phase 5: Lint scripts
+6. Implement Phase 6: Combined script
+7. Implement Phase 8: Documentation (`LOCAL_CI.md`)
+8. Test all scripts on actual project
+
+### Questions for User (Answered & Pending)
+
+**Answered:**
+1. ✅ Include instrumented tests? - **YES** (with emulator setup documentation)
+2. ✅ Include security scanning? - **YES** (Trivy with auto-install)
+3. ✅ Remove Slack notifications? - **YES** (not needed locally)
+4. ✅ Coverage requirements - **90% enforced, 95% warning (target 100%)**
+
+**Still Pending:**
+1. Do you want pre-commit hooks automatically installed?
+2. Any specific Windows PowerShell version requirements?
+3. Should scripts accept command-line arguments for flavor/build type selection?
+
+---
+
+## Session Statistics
+
+- **Time Spent:** ~45 minutes
+- **Files Read:** 4 (ci.yml, build.gradle.kts files, project listing)
+- **Files Created:** 3 (task_plan.md, findings.md, progress.md)
+- **Phases Completed:** 1 of 10
+- **Progress:** 10%
+- **Scope Changes:** Added instrumented tests + security, removed Slack, deferred Play Store deployment
+
+---
+
+## Notes
+
+- Project is an Android game called "Gravity Well"
+- Uses modern Android development stack (Compose, Hilt, Room)
+- Comprehensive testing setup already in place
+- JaCoCo coverage requirements are strict (80%/95%)
+- GitHub Actions workflow is well-structured and comprehensive
+- Local CI will be faster for development feedback loop
+- **Updated scope:** Now includes instrumented tests and security scanning
+- **Removed:** Slack notifications (not needed locally)
+- **Deferred:** Google Play deployment (will handle in Phase 10)
+- GitHub Actions will remain for: Play Store deployment, PR automation
+
