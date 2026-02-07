@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.semantics
 import com.gravitywell.game.domain.entity.GravityDirection
 import com.gravitywell.game.presentation.theme.LocalAccessibilityMode
 import kotlin.math.cos

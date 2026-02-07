@@ -2,6 +2,7 @@ package com.gravitywell.game.domain.usecase
 
 import com.gravitywell.game.domain.entity.GameState
 import com.gravitywell.game.domain.entity.GravityDirection
+import com.gravitywell.game.domain.entity.Particle
 import com.gravitywell.game.domain.repository.GameRepository
 import javax.inject.Inject
 
