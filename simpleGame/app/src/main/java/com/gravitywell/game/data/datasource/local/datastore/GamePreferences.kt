@@ -148,8 +148,8 @@ class GamePreferences @Inject constructor(
         }
         return lastDate.map { date ->
             date == getTodayDate()
-        }
-    }.firstOrNull() ?: false
+        }.firstOrNull() ?: false
+    }
 
     /**
      * Gets current login streak.
