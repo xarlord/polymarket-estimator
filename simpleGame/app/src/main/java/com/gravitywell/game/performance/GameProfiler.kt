@@ -195,9 +195,10 @@ class GameProfiler {
             optimizations.add("Reduce particle effects in complex scenes")
         }
 
-        if (state.particleTrail.size > 20) {
-            optimizations.add("Limit trail length to 15-20 points")
-        }
+        // TODO: Add particleTrail to GameState for trail profiling
+        // if (state.particleTrail.size > 20) {
+        //     optimizations.add("Limit trail length to 15-20 points")
+        // }
 
         return optimizations
     }

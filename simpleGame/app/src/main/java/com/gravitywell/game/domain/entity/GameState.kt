@@ -64,6 +64,10 @@ data class Particle(
         const val MAX_SPEED = 800f
         const val GRAVITY_STRENGTH = 2000f
         const val BOOST_POWER = 1.5f
+        const val DEFAULT_SCREEN_WIDTH = 1080f
+        const val DEFAULT_SCREEN_HEIGHT = 2340f
+        const val PARTICLE_GRAVITY_DOWN = 2000f
+        const val PARTICLE_GRAVITY_UP = -2000f
     }
 
     fun isOutOfBounds(
@@ -95,13 +99,6 @@ data class Particle(
         x = x + velocityX * deltaTime,
         y = y + velocityY * deltaTime
     )
-
-    private companion object {
-        const val DEFAULT_SCREEN_WIDTH = 1080f
-        const val DEFAULT_SCREEN_HEIGHT = 2340f
-        const val PARTICLE_GRAVITY_DOWN = 2000f
-        const val PARTICLE_GRAVITY_UP = -2000f
-    }
 }
 
 /**

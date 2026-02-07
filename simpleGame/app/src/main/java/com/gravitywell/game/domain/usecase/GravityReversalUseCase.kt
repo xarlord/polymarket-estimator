@@ -54,7 +54,4 @@ class BoostUseCase @Inject constructor(
         return newState
     }
 
-    private companion object {
-        const val Particle = com.gravitywell.game.domain.entity.Particle
-    }
 }
