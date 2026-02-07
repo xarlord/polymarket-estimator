@@ -158,8 +158,10 @@ if ($BuildExitCode -eq 0) {
         Write-Success "APK(s) built:"
         foreach ($Apk in $ApkFiles) {
             $ApkSize = [math]::Round($Apk.Length / 1MB, 2)
-            Write-Success "  - $($Apk.Name) ($ApkSize MB)"
-            Write-Info "    Location: $($Apk.FullName)"
+            $ApkName = $Apk.Name
+            $ApkPath = $Apk.FullName
+            Write-Success "  - $ApkName ($ApkSize MB)"
+            Write-Info "    Location: $ApkPath"
         }
         Write-Success ""
     } else {
@@ -168,7 +170,8 @@ if ($BuildExitCode -eq 0) {
 
     # Calculate elapsed time
     $ElapsedTime = (Get-Date) - $StartTime
-    Write-Info "Total time: $($ElapsedTime.ToString('mm\:ss'))"
+    $TimeStr = $ElapsedTime.ToString('mm\:ss')
+    Write-Info "Total time: $TimeStr"
     Write-Success ""
 
     exit 0
@@ -181,7 +184,8 @@ if ($BuildExitCode -eq 0) {
 
     # Calculate elapsed time
     $ElapsedTime = (Get-Date) - $StartTime
-    Write-Info "Total time: $($ElapsedTime.ToString('mm\:ss'))"
+    $TimeStr = $ElapsedTime.ToString('mm\:ss')
+    Write-Info "Total time: $TimeStr"
     Write-Error ""
 
     exit 1
