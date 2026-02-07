@@ -58,6 +58,8 @@ fun GameNavigation(
             val isHighScore = isHighScoreString?.toBoolean() ?: false
 
             ResultsScreen(
+                score = score,
+                isHighScore = isHighScore,
                 onPlayAgain = {
                     navController.navigate(Screen.Game.route) {
                         popUpTo(Screen.Results.route) { inclusive = true }

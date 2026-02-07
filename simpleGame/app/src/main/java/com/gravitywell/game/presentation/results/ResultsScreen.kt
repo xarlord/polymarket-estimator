@@ -18,12 +18,11 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 fun ResultsScreen(
+    score: Int,
+    isHighScore: Boolean,
     onPlayAgain: () -> Unit,
     onMainMenu: () -> Unit
 ) {
-    // TODO: Get score and high score from navigation arguments
-    val score = 0
-    val isHighScore = false
 
     var showContent by remember { mutableStateOf(false) }
 
