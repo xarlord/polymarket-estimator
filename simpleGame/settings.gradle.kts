@@ -14,6 +14,9 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
     }
+    versionCatalogs {
+        from(files("../gradle/libs.versions.toml"))
+    }
 }
 
 rootProject.name = "GravityWell"
