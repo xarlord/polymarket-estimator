@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
@@ -107,7 +108,7 @@ private fun ColorblindModeSection(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.Centerly
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = "Colorblind Mode",
@@ -193,24 +194,28 @@ private fun ColorblindOption(
     selected: Boolean,
     onClick: () -> Unit
 ) {
+    val borderModifier = if (selected) {
+        Modifier.border(
+            width = 2.dp,
+            color = MaterialTheme.colorScheme.primary,
+            shape = RoundedCornerShape(8.dp)
+        )
+    } else {
+        Modifier
+    }
+
+    val backgroundColor = if (selected) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        Color.Transparent
+    }
+
     Surface(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .thenIf(selected) {
-                border(
-                    width = 2.dp,
-                    color = MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(8.dp)
-                )
-            }
-            .background(
-                if (selected) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    Color.Transparent
-                }
-            ),
+            .then(borderModifier)
+            .background(backgroundColor),
         shape = RoundedCornerShape(8.dp)
     ) {
         Row(
@@ -260,7 +265,7 @@ private fun HighContrastSection(
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.Centerly
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Column {
             Text(
