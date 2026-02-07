@@ -117,11 +117,11 @@ private fun ColorblindModeSection(
 
             Text(
                 text = when (selectedMode) {
-                    AccessibilityMode.Normal -> "None"
-                    AccessibilityMode.Protanopia -> "Protanopia"
-                    AccessibilityMode.Deuteranopia -> "Deuteranopia"
-                    AccessibilityMode.Tritanopia -> "Tritanopia"
-                    else -> "Custom"
+                    is AccessibilityMode.Protanopia -> "Protanopia"
+                    is AccessibilityMode.Deuteranopia -> "Deuteranopia"
+                    is AccessibilityMode.Tritanopia -> "Tritanopia"
+                    AccessibilityMode.HighContrast -> "High Contrast"
+                    else -> "None"
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary
@@ -134,6 +134,7 @@ private fun ColorblindModeSection(
             // Normal
             ColorblindOption(
                 name = "None (Default)",
+                description = "Default color scheme",
                 selected = selectedMode is AccessibilityMode.Normal,
                 onClick = {
                     onModeSelected(AccessibilityMode.Normal)

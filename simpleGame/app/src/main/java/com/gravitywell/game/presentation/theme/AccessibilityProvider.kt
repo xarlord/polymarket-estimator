@@ -40,7 +40,7 @@ fun ProvideAccessibilityMode(
     mode: AccessibilityMode,
     content: @Composable () -> Unit
 ) {
-    CompositionLocalProvider(LocalAccessibilityMode provides (mode as AccessibilityMode)) {
+    CompositionLocalProvider(LocalAccessibilityMode provides mode) {
         // Apply high contrast theme if needed
         val themeColors = if (mode is AccessibilityMode.HighContrast) {
             HighContrastColors

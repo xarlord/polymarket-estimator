@@ -27,7 +27,7 @@ sealed class AccessibilityMode {
 /**
  * Local composition for accessibility mode.
  */
-val LocalAccessibilityMode = compositionLocalOf { AccessibilityMode.Normal }
+val LocalAccessibilityMode = compositionLocalOf<AccessibilityMode> { AccessibilityMode.Normal }
 
 /**
  * Applies colorblind-friendly palette adjustments.
