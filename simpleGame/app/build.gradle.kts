@@ -185,6 +185,7 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.androidx.arch.core.testing)
     testImplementation(libs.truth)
+    testImplementation(libs.kotlin.test)
 
     // Testing - UI
     androidTestImplementation(libs.androidx.junit)
