@@ -38,7 +38,7 @@ interface GameRepository {
     /**
      * Gets current daily gravity pattern.
      */
-    suspend fun getDailyPattern(): GravityPattern
+    suspend fun getDailyPattern(): com.gravitywell.game.domain.entity.GravityPattern
 
     /**
      * Observes player statistics.
@@ -70,26 +70,3 @@ interface GameRepository {
      */
     suspend fun incrementLoginStreak(): Int
 }
-
-/**
- * Gravity pattern for daily challenge.
- */
-data class GravityPattern(
-    val seed: Long,
-    val date: String,
-    val sector: Int,
-    val pattern: List<GravityWell>
-)
-
-/**
- * Player statistics.
- */
-data class PlayerStats(
-    val totalGamesPlayed: Int = 0,
-    val totalDistance: Float = 0f,
-    val totalCollectibles: Int = 0,
-    val perfectOrbits: Int = 0,
-    val longestStreak: Int = 0,
-    val averageScore: Float = 0f,
-    val lastPlayedDate: String = ""
-)

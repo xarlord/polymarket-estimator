@@ -226,7 +226,7 @@ object PerformanceMonitor {
         return PerfStats(
             averageFrameTimeMs = getAverageFrameTimeMs(),
             currentFps = getCurrentFps(),
-            frameCount = frameCount,
+            frameCount = frameCount.toLong(),
             isPerformanceAcceptable = isPerformanceAcceptable()
         )
     }
@@ -296,10 +296,10 @@ object PrecomputedGraphics {
         val outerRadius = 1f
         val innerRadius = 0.5f
         Pair(
-            kotlin.math.cos(kotlin.math.toRadians(angle * 72.0)).toFloat() * outerRadius to
-                    kotlin.math.sin(kotlin.math.toRadians(angle * 72.0)).toFloat() * outerRadius,
-            kotlin.math.cos(kotlin.math.toRadians((angle + 0.5) * 72.0)).toFloat() * innerRadius to
-                    kotlin.math.sin(kotlin.math.toRadians((angle + 0.5) * 72.0)).toFloat() * innerRadius
+            kotlin.math.cos(Math.toRadians(angle * 72.0)).toFloat() * outerRadius to
+                    kotlin.math.sin(Math.toRadians(angle * 72.0)).toFloat() * outerRadius,
+            kotlin.math.cos(Math.toRadians((angle + 0.5) * 72.0)).toFloat() * innerRadius to
+                    kotlin.math.sin(Math.toRadians((angle + 0.5) * 72.0)).toFloat() * innerRadius
         )
     }
 
@@ -317,7 +317,7 @@ object PrecomputedGraphics {
 
     // Pre-computed gravity field lines
     private val gravityFieldLines = (0 until 8).map { angle ->
-        val rad = kotlin.math.toRadians(angle * 45.0)
+        val rad = Math.toRadians(angle * 45.0)
         Pair(
             kotlin.math.cos(rad).toFloat() * 0.3f to kotlin.math.sin(rad).toFloat() * 0.3f,
             kotlin.math.cos(rad).toFloat() * 0.8f to kotlin.math.sin(rad).toFloat() * 0.8f

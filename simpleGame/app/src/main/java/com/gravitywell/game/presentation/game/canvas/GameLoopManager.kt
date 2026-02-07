@@ -15,7 +15,7 @@ class GameLoopManager(
     private val physicsUseCase: com.gravitywell.game.domain.usecase.GamePhysicsUseCase,
     private val repository: com.gravitywell.game.domain.repository.GameRepository
 ) {
-    private val frameChannel = Channel<Unit>(Channel.CONSUMED)
+    private val frameChannel = Channel<Unit>(Channel.RENDEZVOUS)
     private val effectManager = ParticleEffectManager()
 
     private var lastFrameTime = 0L

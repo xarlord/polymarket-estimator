@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import com.gravitywell.game.domain.entity.*
+import kotlin.random.Random
 
 // Private constants for the game canvas
 private const val MAX_SECTOR = 50
@@ -429,7 +430,7 @@ private fun DrawScope.drawDistance(state: CanvasGameState) {
 
     // Progress bar
     drawRoundRect(
-        color = MaterialTheme.colorScheme.primary,
+        color = Color(0xFF4ECDC4),
         topLeft = Offset(20f, 80f),
         size = androidx.compose.ui.geometry.Size(barWidth * progress, 8f),
         cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f)
@@ -442,7 +443,7 @@ private fun DrawScope.drawSector(state: CanvasGameState) {
 
     // Sector badge background
     drawRoundRect(
-        color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.8f),
+        color = Color(0xFFFF6B6B).copy(alpha = 0.8f),
         topLeft = Offset(xPos - 40f, 40f),
         size = androidx.compose.ui.geometry.Size(80f, 40f),
         cornerRadius = androidx.compose.ui.geometry.CornerRadius(20f, 20f)

@@ -5,7 +5,6 @@ import com.gravitywell.game.data.datasource.local.room.dao.*
 import com.gravitywell.game.data.model.*
 import com.gravitywell.game.domain.entity.*
 import com.gravitywell.game.domain.repository.GameRepository
-import com.gravitywell.game.domain.repository.PlayerStats
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -59,12 +58,12 @@ class GameRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun getDailyPattern(): GravityPattern {
+    override suspend fun getDailyPattern(): com.gravitywell.game.domain.entity.GravityPattern {
         val today = gamePreferences.getTodayDate()
         val existing = dailyPatternDao.getPatternForDateSync(today)
 
         return if (existing != null) {
-            GravityPattern(
+            com.gravitywell.game.domain.entity.GravityPattern(
                 seed = existing.seed,
                 date = existing.date,
                 sector = existing.sector,
@@ -81,7 +80,7 @@ class GameRepositoryImpl @Inject constructor(
             )
             dailyPatternDao.insertPattern(newPattern)
 
-            GravityPattern(
+            com.gravitywell.game.domain.entity.GravityPattern(
                 seed = newSeed,
                 date = today,
                 sector = 1,
@@ -90,14 +89,14 @@ class GameRepositoryImpl @Inject constructor(
         }
     }
 
-    override fun observePlayerStats(): Flow<PlayerStats> {
-        return playerStatsDao.getPlayerStats()
+    override fun observecom.gravitywell.game.domain.entity.PlayerStats(): Flow<com.gravitywell.game.domain.entity.PlayerStats> {
+        return playerStatsDao.getcom.gravitywell.game.domain.entity.PlayerStats()
             .map { entity ->
-                entity?.toDomain() ?: PlayerStats()
+                entity?.toDomain() ?: com.gravitywell.game.domain.entity.PlayerStats()
             }
     }
 
-    override suspend fun updatePlayerStats(stats: PlayerStats) {
+    override suspend fun updatePlayerStats(stats: com.gravitywell.game.domain.entity.PlayerStats) {
         // Create or update player stats entity
         val existing = playerStatsDao.getPlayerStatsSync()
         val entity = stats.toEntity(id = 0)
@@ -202,7 +201,7 @@ class GameRepositoryImpl @Inject constructor(
 
 // Extension functions for entity conversion
 
-private fun PlayerStatsEntity.toDomain() = PlayerStats(
+private fun PlayerStatsEntity.toDomain() = com.gravitywell.game.domain.entity.PlayerStats(
     totalGamesPlayed = total_games_played,
     totalDistance = total_distance,
     totalCollectibles = total_collectibles,
@@ -212,7 +211,7 @@ private fun PlayerStatsEntity.toDomain() = PlayerStats(
     lastPlayedDate = last_played_date
 )
 
-private fun PlayerStats.toEntity(id: Int) = PlayerStatsEntity(
+private fun com.gravitywell.game.domain.entity.PlayerStats.toEntity(id: Int) = PlayerStatsEntity(
     id = id,
     total_games_played = totalGamesPlayed,
     total_distance = totalDistance,

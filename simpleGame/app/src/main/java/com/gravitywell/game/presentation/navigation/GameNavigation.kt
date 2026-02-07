@@ -4,10 +4,12 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navArgument
 import androidx.navigation.compose.rememberNavController
 import com.gravitywell.game.presentation.game.GameScreen
 import com.gravitywell.game.presentation.mainmenu.MainMenuScreen
 import com.gravitywell.game.presentation.results.ResultsScreen
+import androidx.navigation.NavType
 
 /**
  * Navigation routes for the game.
@@ -52,8 +54,9 @@ fun GameNavigation(
 
         composable(
             route = Screen.Results.route,
-            arguments = androidx.navigation.NavBuilder.constructRouteArguments(
-                Screen.Results.route
+            arguments = listOf(
+                navArgument("score") { type = NavType.IntType },
+                navArgument("isHighScore") { type = NavType.BoolType; defaultValue = false }
             )
         ) {
             ResultsScreen(
