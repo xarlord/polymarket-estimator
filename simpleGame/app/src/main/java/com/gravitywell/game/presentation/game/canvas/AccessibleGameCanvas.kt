@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -13,7 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.LiveRegionMode
 import com.gravitywell.game.domain.entity.GravityDirection
 import com.gravitywell.game.presentation.theme.LocalAccessibilityMode
 import kotlin.math.cos
@@ -57,15 +62,13 @@ fun AccessibleGameCanvas(
             .pointerInput(Unit) {
                 detectTapGestures(
                     onTap = {
-                        if (!state.isPaused) {
-                            onTap()
-                            // Announce gravity reversal
-                            val newDirection = when (state.particle.gravityDirection) {
-                                GravityDirection.DOWN -> "up"
-                                GravityDirection.UP -> "down"
-                            }
-                            onAccessibilityValueChanged("Gravity reversed to $newDirection")
+                        onTap()
+                        // Announce gravity reversal
+                        val newDirection = when (state.particle.gravityDirection) {
+                            GravityDirection.DOWN -> "up"
+                            GravityDirection.UP -> "down"
                         }
+                        onAccessibilityValueChanged("Gravity reversed to $newDirection")
                     }
                 )
             }
@@ -98,49 +101,33 @@ private fun DrawScope.drawAccessibleGame(
     state: CanvasGameState,
     accessibilityMode: com.gravitywell.game.presentation.theme.AccessibilityMode
 ) {
-    // Apply colorblind palette adjustments
-    fun adjustColor(color: androidx.compose.ui.graphics.Color): androidx.compose.ui.graphics.Color {
-        return when {
-            accessibilityMode is com.gravitywell.game.presentation.theme.AccessibilityMode.Protanopia ->
-                color.protanopiaAdjusted()
-            accessibilityMode is com.gravitywell.game.presentation.theme.AccessibilityMode.Deuteranopia ->
-                color.deuteranopiaAdjusted()
-            accessibilityMode is com.gravitywell.game.presentation.theme.AccessibilityMode.Tritanopia ->
-                color.tritanopiaAdjusted()
-            else -> color
-        }
-    }
-
-    // Draw background with contrast adjustments
-    val bgColor = adjustColor(MaterialTheme.colorScheme.background)
+    // Draw background
     drawRect(
-        color = bgColor,
+        color = androidx.compose.ui.graphics.Color.Black,
         size = size
     )
 
     // Draw gravity wells with enhanced visibility
     state.gravityWells.forEach { well ->
         val wellColor = when (well.type) {
-            com.gravitywell.game.domain.entity.GravityWellType.ATTRACT -> {
+            com.gravitywell.game.domain.entity.GravityWellType.ATTRACT ->
                 if (accessibilityMode is com.gravitywell.game.presentation.theme.AccessibilityMode.HighContrast) {
                     androidx.compose.ui.graphics.Color.White
                 } else {
-                    adjustColor(androidx.compose.ui.graphics.Color(0xFF4ECDC4))
+                    androidx.compose.ui.graphics.Color(0xFF4ECDC4)
                 }
-            }
-            com.gravitywell.game.domain.entity.GravityWellType.REPEL -> {
+            com.gravitywell.game.domain.entity.GravityWellType.REPEL ->
                 if (accessibilityMode is com.gravitywell.game.presentation.theme.AccessibilityMode.HighContrast) {
                     androidx.compose.ui.graphics.Color.White
                 } else {
-                    adjustColor(androidx.compose.ui.graphics.Color(0xFFFF6B6B))
+                    androidx.compose.ui.graphics.Color(0xFFFF6B6B)
                 }
-            }
         }
 
         // Draw well with enhanced border for visibility
         drawCircle(
             color = wellColor,
-            radius = well.radius * 1.1f, // Slightly larger for better visibility
+            radius = well.radius * 1.1f,
             center = androidx.compose.ui.geometry.Offset(well.x, well.y)
         )
 
@@ -150,9 +137,7 @@ private fun DrawScope.drawAccessibleGame(
                 color = androidx.compose.ui.graphics.Color.Black,
                 radius = well.radius * 1.1f,
                 center = androidx.compose.ui.geometry.Offset(well.x, well.y),
-                style = androidx.compose.ui.graphics.drawscope.Stroke(
-                    width = 4f
-                )
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 4f)
             )
         }
     }
@@ -160,10 +145,44 @@ private fun DrawScope.drawAccessibleGame(
     // Draw obstacles with enhanced visibility
     state.obstacles.forEach { obstacle ->
         val obstacleColor = when (obstacle.type) {
-            com.gravitywell.game.domain.entity.ObstacleType.STATIC -> {
+            com.gravitywell.game.domain.entity.ObstacleType.STATIC,
+            com.gravitywell.game.domain.entity.ObstacleType.MOVING,
+            com.gravitywell.game.domain.entity.ObstacleType.ROTATING ->
                 if (accessibilityMode is com.gravitywell.game.presentation.theme.AccessibilityMode.HighContrast) {
                     androidx.compose.ui.graphics.Color.White
                 } else {
+                    androidx.compose.ui.graphics.Color(0xFFFF4757)
+                }
+        }
+
+        drawRect(
+            color = obstacleColor,
+            topLeft = androidx.compose.ui.geometry.Offset(obstacle.x, obstacle.y),
+            size = androidx.compose.ui.geometry.Size(obstacle.width, obstacle.height)
+        )
+
+        // Add high-contrast outline
+        if (accessibilityMode is com.gravitywell.game.presentation.theme.AccessibilityMode.HighContrast) {
+            drawRect(
+                color = androidx.compose.ui.graphics.Color.Black,
+                topLeft = androidx.compose.ui.geometry.Offset(obstacle.x, obstacle.y),
+                size = androidx.compose.ui.geometry.Size(obstacle.width, obstacle.height),
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3f)
+            )
+        }
+    }
+
+    // Draw particle
+    drawCircle(
+        color = if (accessibilityMode is com.gravitywell.game.presentation.theme.AccessibilityMode.HighContrast) {
+            androidx.compose.ui.graphics.Color.White
+        } else {
+            androidx.compose.ui.graphics.Color(0xFFA8E6CF)
+        },
+        radius = state.particle.radius * 1.5f,
+        center = androidx.compose.ui.geometry.Offset(state.particle.x, state.particle.y)
+    )
+}
                     adjustColor(androidx.compose.ui.graphics.Color(0xFF2C3E50))
                 }
             }

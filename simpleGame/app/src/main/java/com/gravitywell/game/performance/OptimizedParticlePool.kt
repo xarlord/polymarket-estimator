@@ -3,7 +3,6 @@ package com.gravitywell.game.presentation.game.canvas
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import com.gravitywell.game.domain.entity.*
-import kotlin.math.toRadians
 
 /**
  * Performance-optimized particle system using object pooling.
@@ -98,30 +97,6 @@ data class PoolStats(
     val poolSize: Int,
     val activeCount: Int,
     val maxSize: Int
-)
-
-/**
- * Inline class for trail points to reduce allocations.
- */
-data class TrailPoint(
-    var x: Float,
-    var y: Float,
-    var alpha: Float,
-    var timestamp: Long
-)
-
-/**
- * Visual particle for pool-based rendering.
- */
-data class VisualParticle(
-    var x: Float,
-    var y: Float,
-    var velocityX: Float,
-    var velocityY: Float,
-    var color: Color,
-    var size: Float,
-    var lifetime: Float,
-    var type: ParticleType
 )
 
 /**

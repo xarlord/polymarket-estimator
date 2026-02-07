@@ -46,24 +46,24 @@ data class CanvasGameState(
  * Point in the particle trail for visual effect.
  */
 data class TrailPoint(
-    val x: Float,
-    val y: Float,
-    val alpha: Float = 1f,
-    val timestamp: Long = System.currentTimeMillis()
+    var x: Float,
+    var y: Float,
+    var alpha: Float = 1f,
+    var timestamp: Long = System.currentTimeMillis()
 )
 
 /**
  * Visual particle for effects.
  */
 data class VisualParticle(
-    val x: Float,
-    val y: Float,
-    val velocityX: Float,
-    val velocityY: Float,
-    val color: androidx.compose.ui.graphics.Color,
-    val size: Float,
-    val lifetime: Float, // 0 to 1
-    val type: ParticleType
+    var x: Float,
+    var y: Float,
+    var velocityX: Float,
+    var velocityY: Float,
+    var color: androidx.compose.ui.graphics.Color,
+    var size: Float,
+    var lifetime: Float, // 0 to 1
+    var type: ParticleType
 )
 
 enum class ParticleType {

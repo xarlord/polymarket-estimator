@@ -52,9 +52,9 @@ private fun DrawScope.drawBackground(state: CanvasGameState) {
     // Draw subtle gradient or pattern based on sector
     val sectorAlpha = (state.sector.toFloat() / MAX_SECTOR).coerceIn(0f, 1f)
 
-    // Draw sector indicator at bottom
+    // Draw sector indicator at bottom - use hardcoded color instead of MaterialTheme
     drawCircle(
-        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
+        color = Color(0xFF4ECDC4).copy(alpha = 0.1f),
         radius = size.width * 0.3f,
         center = Offset(size.width / 2, size.height + size.width * 0.2f)
     )
@@ -233,9 +233,9 @@ private fun DrawScope.drawParticleTrail(state: CanvasGameState) {
         }
     }
 
-    // Draw trail with fading opacity
+    // Draw trail with fading opacity - use hardcoded color
     drawPath(
-        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
+        color = Color(0xFF4ECDC4).copy(alpha = 0.4f),
         path = trailPath,
         style = Stroke(
             width = PARTICLE_TRAIL_WIDTH,
@@ -250,14 +250,14 @@ private fun DrawScope.drawParticle(state: CanvasGameState) {
 
     // Glow effect
     drawCircle(
-        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
+        color = Color(0xFFA8E6CF).copy(alpha = 0.3f),
         radius = particle.radius * 2,
         center = offset
     )
 
     // Main particle body
     drawCircle(
-        color = MaterialTheme.colorScheme.primary,
+        color = Color(0xFFA8E6CF),
         radius = particle.radius,
         center = offset
     )
