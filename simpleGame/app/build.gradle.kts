@@ -178,9 +178,9 @@ dependencies {
     implementation(libs.kotlinx.collections.immutable)
 
     // Testing - Unit
-    testImplementation(libs.junit.jupiter)
-    testImplementation(libs.junit.params)
-    testRuntimeOnly(libs.junit.platform.launcher)
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testImplementation("org.junit.jupiter:junit-params:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
     testImplementation(libs.mockk)
     testImplementation(libs.turbine)
     testImplementation(libs.kotlinx.coroutines.test)
