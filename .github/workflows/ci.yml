@@ -57,7 +57,17 @@ jobs:
 
       - name: Build Release APK
         working-directory: simpleGame
-        run: ./gradlew assembleStandardRelease --stacktrace
+        env:
+          KEYSTORE_PATH: /home/runner/.android/debug.keystore
+          KEYSTORE_PASSWORD: android
+          KEY_ALIAS: androiddebugkey
+          KEY_PASSWORD: android
+        run: |
+          # Generate debug keystore if it doesn't exist
+          keytool -genkeypair -v -keystore /home/runner/.android/debug.keystore \
+            -storepass android -keypass android -keyalg RSA -keysize 2048 \
+            -validity 10000 -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" || true
+          ./gradlew assembleStandardRelease --stacktrace
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
