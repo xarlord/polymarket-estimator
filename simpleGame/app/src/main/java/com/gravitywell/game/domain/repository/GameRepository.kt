@@ -3,6 +3,10 @@ package com.gravitywell.game.domain.repository
 import com.gravitywell.game.domain.entity.*
 import kotlinx.coroutines.flow.Flow
 
+// Type aliases for cleaner code
+typealias PlayerStats = com.gravitywell.game.domain.entity.PlayerStats
+typealias GravityPattern = com.gravitywell.game.domain.entity.GravityPattern
+
 /**
  * Repository interface for game data operations.
  * Abstracts data sources (local cache, remote if needed).
@@ -38,7 +42,7 @@ interface GameRepository {
     /**
      * Gets current daily gravity pattern.
      */
-    suspend fun getDailyPattern(): com.gravitywell.game.domain.entity.GravityPattern
+    suspend fun getDailyPattern(): GravityPattern
 
     /**
      * Observes player statistics.
