@@ -444,8 +444,8 @@ private fun DrawScope.drawSector(state: CanvasGameState) {
     )
 }
 
-private companion object {
-    const val MAX_SECTOR = 50
-    const val PARTICLE_TRAIL_WIDTH = 8f
-    const val PARTICLE_TRAIL_CORNER = 20f
+companion object {
+    private const val MAX_SECTOR = 50
+    private const val PARTICLE_TRAIL_WIDTH = 8f
+    private const val PARTICLE_TRAIL_CORNER = 20f
 }
