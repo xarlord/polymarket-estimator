@@ -2,16 +2,20 @@ package com.gravitywell.game.data.datasource.local.room
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import androidx.room.TypeConverters
-import com.gravitywell.game.data.datasource.local.room.converters.GameStatusConverter
-import com.gravitywell.game.data.datasource.local.room.converters.GravityDirectionConverter
-import com.gravitywell.game.data.datasource.local.room.converters.GravityWellTypeConverter
-import com.gravitywell.game.data.datasource.local.room.converters.ObstacleTypeConverter
-import com.gravitywell.game.data.model.*
+import com.gravitywell.game.data.model.HighScoreEntity
+import com.gravitywell.game.data.model.PlayerStatsEntity
+import com.gravitywell.game.data.model.UnlockedSkinEntity
+import com.gravitywell.game.data.model.DailyPatternEntity
+import com.gravitywell.game.data.datasource.local.room.dao.HighScoreDao
+import com.gravitywell.game.data.datasource.local.room.dao.PlayerStatsDao
+import com.gravitywell.game.data.datasource.local.room.dao.UnlockedSkinDao
+import com.gravitywell.game.data.datasource.local.room.dao.DailyPatternDao
 
 /**
  * Room database for Gravity Well game.
  * Stores high scores, player stats, and unlocked skins.
+ *
+ * Note: TypeConverters temporarily removed - need to be implemented
  */
 @Database(
     entities = [
@@ -22,12 +26,6 @@ import com.gravitywell.game.data.model.*
     ],
     version = 1,
     exportSchema = true
-)
-@TypeConverters(
-    GameStatusConverter::class,
-    GravityDirectionConverter::class,
-    GravityWellTypeConverter::class,
-    ObstacleTypeConverter::class
 )
 abstract class GameDatabase : RoomDatabase() {
     abstract fun highScoreDao(): HighScoreDao
