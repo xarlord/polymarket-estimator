@@ -1,6 +1,8 @@
 package com.gravitywell.game.presentation.theme
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 import com.gravitywell.game.data.datasource.local.datastore.GamePreferences
@@ -38,19 +40,19 @@ fun ProvideAccessibilityMode(
     mode: AccessibilityMode,
     content: @Composable () -> Unit
 ) {
-    androidx.compose.runtime.Provide(LocalAccessibilityMode provides mode)
+    CompositionLocalProvider(LocalAccessibilityMode provides mode) {
+        // Apply high contrast theme if needed
+        val themeColors = if (mode is AccessibilityMode.HighContrast) {
+            HighContrastColors
+        } else {
+            null
+        }
 
-    // Apply high contrast theme if needed
-    val themeColors = if (mode is AccessibilityMode.HighContrast) {
-        HighContrastColors
-    } else {
-        null
-    }
-
-    if (themeColors != null) {
-        ProvideColors(themeColors, content)
-    } else {
-        content()
+        if (themeColors != null) {
+            ProvideColors(themeColors, content)
+        } else {
+            content()
+        }
     }
 }
 
