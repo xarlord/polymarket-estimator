@@ -13,6 +13,11 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import com.gravitywell.game.domain.entity.*
 
+// Private constants for the game canvas
+private const val MAX_SECTOR = 50
+private const val PARTICLE_TRAIL_WIDTH = 8f
+private const val PARTICLE_TRAIL_CORNER = 20f
+
 /**
  * Canvas for rendering the Gravity Well game.
  * Renders particle, gravity wells, obstacles, and effects at 60fps.
@@ -442,10 +447,4 @@ private fun DrawScope.drawSector(state: CanvasGameState) {
         size = androidx.compose.ui.geometry.Size(80f, 40f),
         cornerRadius = androidx.compose.ui.geometry.CornerRadius(20f, 20f)
     )
-}
-
-companion object {
-    private const val MAX_SECTOR = 50
-    private const val PARTICLE_TRAIL_WIDTH = 8f
-    private const val PARTICLE_TRAIL_CORNER = 20f
 }
