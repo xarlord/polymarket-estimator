@@ -362,8 +362,8 @@ private fun DrawScope.drawStarPoints(collectible: Collectible, offset: Offset, t
 private fun DrawScope.drawEffects(state: CanvasGameState) {
     // Draw screen shake effect
     if (state.screenShakeIntensity > 0f) {
-        val shakeX = (kotlin.math.random() - 0.5) * 2 * state.screenShakeIntensity
-        val shakeY = (kotlin.math.random() - 0.5) * 2 * state.screenShakeIntensity
+        val shakeX = (Random.nextDouble() - 0.5) * 2 * state.screenShakeIntensity
+        val shakeY = (Random.nextDouble() - 0.5) * 2 * state.screenShakeIntensity
         // Canvas shake is handled by transform
     }
 

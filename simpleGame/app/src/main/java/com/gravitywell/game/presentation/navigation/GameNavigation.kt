@@ -4,12 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.navArgument
 import androidx.navigation.compose.rememberNavController
 import com.gravitywell.game.presentation.game.GameScreen
 import com.gravitywell.game.presentation.mainmenu.MainMenuScreen
 import com.gravitywell.game.presentation.results.ResultsScreen
-import androidx.navigation.NavType
 
 /**
  * Navigation routes for the game.
@@ -17,9 +15,8 @@ import androidx.navigation.NavType
 sealed class Screen(val route: String) {
     object MainMenu : Screen("main_menu")
     object Game : Screen("game")
-    object Results : Screen("results/{score}?isHighScore={isHighScore}") {
-        fun createRoute(score: Int, isHighScore: Boolean = false) =
-            "results/$score?isHighScore=$isHighScore"
+    object Results : Screen("results") {
+        fun createRoute(score: Int, isHighScore: Boolean = false) = "results/$score?isHighScore=$isHighScore"
     }
 }
 
@@ -53,12 +50,13 @@ fun GameNavigation(
         }
 
         composable(
-            route = Screen.Results.route,
-            arguments = listOf(
-                navArgument("score") { type = NavType.IntType },
-                navArgument("isHighScore") { type = NavType.BoolType; defaultValue = false }
-            )
-        ) {
+            route = "results/{score}?isHighScore={isHighScore}"
+        ) { backStackEntry ->
+            val scoreString = backStackEntry.arguments?.getString("score")
+            val isHighScoreString = backStackEntry.arguments?.getString("isHighScore")
+            val score = scoreString?.toIntOrNull() ?: 0
+            val isHighScore = isHighScoreString?.toBoolean() ?: false
+
             ResultsScreen(
                 onPlayAgain = {
                     navController.navigate(Screen.Game.route) {

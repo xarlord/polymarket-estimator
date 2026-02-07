@@ -3,10 +3,6 @@ package com.gravitywell.game.domain.repository
 import com.gravitywell.game.domain.entity.*
 import kotlinx.coroutines.flow.Flow
 
-// Type aliases for cleaner code
-typealias PlayerStats = com.gravitywell.game.domain.entity.PlayerStats
-typealias GravityPattern = com.gravitywell.game.domain.entity.GravityPattern
-
 /**
  * Repository interface for game data operations.
  * Abstracts data sources (local cache, remote if needed).
@@ -42,17 +38,17 @@ interface GameRepository {
     /**
      * Gets current daily gravity pattern.
      */
-    suspend fun getDailyPattern(): GravityPattern
+    suspend fun getDailyPattern(): com.gravitywell.game.domain.entity.GravityPattern
 
     /**
      * Observes player statistics.
      */
-    fun observePlayerStats(): Flow<PlayerStats>
+    fun observePlayerStats(): Flow<com.gravitywell.game.domain.entity.PlayerStats>
 
     /**
      * Updates player statistics.
      */
-    suspend fun updatePlayerStats(stats: PlayerStats)
+    suspend fun updatePlayerStats(stats: com.gravitywell.game.domain.entity.PlayerStats)
 
     /**
      * Gets unlocked particle skins.
@@ -61,6 +57,7 @@ interface GameRepository {
 
     /**
      * Unlocks a new particle skin.
+     * Returns true if skin was newly unlocked.
      */
     suspend fun unlockSkin(skinId: String): Boolean
 
