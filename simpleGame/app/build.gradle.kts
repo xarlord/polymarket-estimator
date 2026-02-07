@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -307,7 +309,7 @@ fun getKeystorePath(): String {
     // Try keystore.properties file (local development)
     val keystorePropertiesFile = rootProject.file("keystore.properties")
     if (keystorePropertiesFile.exists()) {
-        val properties = java.util.Properties()
+        val properties = Properties()
         keystorePropertiesFile.inputStream().use { properties.load(it) }
         properties.getProperty("storeFile")?.let { return it }
     }
@@ -329,7 +331,7 @@ fun getKeystoreProperty(propertyName: String): String {
     // Try keystore.properties file
     val keystorePropertiesFile = rootProject.file("keystore.properties")
     if (keystorePropertiesFile.exists()) {
-        val properties = java.util.Properties()
+        val properties = Properties()
         keystorePropertiesFile.inputStream().use { properties.load(it) }
         properties.getProperty(propertyName)?.let { return it }
     }
