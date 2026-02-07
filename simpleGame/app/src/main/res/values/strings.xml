@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gravity Well</string>
+    <string name="play">PLAY</string>
+    <string name="paused">PAUSED</string>
+    <string name="resume">Resume</string>
+    <string name="game_over">GAME OVER</string>
+    <string name="play_again">PLAY AGAIN</string>
+    <string name="main_menu">MAIN MENU</string>
+    <string name="score">Score</string>
+    <string name="new_best">NEW BEST!</string>
+</resources>
