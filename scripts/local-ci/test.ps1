@@ -190,17 +190,17 @@ if ($TestExitCode -eq 0 -or $SkipCoverage) {
 
                         # Coverage thresholds
                         if ($Percentage -lt 90) {
-                            Write-Error "✗ FAIL: Coverage $Percentage% is below 90% minimum"
+                            Write-Error "✗ FAIL: Coverage $Percentage`% is below 90`% minimum"
                             $CoverageExitCode = 4
                         } elseif ($Percentage -lt 95) {
-                            Write-Warning "⚠ WARNING: Coverage $Percentage% is below 95%"
-                            Write-Warning "  Target is 100% coverage"
+                            Write-Warning "⚠ WARNING: Coverage $Percentage`% is below 95`%"
+                            Write-Warning "  Target is 100`% coverage"
                         } else {
                             Write-Success "✓ Excellent coverage!"
                             if ($Percentage -lt 100) {
-                                Write-Info "  Target is 100% coverage"
+                                Write-Info "  Target is 100`% coverage"
                             } else {
-                                Write-Success "  ✓ 100% coverage achieved!"
+                                Write-Success "  ✓ 100`% coverage achieved!"
                             }
                         }
                     }
@@ -213,7 +213,7 @@ if ($TestExitCode -eq 0 -or $SkipCoverage) {
         # Coverage verification (enforces 90% minimum)
         if (-not $SkipCoverage) {
             Write-Info ""
-            Write-Info "Verifying coverage meets minimum (90%)..."
+            Write-Info "Verifying coverage meets minimum (90`%)..."
             & .\gradlew.bat jacocoTestCoverageVerification --stacktrace
             $VerificationExitCode = $LASTEXITCODE
 
@@ -226,7 +226,7 @@ if ($TestExitCode -eq 0 -or $SkipCoverage) {
         }
 
         $CoverageTime = (Get-Date) - $CoverageStart
-        Write-Info "Time: $($CoverageTime.ToString('mm\:ss'))"
+        Write-Info "Time: $($CoverageTime.ToString('mm\\:ss'))"
     } else {
         Write-Error "✗ Coverage report generation failed"
         $CoverageExitCode = 4
@@ -246,7 +246,7 @@ if ($TestExitCode -eq 0 -and $CoverageExitCode -eq 0) {
     Write-Success ""
 
     $ElapsedTime = (Get-Date) - $StartTime
-    Write-Info "Total time: $($ElapsedTime.ToString('mm\:ss'))"
+    Write-Info "Total time: $($ElapsedTime.ToString('mm\\:ss'))"
     Write-Info ""
 
     # Output locations
@@ -263,13 +263,13 @@ if ($TestExitCode -eq 0 -and $CoverageExitCode -eq 0) {
         Write-Error "  Unit/Instrumented tests failed"
     }
     if ($CoverageExitCode -ne 0) {
-        Write-Error "  Coverage below minimum (90%)"
+        Write-Error "  Coverage below minimum (90`%)"
     }
 
     Write-Error ""
 
     $ElapsedTime = (Get-Date) - $StartTime
-    Write-Info "Total time: $($ElapsedTime.ToString('mm\:ss'))"
+    Write-Info "Total time: $($ElapsedTime.ToString('mm\\:ss'))"
     Write-Error ""
 
     if ($TestExitCode -ne 0) {

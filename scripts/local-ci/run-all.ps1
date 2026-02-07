@@ -100,7 +100,7 @@ if ($BuildExitCode -eq 0) {
     $Results += [PSCustomObject]@{
         Phase = "Build"
         Status = "✓ PASSED"
-        Time = $BuildTime.ToString('mm\:ss')
+        Time = $BuildTime.ToString('mm\\:ss')
         ExitCode = 0
     }
     Write-Success "✓ PHASE 1 PASSED"
@@ -108,7 +108,7 @@ if ($BuildExitCode -eq 0) {
     $Results += [PSCustomObject]@{
         Phase = "Build"
         Status = "✗ FAILED"
-        Time = $BuildTime.ToString('mm\:ss')
+        Time = $BuildTime.ToString('mm\\:ss')
         ExitCode = $BuildExitCode
     }
     Write-Error "✗ PHASE 1 FAILED"
@@ -145,7 +145,7 @@ if ($OverallExitCode -eq 0) {
         $Results += [PSCustomObject]@{
             Phase = "Test"
             Status = "✓ PASSED"
-            Time = $TestTime.ToString('mm\:ss')
+            Time = $TestTime.ToString('mm\\:ss')
             ExitCode = 0
         }
         Write-Success "✓ PHASE 2 PASSED"
@@ -153,7 +153,7 @@ if ($OverallExitCode -eq 0) {
         $Results += [PSCustomObject]@{
             Phase = "Test"
             Status = "✗ FAILED"
-            Time = $TestTime.ToString('mm\:ss')
+            Time = $TestTime.ToString('mm\\:ss')
             ExitCode = $TestExitCode
         }
         Write-Error "✗ PHASE 2 FAILED"
@@ -186,7 +186,7 @@ if ($OverallExitCode -eq 0) {
         $Results += [PSCustomObject]@{
             Phase = "Lint"
             Status = "✓ PASSED"
-            Time = $LintTime.ToString('mm\:ss')
+            Time = $LintTime.ToString('mm\\:ss')
             ExitCode = 0
         }
         Write-Success "✓ PHASE 3 PASSED"
@@ -194,7 +194,7 @@ if ($OverallExitCode -eq 0) {
         $Results += [PSCustomObject]@{
             Phase = "Lint"
             Status = "✗ FAILED"
-            Time = $LintTime.ToString('mm\:ss')
+            Time = $LintTime.ToString('mm\\:ss')
             ExitCode = $LintExitCode
         }
         Write-Error "✗ PHASE 3 FAILED"
@@ -227,7 +227,7 @@ if ($OverallExitCode -eq 0 -and -not $SkipSecurity) {
         $Results += [PSCustomObject]@{
             Phase = "Security"
             Status = "✓ PASSED"
-            Time = $SecurityTime.ToString('mm\:ss')
+            Time = $SecurityTime.ToString('mm\\:ss')
             ExitCode = 0
         }
         Write-Success "✓ PHASE 4 PASSED"
@@ -235,7 +235,7 @@ if ($OverallExitCode -eq 0 -and -not $SkipSecurity) {
         $Results += [PSCustomObject]@{
             Phase = "Security"
             Status = "✗ FAILED"
-            Time = $SecurityTime.ToString('mm\:ss')
+            Time = $SecurityTime.ToString('mm\\:ss')
             ExitCode = $SecurityExitCode
         }
         Write-Error "✗ PHASE 4 FAILED"
@@ -257,7 +257,7 @@ $Results | Format-Table -AutoSize
 Write-Info ""
 
 $ElapsedTime = (Get-Date) - $StartTime
-Write-Info "Total time: $($ElapsedTime.ToString('mm\:ss'))"
+Write-Info "Total time: $($ElapsedTime.ToString('mm\\:ss'))"
 Write-Info ""
 
 if ($OverallExitCode -eq 0) {

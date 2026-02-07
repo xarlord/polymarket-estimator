@@ -67,6 +67,9 @@ kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 # Immutable Collections
 kotlinx-collections-immutable = { group = "org.jetbrains.kotlinx", name = "kotlinx-collections-immutable", version.ref = "immutable" }
 
+# Testing - Kotlin Test
+kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version = "1.9.22" }
+
 # Testing - JUnit 5
 junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit" }
 junit-params = { group = "org.junit.jupiter", name = "junit-params", version.ref = "junit" }

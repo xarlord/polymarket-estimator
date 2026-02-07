@@ -227,7 +227,7 @@ if ($TrivyInstalled) {
             Write-Error ""
 
             $ElapsedTime = (Get-Date) - $StartTime
-            Write-Info "Total time: $($ElapsedTime.ToString('mm\:ss'))"
+            Write-Info "Total time: $($ElapsedTime.ToString('mm\\:ss'))"
             Write-Error ""
 
             exit 5
@@ -243,7 +243,7 @@ if ($TrivyInstalled) {
     Write-Info ""
 
     $ElapsedTime = (Get-Date) - $StartTime
-    Write-Info "Total time: $($ElapsedTime.ToString('mm\:ss'))"
+    Write-Info "Total time: $($ElapsedTime.ToString('mm\\:ss'))"
     Write-Success ""
 
     exit 0

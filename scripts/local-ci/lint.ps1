@@ -124,7 +124,7 @@ if ($LintExitCode -eq 0) {
 }
 
 Write-Info ""
-Write-Info "Time: $($LintTime.ToString('mm\:ss'))"
+Write-Info "Time: $($LintTime.ToString('mm\\:ss'))"
 Write-Info ""
 
 if ($LintReport) {
@@ -143,7 +143,7 @@ if ($LintReport) {
 Write-Info ""
 
 $ElapsedTime = (Get-Date) - $StartTime
-Write-Info "Total time: $($ElapsedTime.ToString('mm\:ss'))"
+Write-Info "Total time: $($ElapsedTime.ToString('mm\\:ss'))"
 Write-Info ""
 
 if ($LintExitCode -eq 0) {

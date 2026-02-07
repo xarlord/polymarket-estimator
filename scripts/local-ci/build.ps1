@@ -155,7 +155,7 @@ if ($BuildExitCode -eq 0) {
 
     # Calculate elapsed time
     $ElapsedTime = (Get-Date) - $StartTime
-    $TimeStr = $ElapsedTime.ToString('mm\:ss')
+    $TimeStr = $ElapsedTime.ToString('mm\\:ss')
     Write-Host "Total time: $TimeStr" -ForegroundColor Cyan
     Write-Host ""
 
@@ -169,7 +169,7 @@ if ($BuildExitCode -eq 0) {
 
     # Calculate elapsed time
     $ElapsedTime = (Get-Date) - $StartTime
-    $TimeStr = $ElapsedTime.ToString('mm\:ss')
+    $TimeStr = $ElapsedTime.ToString('mm\\:ss')
     Write-Host "Total time: $TimeStr" -ForegroundColor Cyan
     Write-Host ""
 

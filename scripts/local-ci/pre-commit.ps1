@@ -67,10 +67,10 @@ $CompileTime = (Get-Date) - $CompileStart
 
 if ($CompileExitCode -eq 0) {
     Write-Success "✓ Compiles"
-    Write-Info "  Time: $($CompileTime.ToString('mm\:ss'))"
+    Write-Info "  Time: $($CompileTime.ToString('mm\\:ss'))"
 } else {
     Write-Error "✗ Compilation failed"
-    Write-Info "  Time: $($CompileTime.ToString('mm\:ss'))"
+    Write-Info "  Time: $($CompileTime.ToString('mm\\:ss'))"
     $ExitCode = 1
 }
 
@@ -88,10 +88,10 @@ if ($ExitCode -eq 0) {
 
     if ($TestExitCode -eq 0) {
         Write-Success "✓ Unit tests pass"
-        Write-Info "  Time: $($TestTime.ToString('mm\:ss'))"
+        Write-Info "  Time: $($TestTime.ToString('mm\\:ss'))"
     } else {
         Write-Error "✗ Unit tests failed"
-        Write-Info "  Time: $($TestTime.ToString('mm\:ss'))"
+        Write-Info "  Time: $($TestTime.ToString('mm\\:ss'))"
         $ExitCode = 1
     }
 
@@ -99,7 +99,7 @@ if ($ExitCode -eq 0) {
 }
 
 $ElapsedTime = (Get-Date) - $StartTime
-Write-Info "Total time: $($ElapsedTime.ToString('mm\:ss'))"
+Write-Info "Total time: $($ElapsedTime.ToString('mm\\:ss'))"
 Write-Info ""
 
 if ($ExitCode -eq 0) {
