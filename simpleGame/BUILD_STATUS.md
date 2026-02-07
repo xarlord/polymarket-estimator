@@ -149,6 +149,40 @@ Use QEMU user-mode emulation - very slow and complex to set up.
 
 ---
 
+## Local Build Attempts (ARM64)
+
+### Attempt 1: System AAPT2
+Installed Termux AAPT2 package (`apt install aapt2`):
+- AAPT2 version: 2.19 (Android 13)
+- Created `local.properties` with SDK path
+- Added `android.aapt2.fromMaven.override` property
+
+**Result**: Still incompatible - Termux AAPT2 cannot properly link Android SDK resources
+
+### Issue Summary
+The Termux AAPT2 (v2.19) has compatibility issues with Android Gradle Plugin 8.7.3's resource linking process. The specific error:
+
+```
+ERROR: AAPT: error: failed to load include path /path/to/android.jar
+```
+
+This appears to be a fundamental incompatibility between:
+- Termux AAPT2 build (from Android 13)
+- Android Gradle Plugin 8.7.3 (expecting specific AAPT2 behavior)
+- Android SDK Platform 35
+
+---
+
+## Conclusion
+
+**Local building on Termux/ARM64 is not feasible** due to:
+1. x86-64 binaries from official Android SDK
+2. Incompatible Termux AAPT2 alternative
+
+**Recommended**: Use GitHub Actions or cloud-based CI/CD for building.
+
+---
+
 ## Commands That Work on ARM64
 
 ### Unit Tests (JVM)

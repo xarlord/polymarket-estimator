@@ -105,7 +105,7 @@ data class PoolStats(
 @JvmInline
 value class TrailPoint(
     val x: Float,
-    val val y: Float,
+    val y: Float,
     val alpha: Float,
     val timestamp: Long
 )
