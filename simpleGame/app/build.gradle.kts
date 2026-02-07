@@ -179,7 +179,6 @@ dependencies {
 
     // Testing - Unit
     testImplementation(libs.junit.jupiter)
-    testImplementation(libs.junit.params)
     testRuntimeOnly(libs.junit.platform.launcher)
     testImplementation(libs.mockk)
     testImplementation(libs.turbine)
