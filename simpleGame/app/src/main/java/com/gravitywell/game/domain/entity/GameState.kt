@@ -235,6 +235,19 @@ enum class PatternElementType {
 }
 
 /**
+ * Player statistics data class.
+ */
+data class PlayerStats(
+    val totalGamesPlayed: Int = 0,
+    val totalDistance: Float = 0f,
+    val totalCollectibles: Int = 0,
+    val perfectOrbits: Int = 0,
+    val longestStreak: Int = 0,
+    val averageScore: Float = 0f,
+    val lastPlayedDate: String = ""
+)
+
+/**
  * Collectible item for bonus points.
  */
 data class Collectible(
