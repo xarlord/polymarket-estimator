@@ -43,81 +43,68 @@ param(
     [switch]$NoDaemon
 )
 
-# Color output functions
-function Write-ColorOutput($ForegroundColor) {
-    $fc = $host.UI.RawUI.ForegroundColor
-    $host.UI.RawUI.ForegroundColor = $ForegroundColor
-    if ($args) {
-        Write-Output $args
-    }
-    $host.UI.RawUI.ForegroundColor = $fc
-}
-
-function Write-Success { Write-ColorOutput Green @args }
-function Write-Info { Write-ColorOutput Cyan @args }
-function Write-Warning { Write-ColorOutput Yellow @args }
-function Write-Error { Write-ColorOutput Red @args }
-
-# Script starts here
 $ErrorActionPreference = "Stop"
 $StartTime = Get-Date
 
-Write-Info "=========================================="
-Write-Info "  GRAVITY WELL - BUILD SCRIPT"
-Write-Info "=========================================="
-Write-Info ""
-Write-Info "Flavor:     $Flavor"
-Write-Info "Build Type: $BuildType"
-Write-Info ""
+Write-Host ""
+Write-Host "==========================================" -ForegroundColor Cyan
+Write-Host "  GRAVITY WELL - BUILD SCRIPT" -ForegroundColor Cyan
+Write-Host "==========================================" -ForegroundColor Cyan
+Write-Host ""
+Write-Host "Flavor:     $Flavor" -ForegroundColor Cyan
+Write-Host "Build Type: $BuildType" -ForegroundColor Cyan
+Write-Host ""
 
 # Change to simpleGame directory
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$ProjectRoot = Split-Path -Parent $ScriptDir
+$ScriptDir = $PSScriptRoot
+$ProjectRoot = Split-Path -Parent (Split-Path -Parent $ScriptDir)
 $GameDir = Join-Path $ProjectRoot "simpleGame"
 
 if (-not (Test-Path $GameDir)) {
-    Write-Error "ERROR: Directory not found: $GameDir"
+    Write-Host "ERROR: Directory not found: $GameDir" -ForegroundColor Red
+    Write-Host "Script location: $ScriptDir" -ForegroundColor Cyan
+    Write-Host "Project root: $ProjectRoot" -ForegroundColor Cyan
     exit 1
 }
 
 Set-Location $GameDir
-Write-Info "Working directory: $GameDir"
-Write-Info ""
+Write-Host "Working directory: $GameDir" -ForegroundColor Cyan
+Write-Host ""
 
 # Check Java version
-Write-Info "Checking Java version..."
+Write-Host "Checking Java version..." -ForegroundColor Cyan
 try {
     $JavaVersion = java -version 2>&1 | Select-Object -First 1
-    Write-Info "Found: $JavaVersion"
+    Write-Host "Found: $JavaVersion" -ForegroundColor Green
 
     if ($JavaVersion -notmatch "17") {
-        Write-Warning "WARNING: Java 17 is recommended. You may have: $JavaVersion"
+        Write-Host "WARNING: Java 17 is recommended. You may have: $JavaVersion" -ForegroundColor Yellow
     }
 } catch {
-    Write-Error "ERROR: Java not found. Please install Java 17."
+    Write-Host "ERROR: Java not found. Please install Java 17." -ForegroundColor Red
     exit 1
 }
 
 # Check Gradle wrapper
-Write-Info ""
-Write-Info "Checking Gradle wrapper..."
+Write-Host ""
+Write-Host "Checking Gradle wrapper..." -ForegroundColor Cyan
 if (-not (Test-Path "gradlew.bat")) {
-    Write-Error "ERROR: gradlew.bat not found in $GameDir"
+    Write-Host "ERROR: gradlew.bat not found in $GameDir" -ForegroundColor Red
     exit 1
 }
-Write-Success "✓ Gradle wrapper found"
+Write-Host "Gradle wrapper found" -ForegroundColor Green
 
 # Construct Gradle task name
 $FlavorCapital = (Get-Culture).TextInfo.ToTitleCase($Flavor)
-$BuildTypeCapital = (Get-Culture).TextInfo.ToTitleCase($BuildType)
 $GradleTask = "assemble${FlavorCapital}${BuildTypeCapital}"
 
-Write-Info ""
-Write-Info "=========================================="
-Write-Info "  BUILDING APK"
-Write-Info "=========================================="
-Write-Info "Task: $GradleTask"
-Write-Info ""
+Write-Host ""
+Write-Host "==========================================" -ForegroundColor Cyan
+Write-Host "  BUILDING APK" -ForegroundColor Cyan
+Write-Host "==========================================" -ForegroundColor Cyan
+Write-Host ""
+Write-Host "Task: $GradleTask" -ForegroundColor Cyan
+Write-Host ""
 
 # Construct Gradle command
 $GradleArgs = @("$GradleTask", "--stacktrace")
@@ -129,64 +116,62 @@ if ($NoDaemon) {
 # Run Gradle build
 $BuildExitCode = 0
 try {
-    Write-Info "Running: .\gradlew.bat $GradleArgs"
-    Write-Info ""
+    Write-Host "Running: .\gradlew.bat $GradleArgs" -ForegroundColor Cyan
+    Write-Host ""
 
     & .\gradlew.bat $GradleArgs
     $BuildExitCode = $LASTEXITCODE
 
-    Write-Info ""
+    Write-Host ""
 } catch {
-    Write-Error "ERROR: Gradle build failed"
-    Write-Error $_.Exception.Message
+    Write-Host "ERROR: Gradle build failed" -ForegroundColor Red
+    Write-Host $_.Exception.Message -ForegroundColor Red
     $BuildExitCode = 1
 }
 
 # Check build result
 if ($BuildExitCode -eq 0) {
-    Write-Success ""
-    Write-Success "=========================================="
-    Write-Success "  BUILD SUCCESSFUL"
-    Write-Success "=========================================="
-    Write-Success ""
+    Write-Host ""
+    Write-Host "==========================================" -ForegroundColor Green
+    Write-Host "  BUILD SUCCESSFUL" -ForegroundColor Green
+    Write-Host "==========================================" -ForegroundColor Green
+    Write-Host ""
 
     # Find and display APK location
     $ApkPattern = "app\build\outputs\apk\$Flavor\$BuildType\*.apk"
     $ApkFiles = Get-ChildItem -Path $ApkPattern -ErrorAction SilentlyContinue
 
     if ($ApkFiles) {
-        Write-Success "APK(s) built:"
+        Write-Host "APK(s) built:" -ForegroundColor Green
         foreach ($Apk in $ApkFiles) {
             $ApkSize = [math]::Round($Apk.Length / 1MB, 2)
-            $ApkName = $Apk.Name
-            $ApkPath = $Apk.FullName
-            Write-Success "  - $ApkName ($ApkSize MB)"
-            Write-Info "    Location: $ApkPath"
+            Write-Host "  - $($Apk.Name) ($ApkSize MB)" -ForegroundColor Green
+            Write-Host "    Location: $($Apk.FullName)" -ForegroundColor Cyan
         }
-        Write-Success ""
+        Write-Host ""
     } else {
-        Write-Warning "WARNING: APK file not found at expected location: $ApkPattern"
+        Write-Host "WARNING: APK file not found at expected location: $ApkPattern" -ForegroundColor Yellow
     }
 
     # Calculate elapsed time
     $ElapsedTime = (Get-Date) - $StartTime
     $TimeStr = $ElapsedTime.ToString('mm\:ss')
-    Write-Info "Total time: $TimeStr"
-    Write-Success ""
+    Write-Host "Total time: $TimeStr" -ForegroundColor Cyan
+    Write-Host ""
 
     exit 0
 } else {
-    Write-Error ""
-    Write-Error "=========================================="
-    Write-Error "  BUILD FAILED"
-    Write-Error "=========================================="
-    Write-Error ""
+    Write-Host ""
+    Write-Host "==========================================" -ForegroundColor Red
+    Write-Host "  BUILD FAILED" -ForegroundColor Red
+    Write-Host "==========================================" -ForegroundColor Red
+    Write-Host ""
 
     # Calculate elapsed time
     $ElapsedTime = (Get-Date) - $StartTime
     $TimeStr = $ElapsedTime.ToString('mm\:ss')
-    Write-Info "Total time: $TimeStr"
-    Write-Error ""
+    Write-Host "Total time: $TimeStr" -ForegroundColor Cyan
+    Write-Host ""
 
     exit 1
 }
