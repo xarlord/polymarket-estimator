@@ -38,6 +38,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
 
       - name: Grant execute permission for gradlew
+        working-directory: simpleGame
         run: chmod +x gradlew
 
       - name: Cache Gradle packages
@@ -51,23 +52,25 @@ jobs:
             ${{ runner.os }}-gradle-
 
       - name: Build Debug APK
+        working-directory: simpleGame
         run: ./gradlew assembleStandardDebug --stacktrace
 
       - name: Build Release APK
+        working-directory: simpleGame
         run: ./gradlew assembleStandardRelease --stacktrace
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: debug-apk
-          path: app/build/outputs/apk/standard/debug/*.apk
+          path: simpleGame/app/build/outputs/apk/standard/debug/*.apk
           retention-days: 7
 
       - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
           name: release-apk
-          path: app/build/outputs/apk/standard/release/*.apk
+          path: simpleGame/app/build/outputs/apk/standard/release/*.apk
           retention-days: 30
 
   #-------------------= Test =-------------------#
@@ -91,6 +94,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
 
       - name: Grant execute permission for gradlew
+        working-directory: simpleGame
         run: chmod +x gradlew
 
       - name: Cache Gradle packages
@@ -104,6 +108,7 @@ jobs:
             ${{ runner.os }}-gradle-
 
       - name: Run Unit Tests
+        working-directory: simpleGame
         run: ./gradlew testStandardDebugUnitTest --stacktrace
 
       - name: Run Instrumented Tests
@@ -112,18 +117,21 @@ jobs:
           api-level: 29
           target: default
           arch: x86_64
+          working-directory: simpleGame
           script: ./gradlew connectedStandardDebugAndroidTest --stacktrace
 
       - name: Generate Test Coverage Report
+        working-directory: simpleGame
         run: ./gradlew jacocoTestReport
 
       - name: Verify Test Coverage
+        working-directory: simpleGame
         run: ./gradlew jacocoTestCoverageVerification
 
       - name: Upload Coverage to Codecov
         uses: codecov/codecov-action@v4
         with:
-          files: ./app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
+          files: ./simpleGame/app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
           flags: unittests
           name: codecov-umbrella
 
@@ -133,15 +141,15 @@ jobs:
         with:
           name: test-results
           path: |
-            app/build/test-results/
-            app/build/reports/tests/
+            simpleGame/app/build/test-results/
+            simpleGame/app/build/reports/tests/
           retention-days: 14
 
       - name: Upload Coverage Report
         uses: actions/upload-artifact@v4
         with:
           name: coverage-report
-          path: app/build/reports/jacoco/
+          path: simpleGame/app/build/reports/jacoco/
           retention-days: 14
 
       - name: Comment PR with Coverage
@@ -149,7 +157,7 @@ jobs:
         uses: madrapps/jacoco-report@v1.6.1
         with:
           paths: |
-            ${{ github.workspace }}/app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
+            ${{ github.workspace }}/simpleGame/app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
           token: ${{ secrets.GITHUB_TOKEN }}
           min-coverage-overall: 80
           min-coverage-changed-files: 80
@@ -178,6 +186,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run Lint
+        working-directory: simpleGame
         run: ./gradlew lintStandardDebug
 
       - name: Upload Lint Results
@@ -185,7 +194,7 @@ jobs:
         if: always()
         with:
           name: lint-results
-          path: app/build/reports/lint-results-*.html
+          path: simpleGame/app/build/reports/lint-results-*.html
           retention-days: 14
 
   #-------------------= Security Scan =-------------------#
@@ -203,7 +212,7 @@ jobs:
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'fs'
-          scan-ref: '.'
+          scan-ref: 'simpleGame'
           format: 'sarif'
           output: 'trivy-results.sarif'
 
