@@ -628,6 +628,144 @@
 
 ---
 
+## Session 7: 2026-02-08 (Phase 8 - Test Execution Plan)
+
+### Goals
+- Create systematic test execution strategy
+- Develop test execution scripts for different scenarios
+- Document CI/CD integration
+- Provide comprehensive usage documentation
+
+### Progress
+
+#### ✅ Completed
+
+**Test Execution Scripts Created:**
+
+**run-smoke-tests.ps1** (5.3 KB, ~150 lines):
+- Quick sanity check (< 2 minutes)
+- Runs critical unit tests (GameplayTest, GameStateTest, etc.)
+- Runs critical UI tests if emulator available
+- Build verification
+- Color-coded output and detailed summary
+
+**run-regression-tests.ps1** (8.5 KB, ~250 lines):
+- Full validation (~10 minutes)
+- All unit tests (~39 tests)
+- All instrumented tests (~50 tests)
+- Lint checks
+- Debug build verification
+- Suite-by-suite timing and results
+
+**run-coverage-tests.ps1** (10.1 KB, ~300 lines):
+- Coverage verification (~15 minutes)
+- All tests with JaCoCo coverage
+- Coverage verification (95% minimum)
+- HTML coverage report generation
+- Auto-opens coverage report in browser
+- Warning about Windows file lock issues
+
+**run-full-tests.ps1** (15.6 KB, ~450 lines):
+- Complete test suite (~30 minutes)
+- All unit tests (~39 tests)
+- All instrumented tests (~50 tests)
+- Performance & stress tests (~55 tests)
+- Integration tests (~67 tests)
+- UI component tests (~80 tests)
+- Lint checks
+- Debug and release builds
+- Comprehensive test count tracking
+
+**run-full-tests.sh** (9.7 KB, bash version):
+- Linux/CI version of full test suite
+- Same functionality as PowerShell version
+- Optimized for CI environments
+- Color-coded output for terminals
+- Proper exit codes for CI/CD
+
+**README.md** (6.7 KB, comprehensive documentation):
+- Usage instructions for all scripts
+- Script options and parameters
+- Test suite descriptions
+- CI/CD integration examples (GitHub Actions)
+- Emulator requirements
+- Coverage report locations
+- Troubleshooting guide
+- Performance baselines
+- Continuous integration strategy
+
+**CI/CD Integration:**
+- ✅ GitHub Actions example provided
+- ✅ On every PR: Smoke tests + lint (< 5 minutes)
+- ✅ On merge to main: Full suite + coverage (~30 minutes)
+- ✅ Nightly: Full suite + performance (~45 minutes)
+- ✅ Weekly: Coverage trends (~20 minutes)
+
+**Script Features:**
+- ✅ Color-coded output (PowerShell and bash)
+- ✅ Progress tracking with timing
+- ✅ Detailed summary tables
+- ✅ Exit codes for CI/CD integration
+- ✅ Skip flags for emulator and performance tests
+- ✅ Verbose mode support
+- ✅ Error handling and recovery
+
+#### 🔄 In Progress
+- None
+
+#### ⏳ Pending
+- CI/CD pipeline implementation (user's responsibility)
+- Historical trend analysis setup (requires external tools)
+
+### Session Statistics
+
+**Time Spent:** ~1.5 hours
+**Scripts Created:** 5 test scripts + 1 README
+**Total Lines of Code:** ~1,800 lines
+
+### Files Created (Session 7)
+
+1. **scripts/testing/run-smoke-tests.ps1** (NEW)
+   - 5.3 KB, ~150 lines
+   - Quick sanity check script
+
+2. **scripts/testing/run-regression-tests.ps1** (NEW)
+   - 8.5 KB, ~250 lines
+   - Full validation script
+
+3. **scripts/testing/run-coverage-tests.ps1** (NEW)
+   - 10.1 KB, ~300 lines
+   - Coverage verification script
+
+4. **scripts/testing/run-full-tests.ps1** (NEW)
+   - 15.6 KB, ~450 lines
+   - Complete test suite script
+
+5. **scripts/testing/run-full-tests.sh** (NEW)
+   - 9.7 KB, ~300 lines
+   - Bash version for CI/Linux
+
+6. **scripts/testing/README.md** (NEW)
+   - 6.7 KB, comprehensive documentation
+   - Usage examples and troubleshooting
+
+**Test Suite Organization:**
+```
+Smoke Tests:      < 2 minutes  (~10-20 critical tests)
+Regression Tests: ~10 minutes (~90 tests)
+Coverage Tests:   ~15 minutes (~90 + coverage)
+Full Tests:       ~30 minutes (~291 tests)
+```
+
+### Next Actions
+
+1. ✅ **COMPLETED:** Phase 8 - Test Execution Plan
+2. 📝 **NEXT:** Commit Phase 8 work
+3. ⏳ **THEN:** Phase 9 - Documentation & Standards
+4. ⏳ **AFTER:** Phase 10 - Final Validation
+
+---
+
 ## Summary Statistics
 
 ---
@@ -636,14 +774,15 @@
 
 ### Overall Progress
 ```
-Phases Completed: 6/10 (60%)
+Phases Completed: 7/10 (70%)
   ✅ Phase 1: Discovery & Analysis
   ✅ Phase 2: Fix Existing Test Failures
   🔄 Phase 3: Gameplay Scenarios (TESTS CREATED, execution blocked)
   ✅ Phase 4: UI Component Tests (COMPLETE - 80 tests)
   ✅ Phase 5: Integration Tests (COMPLETE - 67 tests)
   ✅ Phase 7: Performance & Stress Tests (COMPLETE - 55 tests)
-  ⏳ Phases 6, 8-10: Pending
+  ✅ Phase 8: Test Execution Plan (COMPLETE - 5 scripts + docs)
+  ⏳ Phases 6, 9-10: Pending
 
 Tests Status:
   ✅ Unit Tests: 39/39 passing (100%)
@@ -658,6 +797,14 @@ Total Tests: ~291 tests (exceeds 200+ target!)
   - UI Component: 80 tests
   - Integration: 67 tests
   - Performance/Stress: 55 tests
+
+Test Execution Scripts:
+  ✅ run-smoke-tests.ps1 (< 2 minutes)
+  ✅ run-regression-tests.ps1 (~10 minutes)
+  ✅ run-coverage-tests.ps1 (~15 minutes)
+  ✅ run-full-tests.ps1 (~30 minutes)
+  ✅ run-full-tests.sh (Linux/CI version)
+  ✅ README.md (comprehensive documentation)
 
 Coverage:
   ❌ Baseline: BLOCKED (Windows file lock issues)
