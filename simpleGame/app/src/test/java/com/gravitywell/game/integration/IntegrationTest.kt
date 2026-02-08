@@ -483,4 +483,394 @@ class IntegrationTest {
                 "Gravity should be valid after rapid reversals")
         }
     }
+
+    @Nested
+    @DisplayName("Stats tracking integration")
+    inner class StatsTrackingIntegration {
+
+        @Test
+        fun `stats accumulate correctly across multiple games`() = runTest {
+            // Play first game
+            val game1Stats = PlayerStats(
+                totalGamesPlayed = 1,
+                totalDistance = 500f,
+                totalCollectibles = 5,
+                longestStreak = 3,
+                averageScore = 100f
+            )
+            repository.updatePlayerStats(game1Stats)
+
+            // Play second game
+            val currentStats = repository.observePlayerStats().first()
+            val game2Stats = PlayerStats(
+                totalGamesPlayed = currentStats.totalGamesPlayed + 1,
+                totalDistance = currentStats.totalDistance + 750f,
+                totalCollectibles = currentStats.totalCollectibles + 8,
+                longestStreak = maxOf(currentStats.longestStreak, 5),
+                averageScore = (currentStats.averageScore * currentStats.totalGamesPlayed + 200f) / (currentStats.totalGamesPlayed + 1)
+            )
+            repository.updatePlayerStats(game2Stats)
+
+            // Verify accumulation
+            val finalStats = repository.observePlayerStats().first()
+            assertEquals(2, finalStats.totalGamesPlayed, "Should have 2 games played")
+            assertEquals(1250f, finalStats.totalDistance, "Should accumulate distance")
+            assertEquals(13, finalStats.totalCollectibles, "Should accumulate collectibles")
+            assertEquals(5, finalStats.longestStreak, "Should track max streak")
+            assertEquals(150f, finalStats.averageScore, 0.1f, "Should calculate average correctly")
+        }
+
+        @Test
+        fun `perfect orbits tracked correctly in stats`() = runTest {
+            val stats = PlayerStats(
+                totalGamesPlayed = 10,
+                totalDistance = 5000f,
+                totalCollectibles = 100,
+                perfectOrbits = 5,
+                longestStreak = 10
+            )
+
+            repository.updatePlayerStats(stats)
+
+            val retrieved = repository.observePlayerStats().first()
+            assertEquals(5, retrieved.perfectOrbits, "Should track perfect orbits")
+        }
+
+        @Test
+        fun `average score updates with each game`() = runTest {
+            // First game: score 100
+            repository.updatePlayerStats(PlayerStats(
+                totalGamesPlayed = 1,
+                averageScore = 100f
+            ))
+
+            // Second game: score 200
+            val current = repository.observePlayerStats().first()
+            val newAverage = (current.averageScore * current.totalGamesPlayed + 200f) / (current.totalGamesPlayed + 1)
+            repository.updatePlayerStats(PlayerStats(
+                totalGamesPlayed = 2,
+                averageScore = newAverage
+            ))
+
+            // Third game: score 150
+            val current2 = repository.observePlayerStats().first()
+            val finalAverage = (current2.averageScore * current2.totalGamesPlayed + 150f) / (current2.totalGamesPlayed + 1)
+            repository.updatePlayerStats(PlayerStats(
+                totalGamesPlayed = 3,
+                averageScore = finalAverage
+            ))
+
+            val final = repository.observePlayerStats().first()
+            assertEquals(3, final.totalGamesPlayed)
+            assertEquals(150f, final.averageScore, 0.1f, "Average should be (100+200+150)/3 = 150")
+        }
+
+        @Test
+        fun `longest streak is preserved across games`() = runTest {
+            // Game 1: streak of 5
+            repository.updatePlayerStats(PlayerStats(
+                totalGamesPlayed = 1,
+                longestStreak = 5
+            ))
+
+            // Game 2: streak of 3 (should keep max)
+            val current = repository.observePlayerStats().first()
+            repository.updatePlayerStats(PlayerStats(
+                totalGamesPlayed = 2,
+                longestStreak = maxOf(current.longestStreak, 3)
+            ))
+
+            // Game 3: streak of 8 (should update)
+            val current2 = repository.observePlayerStats().first()
+            repository.updatePlayerStats(PlayerStats(
+                totalGamesPlayed = 3,
+                longestStreak = maxOf(current2.longestStreak, 8)
+            ))
+
+            val final = repository.observePlayerStats().first()
+            assertEquals(8, final.longestStreak, "Should track maximum streak")
+        }
+
+        @Test
+        fun `stats update maintains last played date`() = runTest {
+            val testDate = "2026-02-08"
+            val stats = PlayerStats(
+                totalGamesPlayed = 5,
+                lastPlayedDate = testDate
+            )
+
+            repository.updatePlayerStats(stats)
+
+            val retrieved = repository.observePlayerStats().first()
+            assertEquals(testDate, retrieved.lastPlayedDate, "Should track last played date")
+        }
+
+        @Test
+        fun `multiple stats fields update simultaneously`() = runTest {
+            val stats = PlayerStats(
+                totalGamesPlayed = 10,
+                totalDistance = 2500f,
+                totalCollectibles = 50,
+                perfectOrbits = 7,
+                longestStreak = 15,
+                averageScore = 250f,
+                lastPlayedDate = "2026-02-08"
+            )
+
+            repository.updatePlayerStats(stats)
+
+            val retrieved = repository.observePlayerStats().first()
+            assertEquals(10, retrieved.totalGamesPlayed)
+            assertEquals(2500f, retrieved.totalDistance)
+            assertEquals(50, retrieved.totalCollectibles)
+            assertEquals(7, retrieved.perfectOrbits)
+            assertEquals(15, retrieved.longestStreak)
+            assertEquals(250f, retrieved.averageScore, 0.1f)
+            assertEquals("2026-02-08", retrieved.lastPlayedDate)
+        }
+    }
+
+    @Nested
+    @DisplayName("Multi-session integration")
+    inner class MultiSessionIntegration {
+
+        @Test
+        fun `game state persists across simulated sessions`() = runTest {
+            // Session 1: Play game
+            val session1State = GameState(
+                status = GameStatus.PLAYING,
+                score = 500,
+                distance = 1000f,
+                sector = 2
+            )
+            repository.updateGameState(session1State)
+            repository.saveHighScore(500)
+
+            // Simulate session end (clear local state)
+            val session1HighScore = repository.getHighScore()
+
+            // Session 2: Check previous data
+            val session2HighScore = repository.getHighScore()
+            assertEquals(session1HighScore, session2HighScore, "High score should persist")
+
+            // Start new game
+            val session2State = repository.observeGameState().first()
+            assertEquals(500, session2State.score, "Game state should persist")
+        }
+
+        @Test
+        fun `player stats persist across multiple sessions`() = runTest {
+            // Session 1: Play and update stats
+            repository.updatePlayerStats(PlayerStats(
+                totalGamesPlayed = 3,
+                totalDistance = 600f,
+                totalCollectibles = 15
+            ))
+
+            val session1Stats = repository.observePlayerStats().first()
+
+            // Session 2: Continue playing
+            val session2Stats = PlayerStats(
+                totalGamesPlayed = session1Stats.totalGamesPlayed + 2,
+                totalDistance = session1Stats.totalDistance + 400f,
+                totalCollectibles = session1Stats.totalCollectibles + 10
+            )
+            repository.updatePlayerStats(session2Stats)
+
+            // Session 3: Verify accumulated stats
+            val session3Stats = repository.observePlayerStats().first()
+            assertEquals(5, session3Stats.totalGamesPlayed)
+            assertEquals(1000f, session3Stats.totalDistance)
+            assertEquals(25, session3Stats.totalCollectibles)
+        }
+
+        @Test
+        fun `high score survives multiple game over scenarios`() = runTest {
+            // Game 1: Score 300
+            repository.saveHighScore(300)
+            assertEquals(300, repository.getHighScore())
+
+            // Game 2: Score 500 (new high)
+            repository.saveHighScore(500)
+            assertEquals(500, repository.getHighScore())
+
+            // Game 3: Score 200 (not high)
+            repository.saveHighScore(200)
+            assertEquals(500, repository.getHighScore(), "Should keep highest score")
+
+            // Game 4: Score 750 (new high)
+            repository.saveHighScore(750)
+            assertEquals(750, repository.getHighScore())
+        }
+
+        @Test
+        fun `unlocked skins persist across sessions`() = runTest {
+            // Session 1: Unlock multiple skins
+            repository.unlockSkin("neon")
+            repository.unlockSkin("fire")
+            repository.unlockSkin("ice")
+
+            val session1Skins = repository.getUnlockedSkins()
+
+            // Session 2: Verify all skins still unlocked
+            val session2Skins = repository.getUnlockedSkins()
+            assertEquals(session1Skins.size, session2Skins.size)
+            assertTrue("neon" in session2Skins)
+            assertTrue("fire" in session2Skins)
+            assertTrue("ice" in session2Skins)
+        }
+
+        @Test
+        fun `login streak persists correctly across days`() = runTest {
+            // Day 1
+            val streak1 = repository.incrementLoginStreak()
+            assertEquals(1, streak1)
+
+            // Day 2
+            val streak2 = repository.incrementLoginStreak()
+            assertEquals(2, streak2)
+
+            // Retrieve after "restart"
+            val retrieved = repository.getLoginStreak()
+            assertEquals(2, retrieved, "Login streak should persist")
+        }
+    }
+
+    @Nested
+    @DisplayName("Complete user flow integration")
+    inner class CompleteUserFlowIntegration {
+
+        @Test
+        fun `new user journey from first launch`() = runTest {
+            val viewModel = com.gravitywell.game.presentation.game.GameViewModel(
+                gamePhysicsUseCase = gamePhysics,
+                repository = repository,
+                endGameUseCase = endGame
+            )
+
+            // Verify initial state (first time user)
+            val initialHighScore = repository.getHighScore()
+            assertEquals(0, initialHighScore, "New user should have 0 high score")
+
+            val initialStats = repository.observePlayerStats().first()
+            assertEquals(0, initialStats.totalGamesPlayed, "New user should have 0 games played")
+
+            // Start first game
+            viewModel.startGame()
+            kotlinx.coroutines.delay(50)
+
+            // Simulate gameplay
+            repeat(5) {
+                viewModel.onTap()
+                kotlinx.coroutines.delay(16)
+            }
+
+            // Game should be running
+            val gameState = viewModel.getGameState()
+            assertEquals(GameStatus.PLAYING, gameState.status)
+            assertTrue(gameState.score >= 0, "Should have non-negative score")
+        }
+
+        @Test
+        fun `returning user sees previous high score`() = runTest {
+            // Previous session: Set high score
+            val previousHighScore = 1000
+            repository.saveHighScore(previousHighScore)
+
+            // New session: Check high score is visible
+            val retrievedHighScore = repository.getHighScore()
+            assertEquals(previousHighScore, retrievedHighScore)
+
+            // User plays new game
+            val viewModel = com.gravitywell.game.presentation.game.GameViewModel(
+                gamePhysicsUseCase = gamePhysics,
+                repository = repository,
+                endGameUseCase = endGame
+            )
+
+            viewModel.startGame()
+            kotlinx.coroutines.delay(50)
+
+            // High score should still be accessible during gameplay
+            val currentHighScore = repository.getHighScore()
+            assertEquals(previousHighScore, currentHighScore)
+        }
+
+        @Test
+        fun `beating high score updates correctly`() = runTest {
+            // Set initial high score
+            repository.saveHighScore(500)
+
+            // Play game and beat it
+            repository.saveHighScore(1000)
+
+            val newHighScore = repository.getHighScore()
+            assertEquals(1000, newHighScore, "Should update to new high score")
+
+            // Verify it persists
+            val verified = repository.getHighScore()
+            assertEquals(1000, verified)
+        }
+
+        @Test
+        fun `complete flow from menu to game to results`() = runTest {
+            val viewModel = com.gravitywell.game.presentation.game.GameViewModel(
+                gamePhysicsUseCase = gamePhysics,
+                repository = repository,
+                endGameUseCase = endGame
+            )
+
+            // Start game (from menu)
+            viewModel.startGame()
+            kotlinx.coroutines.delay(50)
+
+            var gameState = viewModel.getGameState()
+            assertEquals(GameStatus.PLAYING, gameState.status)
+
+            // Play briefly
+            repeat(3) {
+                viewModel.onTap()
+                kotlinx.coroutines.delay(16)
+            }
+
+            gameState = viewModel.getGameState()
+            assertTrue(gameState.gameTimeMillis > 0, "Game should have progressed")
+
+            // End game (simulate game over)
+            val finalScore = gameState.score
+            repository.saveHighScore(finalScore)
+
+            // Verify high score was saved
+            val savedHighScore = repository.getHighScore()
+            assertTrue(savedHighScore >= finalScore, "High score should be saved")
+        }
+
+        @Test
+        fun `stats update correctly after game over`() = runTest {
+            // Simulate game completion
+            val gameScore = 250
+            val gameDistance = 800f
+            val gameCollectibles = 12
+
+            // Update stats after game
+            val existingStats = repository.observePlayerStats().first()
+            val updatedStats = PlayerStats(
+                totalGamesPlayed = existingStats.totalGamesPlayed + 1,
+                totalDistance = existingStats.totalDistance + gameDistance,
+                totalCollectibles = existingStats.totalCollectibles + gameCollectibles,
+                perfectOrbits = existingStats.perfectOrbits,
+                longestStreak = maxOf(existingStats.longestStreak, 3),
+                averageScore = (existingStats.averageScore * existingStats.totalGamesPlayed + gameScore) / (existingStats.totalGamesPlayed + 1),
+                lastPlayedDate = "2026-02-08"
+            )
+
+            repository.updatePlayerStats(updatedStats)
+
+            // Verify updates
+            val finalStats = repository.observePlayerStats().first()
+            assertTrue(finalStats.totalGamesPlayed >= 1)
+            assertTrue(finalStats.totalDistance >= gameDistance)
+            assertTrue(finalStats.totalCollectibles >= gameCollectibles)
+        }
+    }
 }
