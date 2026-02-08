@@ -221,7 +221,7 @@ tasks.withType<Test> {
 
 // JaCoCo coverage configuration
 tasks.register<JacocoReport>("jacocoTestReport") {
-    dependsOn("testDebugUnitTest")
+    dependsOn("testStandardDebugUnitTest")
 
     reports {
         xml.required.set(true)
@@ -243,7 +243,7 @@ tasks.register<JacocoReport>("jacocoTestReport") {
         "**/generated/**"
     )
 
-    val debugTree = fileTree("${buildDir}/tmp/kotlin-classes/debug") {
+    val debugTree = fileTree("${buildDir}/tmp/kotlin-classes/standardDebug") {
         exclude(fileFilter)
     }
 
@@ -253,7 +253,7 @@ tasks.register<JacocoReport>("jacocoTestReport") {
     sourceDirectories.setFrom(files(listOf(mainSrc, kotlinSrc)))
     classDirectories.setFrom(files(listOf(debugTree)))
     executionData.setFrom(fileTree(buildDir) {
-        include("jacoco/testDebugUnitTest.exec")
+        include("jacoco/testStandardDebugUnitTest.exec")
     })
 }
 
