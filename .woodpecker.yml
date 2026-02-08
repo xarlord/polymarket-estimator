@@ -1,0 +1,162 @@
+# Woodpecker CI Pipeline for Android Projects
+# Trigger: Push to any branch
+# Note: This project has the Android app in the simpleGame/ subdirectory
+
+when:
+  event:
+    - push
+    - pull_request
+  # Skip CI if commit message contains [skip ci]
+  evaluate: 'CI_COMMIT_MESSAGE does not contain "[skip ci]"'
+
+# Global environment variables
+environment:
+  GRADLE_USER_HOME: /cache/gradle
+  ANDROID_HOME: /opt/android-sdk
+  CI: true
+
+# Pipeline stages
+steps:
+  # ========== STAGE 1: Code Quality & Security ==========
+  lint:
+    image: android-ci:latest
+    commands:
+      # Navigate to Android project directory
+      - cd simpleGame
+      # Run ktlint for code style
+      - ./gradlew ktlintCheck --no-daemon --stacktrace
+      # Run detekt for static analysis
+      - ./gradlew detekt --no-daemon --stacktrace
+    environment:
+      GRADLE_USER_HOME: /cache/gradle
+    when:
+      event:
+        - push
+        - pull_request
+
+  security-scan:
+    image: android-ci:latest
+    commands:
+      - cd simpleGame
+      # Run dependency check (OWASP)
+      - ./gradlew dependencyCheckAnalyze --no-daemon --stacktrace
+    environment:
+      GRADLE_USER_HOME: /cache/gradle
+    when:
+      event:
+        - push
+        - pull_request
+
+  # ========== STAGE 2: Build Application ==========
+  build:
+    image: android-ci:latest
+    commands:
+      - cd simpleGame
+      # Clean and build debug APK
+      - ./gradlew clean assembleDebug --no-daemon --stacktrace --build-cache
+    environment:
+      GRADLE_USER_HOME: /cache/gradle
+    when:
+      event:
+        - push
+        - pull_request
+
+  # ========== STAGE 3: Unit Tests ==========
+  unit-tests:
+    image: android-ci:latest
+    commands:
+      - cd simpleGame
+      # Run unit tests
+      - ./gradlew testDebugUnitTest --no-daemon --stacktrace
+      # Generate code coverage report
+      - ./gradlew jacocoTestReport --no-daemon --stacktrace
+    environment:
+      GRADLE_USER_HOME: /cache/gradle
+    when:
+      event:
+        - push
+        - pull_request
+
+  # ========== STAGE 4: UI Tests (Robolectric) ==========
+  ui-tests:
+    image: android-ci:latest
+    commands:
+      - cd simpleGame
+      # Run UI tests (if using Robolectric)
+      - ./gradlew testDebugUnitTest --no-daemon --stacktrace --tests "*UiTest*" --tests "*ComposeTest*"
+    environment:
+      GRADLE_USER_HOME: /cache/gradle
+    when:
+      event:
+        - push
+        - pull_request
+
+  # ========== STAGE 5: Instrumented Tests ==========
+  instrumented-tests:
+    image: android-emulator:latest
+    commands:
+      - cd simpleGame
+      # Run instrumented tests with Gradle Managed Devices
+      - ./gradlew pixel6api31DebugAndroidTest --no-daemon --stacktrace
+    environment:
+      GRADLE_USER_HOME: /cache/gradle
+    # Allocate more resources for emulator
+    resources:
+      memory: 8GB
+      cpu: 4
+    when:
+      event:
+        - push
+        - pull_request
+      # Skip instrumented tests on quick iterations
+      evaluate: 'CI_COMMIT_MESSAGE does not contain "[skip instrumented]"'
+
+  # ========== STAGE 6: Collect Artifacts ==========
+  artifacts:
+    image: android-ci:latest
+    commands:
+      - cd simpleGame
+      # Create artifacts directory
+      - mkdir -p artifacts/apk artifacts/test-results artifacts/coverage artifacts/lint
+      # Copy APK files
+      - find . -name "*.apk" -path "*/build/outputs/apk/*" -exec cp {} artifacts/apk/ \; 2>/dev/null || true
+      # Copy test reports
+      - cp -r app/build/reports tests/build/reports artifacts/test-results/ 2>/dev/null || true
+      # Copy coverage reports
+      - cp -r app/build/reports/jacoco artifacts/coverage/ 2>/dev/null || true
+      # Copy lint reports
+      - cp -r app/build/reports/detekt artifacts/lint/ 2>/dev/null || true
+      # List artifacts for verification
+      - ls -lah artifacts/apk/
+      - echo "Build artifacts collected successfully!"
+    when:
+      event:
+        - push
+        - pull_request
+      status:
+        - success
+        - failure
+
+# ========== Pipeline Actions ==========
+# Optional: Notify on pipeline completion
+# Uncomment and configure if you want notifications
+#
+# notify:
+#   image: plugins/slack
+#   settings:
+#     webhook: https://hooks.slack.com/services/YOUR/WEBHOOK/URL
+#     channel: ci-cd
+#     template: >
+#       Build {{build.number}} finished with status {{build.status}}.
+#       Commit: {{commit.sha[:8]}} by {{commit.author}}
+#       Branch: {{commit.branch}}
+#       {{if build.link}}
+#       View details: {{build.link}}
+#       {{end}}
+
+# ========== Volumes for Caching ==========
+volumes:
+  gradle-cache:
+    driver: local
+  android-sdk:
+    driver: local
