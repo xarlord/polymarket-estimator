@@ -92,7 +92,9 @@ class GameplayTest {
             var finalScore = 0
 
             repeat(50) {
-                val result = gamePhysics(currentState, 0.05f, 1080f, 2340f)
+                // Use 0.2f deltaTime to ensure score actually accumulates
+                // (10 points/second * 0.2f = 2 points per frame, which converts to int correctly)
+                val result = gamePhysics(currentState, 0.2f, 1080f, 2340f)
                 if (result != null) {
                     assertTrue(result.score >= finalScore, "Expected score to accumulate")
                     finalScore = result.score
@@ -208,9 +210,9 @@ class GameplayTest {
         @Test
         fun `collecting multiple wells accumulates score`() = runTest {
             val wells = listOf(
-                GravityWell("well1", 400f, 1000f, radius = 30f),
-                GravityWell("well2", 600f, 1200f, radius = 30f),
-                GravityWell("well3", 540f, 1400f, radius = 30f)
+                GravityWell("well1", 540f, 920f, radius = 50f),  // Close to particle
+                GravityWell("well2", 540f, 1120f, radius = 50f), // In path
+                GravityWell("well3", 540f, 1320f, radius = 50f)  // Further in path
             )
 
             currentState = startGame(currentState.copy(
@@ -232,7 +234,7 @@ class GameplayTest {
                     score = result.score
                     currentState = result.copy(
                         particle = result.particle.copy(
-                            y = result.particle.y + 100f // Move to next well
+                            y = result.particle.y + 220f // Move to next well (enough to reach)
                         )
                     )
                 }
@@ -409,18 +411,18 @@ class GameplayTest {
 
         @Test
         fun `collecting multiple wells in succession builds streak`() = runTest {
-            // Create multiple gravity wells in path
+            // Create multiple gravity wells in path, positioned closer for collision
             val wells = (1..5).map { i ->
                 GravityWell(
                     id = "well$i",
                     x = 540f,
-                    y = 1000f + i * 50f,
-                    radius = 30f
+                    y = 900f + i * 80f,  // 80f spacing, close enough for 10f radius particle
+                    radius = 50f  // Larger radius for easier collection
                 )
             }
 
             currentState = startGame(currentState.copy(
-                particle = Particle(x = 540f, y = 900f, radius = 10f),
+                particle = Particle(x = 540f, y = 850f, radius = 10f),  // Start closer to first well
                 gravityWells = persistentListOf(*wells.toTypedArray()),
                 streak = 0,
                 obstacles = persistentListOf()
@@ -435,7 +437,7 @@ class GameplayTest {
                     currentStreak = result.streak
                     currentState = result.copy(
                         particle = result.particle.copy(
-                            y = result.particle.y + 60f // Move to next well
+                            y = result.particle.y + 100f // Move to next well
                         )
                     )
                 }

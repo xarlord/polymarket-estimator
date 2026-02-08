@@ -1,584 +1,388 @@
-# Findings: CI/CD Migration Analysis
+# Findings: Comprehensive Testing Analysis for Gravity Well
 
-**Created:** 2025-02-07
-
----
-
-## Project Structure
-
-```
-GravityWell/
-├── .github/workflows/
-│   └── ci.yml                          # GitHub Actions CI/CD pipeline (336 lines)
-├── simpleGame/                         # Main Android project
-│   ├── app/
-│   │   └── build.gradle.kts            # App-level build config
-│   ├── build.gradle.kts                # Project-level build config
-│   ├── gradlew                         # Gradle wrapper script
-│   ├── gradlew.bat                     # Gradle wrapper (Windows)
-│   └── settings.gradle.kts             # Gradle settings
-└── [planning files]
-```
+**Created:** 2026-02-08
+**Purpose:** Research game architecture, UI components, test coverage, and testing strategy
 
 ---
 
-## GitHub Actions Workflow Analysis
+## Game Architecture Overview
 
-### Jobs Overview
-
-| Job | Purpose | Key Commands | Dependencies | Status |
-|-----|---------|--------------|--------------|--------|
-| **build** | Build Debug APK | `./gradlew assembleStandardDebug` | None | ✅ Migrating |
-| **test** | Run all tests + coverage | `testStandardDebugUnitTest`, `jacocoTestReport` | build | ✅ Migrating |
-| **lint** | Run Android lint | `lintStandardDebug` | build | ✅ Migrating |
-| **security** | Trivy vulnerability scan | `trivy` (external tool) | build | ✅ Migrating |
-| **release** | Create release | Download artifacts, sign APK | test, lint, security | ⏳ Later |
-| **deploy-play-store** | Deploy to Play Store | Fastlane | release | ❌ Phase 10 |
-| **notify** | Send Slack notifications | curl | test, lint, security | ❌ Removed |
-
-### Environment Configuration
-
-```yaml
-JAVA_VERSION: '17'
-JAVA_DISTRIBUTION: 'temurin'
-OS: ubuntu-latest
-Working directory: simpleGame/
+### Application Structure
+```
+com.gravitywell.game/
+├── data/
+│   ├── datasource/
+│   │   └── local/datastore/          # Preferences storage
+│   ├── repository/                    # Data repository
+│   └── FakeGameRepository.kt          # Test double
+├── domain/
+│   ├── entity/                        # Core game entities
+│   │   ├── Particle.kt
+│   │   ├── GravityWell.kt
+│   │   ├── Obstacle.kt
+│   │   ├── Collectible.kt
+│   │   ├── GameState.kt
+│   │   └── GameStatus.kt
+│   └── usecase/                       # Business logic
+│       ├── GamePhysicsUseCase.kt
+│       ├── ObstacleGeneratorUseCase.kt
+│       ├── StartGameUseCase.kt
+│       ├── PauseGameUseCase.kt
+│       ├── ResumeGameUseCase.kt
+│       ├── EndGameUseCase.kt
+│       ├── GravityReversalUseCase.kt
+│       └── ResetGameUseCase.kt
+└── presentation/
+    ├── game/
+    │   ├── GameViewModel.kt
+    │   ├── GameScreen.kt
+    │   └── canvas/                    # Canvas rendering
+    ├── mainmenu/
+    │   └── MainMenuScreen.kt
+    └── results/
+        └── ResultsScreen.kt
 ```
 
-### Build Variants
+---
 
-**Flavors:**
-- `standard` - Google Play release
-- `amazon` - Amazon Appstore release
+## Current Test Inventory
 
-**Build Types:**
-- `debug` - Development builds (with coverage enabled)
-- `release` - Production builds (minified, signed)
-- `benchmark` - Performance testing
+### Unit Tests (14 files)
+| File | Lines | Tests | Coverage | Notes |
+|------|-------|-------|----------|-------|
+| **Entity Tests** ||||
+| `ParticleTest.kt` | - | 5+ | - | Particle physics |
+| `GravityWellTest.kt` | - | 3+ | - | Well behavior |
+| `ObstacleTest.kt` | - | 3+ | - | Obstacle properties |
+| `CollectibleTest.kt` | - | 2+ | - | Collectible types |
+| `GameStateTest.kt` | - | 5+ | - | State transitions |
+| **Use Case Tests** ||||
+| `GamePhysicsUseCaseTest.kt` | - | 10+ | - | Physics calculations |
+| `ObstacleGeneratorUseCaseTest.kt` | - | 8+ | - | Generation logic |
+| `GameControlUseCasesTest.kt` | - | 6+ | - | Game controls |
+| **Data Layer Tests** ||||
+| `GamePreferencesTest.kt` | - | 5+ | - | DataStore operations |
+| `GameRepositoryImplTest.kt` | - | 8+ | - | Repository methods |
+| **Integration Tests** ||||
+| `IntegrationTest.kt` | - | 11+ | - | Cross-component tests |
+| **Gameplay Tests** ||||
+| `GameplayTest.kt` | 450+ | 17 | 3 failures | End-to-end flows |
+| **ViewModel Tests** ||||
+| `GameViewModelTest.kt` | - | 8+ | - | UI logic |
+| **Canvas Tests** ||||
+| `CanvasRenderingTest.kt` | - | 5+ | - | Rendering logic |
 
-### Testing Configuration
+**Total Unit Tests:** 39 tests (36 passing, 3 failing)
 
-**Unit Tests:**
-- Framework: JUnit 5 (Jupiter)
-- Mocking: MockK
-- Flow testing: Turbine
-- Coroutines testing: kotlinx-coroutines-test
-- Command: `./gradlew testStandardDebugUnitTest`
+### Instrumented Tests (4 files)
+| File | Purpose | Framework | Status |
+|------|---------|-----------|--------|
+| `GameScreenTest.kt` | Game UI testing | Compose UI Test | Basic tests |
+| `MainMenuScreenTest.kt` | Menu UI testing | Compose UI Test | Basic tests |
+| `ResultsScreenTest.kt` | Results UI testing | Compose UI Test | Basic tests |
+| `PlayerStatsDaoTest.kt` | Database testing | Room, JUnit 4 | Basic tests |
 
-**Instrumented Tests:**
-- Framework: AndroidX Test, Espresso
-- UI testing: Compose UI testing
-- Emulator: API 29, x86_64
-- Command: `./gradlew connectedStandardDebugAndroidTest`
+**Total Instrumented Tests:** ~10-15 tests
+
+---
+
+## Known Test Failures
+
+### 1. Score Accumulation (GameplayTest.kt:90)
+**Test:** `accumulates score during gameplay()`
+**Failure:** `AssertionFailedError`
+**Expected:** Score increases during gameplay
+**Actual:** Score doesn't accumulate as expected
+**Root Cause:** Unknown - needs investigation
+**Impact:** HIGH - Core game mechanic broken
+
+### 2. Multiple Wells Score (GameplayTest.kt:209)
+**Test:** `collecting multiple wells accumulates score()`
+**Failure:** `AssertionFailedError`
+**Expected:** Collecting multiple wells increases score cumulatively
+**Actual:** Score calculation incorrect
+**Root Cause:** Unknown - needs investigation
+**Impact:** HIGH - Core scoring system broken
+
+### 3. Streak System (GameplayTest.kt:411)
+**Test:** `collecting multiple wells in succession builds streak()`
+**Failure:** `AssertionFailedError`
+**Expected:** Rapid collections build streak multiplier
+**Actual:** Streak not building correctly
+**Root Cause:** Unknown - needs investigation
+**Impact:** MEDIUM - Feature not working
+
+---
+
+## UI Component Inventory
+
+### Main Menu Screen
+**Composable:** `MainMenuScreen`
+**Components:**
+- Game Logo/Title
+- Play Button → Navigate to game
+- Settings Button (if exists)
+- High Score Display
+- Daily Challenge Banner (conditional)
+- Skin Selector (if exists)
+
+### Game Screen
+**Composable:** `GameScreen`
+**Components:**
+- **Canvas Area:**
+  - Particle render
+  - Gravity wells (collectibles)
+  - Obstacles
+  - Background gradient (sector-based)
+- **HUD (Heads-Up Display):**
+  - Score counter (top-left)
+  - Distance counter (top-right)
+  - Sector indicator
+- **Controls:**
+  - Tap canvas → Gravity reversal
+  - Pause button (top-right)
+- **Pause Overlay:**
+  - Resume button
+  - Quit button
+  - Dimmed background
+
+### Results Screen
+**Composable:** `ResultsScreen`
+**Components:**
+- Final Score Display
+- High Score Badge (conditional)
+- Distance Achieved
+- Wells Collected count
+- Max Streak count
+- Play Again button
+- Main Menu button
+- Share button (if exists)
+- Celebration effects (confetti, animations)
+
+---
+
+## Coverage Gaps Analysis
+
+### Currently Untested Areas
+
+#### 1. **Use Case Edge Cases**
+- GamePhysics with boundary values (zero time, max distance)
+- ObstacleGenerator with edge case parameters
+- GravityReversalUseCase edge cases
+- Error handling in all use cases
+
+#### 2. **ViewModel Logic**
+- GameViewModel state management not fully covered
+- UI event handling not tested
+- Flow emission patterns not verified
+
+#### 3. **Repository Methods**
+- DataStore write operations
+- Preference reading/writing
+- Stats tracking methods
+- Daily pattern consistency
+
+#### 4. **Canvas Rendering**
+- CanvasGameState edge cases
+- Rendering boundary conditions
+- Coordinate transformations
+
+#### 5. **UI Interactions (Instrumented)**
+- Actual tap interactions on canvas
+- Button accessibility labels
+- Screen rotation handling
+- Different screen sizes
+- Back button handling
+- Configuration changes
+
+#### 6. **Integration Scenarios**
+- Complete app lifecycle
+- Process death and recreation
+- Background/foreground transitions
+- Multi-session persistence
+
+---
+
+## Testing Framework Capabilities
+
+### Available Testing Tools
+
+**Unit Testing:**
+- ✅ JUnit 5 (Jupiter)
+- ✅ MockK (mocking)
+- ✅ Turbine (Flow testing)
+- ✅ kotlinx-coroutines-test
+- ✅ RunTest for coroutines
+
+**Instrumented Testing:**
+- ✅ AndroidX Test (JUnit 4)
+- ✅ Compose UI Testing
+- ✅ ActivityScenario
+- ✅ Espresso (legacy, not used)
+- ✅ Room testing support
 
 **Coverage:**
-- Tool: JaCoCo 0.8.12
-- **Enforced minimum:** 90% overall (build fails if below)
-- **Warning threshold:** 95% (notify if below, target is 100%)
-- **Ultimate target:** 100% code coverage
-- Minimum domain layer: 95%
-- Commands:
-  - `./gradlew jacocoTestReport` - Generate report
-  - `./gradlew jacocoTestCoverageVerification` - Verify minimums
+- ✅ JaCoCo 0.8.12
+- ✅ HTML reports
+- ✅ XML reports
+- ✅ Verification rules
 
-### Lint Configuration
-
-- Command: `./gradlew lintStandardDebug`
-- Output: `simpleGame/app/build/reports/lint-results-*.html`
-- Format: HTML report
-
-### Artifacts Generated
-
-| Artifact | Location | Retention |
-|----------|----------|-----------|
-| Debug APK | `simpleGame/app/build/outputs/apk/standard/debug/*.apk` | 7 days |
-| Test results | `simpleGame/app/build/test-results/` | 14 days |
-| Test reports | `simpleGame/app/build/reports/tests/` | 14 days |
-| Coverage report | `simpleGame/app/build/reports/jacoco/` | 14 days |
-| Lint results | `simpleGame/app/build/reports/lint-results-*.html` | 14 days |
+**Emulator:**
+- ✅ Pixel_7_Pro (API 33) available
+- ✅ Can run instrumented tests
+- ✅ Screenshot capture possible
 
 ---
 
-## Gradle Configuration Details
+## Test Strategy Recommendations
 
-### Build Script Analysis (`simpleGame/app/build.gradle.kts`)
+### 1. Prioritize Fixing Existing Failures
+**Why:** Unstable foundation prevents expansion
+**Effort:** 2-4 hours
+**Impact:** HIGH - Establishes trust in tests
 
-**Plugins:**
-```kotlin
-- com.android.application
-- org.jetbrains.kotlin.android
-- org.jetbrains.kotlin.plugin.compose
-- com.google.dagger.hilt.android
-- com.google.devtools.ksp
-```
+### 2. Expand Instrumented Tests First
+**Why:** Higher value for gameplay verification
+**Effort:** 20-30 hours
+**Impact:** HIGH - Tests actual user experience
 
-**Compile Options:**
-- Java: 17
-- JVM Target: 17
-- Compile SDK: 34
-- Min SDK: 26
-- Target SDK: 34
+### 3. Add UI Component Tests
+**Why:** Verifies visual correctness
+**Effort:** 15-20 hours
+**Impact:** MEDIUM - Catches UI regressions
 
-**Build Configuration:**
-- Namespace: `com.gravitywell.game`
-- Application ID: `com.gravitywell.game`
-- MultiDex enabled: true
-- Compose enabled: true
+### 4. Measure and Improve Coverage
+**Why:** Enforced 95% requirement
+**Effort:** 10-15 hours
+**Impact:** HIGH - Prevents bugs
 
-**Test Options:**
-- JUnit Platform enabled
-- Include Android resources in unit tests
-- Return default values from mocks
+### 5. Add Integration Tests
+**Why:** Verifies cross-component behavior
+**Effort:** 10-15 hours
+**Impact:** MEDIUM - Catches integration bugs
 
-**Coverage Configuration:**
-```kotlin
-jacoco {
-    version = "0.8.12"
-}
-
-// Files excluded from coverage:
-- R.class, R$*.class
-- BuildConfig.*
-- Manifest*.*
-- *Test*.*
-- android/**/*.*
-- **/dagger/**
-- **/hilt_aggregate/**
-- **/Hilt_/**
-- **/di/**
-- **/generated/**
-```
-
-### Dependencies Analysis
-
-**Core Dependencies:**
-- AndroidX Core KTX
-- Lifecycle Runtime KTX
-- Activity Compose
-- Compose BOM (UI, Graphics, Material3)
-- Navigation Compose
-- Hilt (DI)
-- Room (Database)
-- DataStore (Preferences)
-- Coroutines
-- Immutable Collections
-
-**Test Dependencies:**
-- JUnit 5 (Jupiter)
-- MockK (Mocking)
-- Turbine (Flow testing)
-- Coroutines Test
-- AndroidX Arch Core Testing
-- Truth (Assertions)
-- Compose UI Testing
-- Hilt Testing
-- Room Testing
+### 6. Performance/Stress Tests (Optional)
+**Why:** Ensures game runs smoothly
+**Effort:** 10-15 hours
+**Impact:** LOW-MEDIUM - Nice to have
 
 ---
 
-## Key Discoveries
+## Estimated Effort
 
-### 1. Version Catalog Usage
-The project uses a Gradle version catalog (`libs.plugins.*`) for dependency management. This means:
-- Dependencies are defined in `gradle/libs.versions.toml`
-- Consistent versions across modules
-- Easier dependency updates
+### Phase 2: Fix Failures
+- **Investigation:** 2 hours
+- **Fixes:** 2-4 hours
+- **Total:** 4-6 hours
 
-### 2. Signing Configuration
-The build has sophisticated signing configuration:
-```kotlin
-fun getKeystorePath(): String
-fun getKeystoreProperty(propertyName: String)
-```
+### Phase 3: Gameplay Scenarios (30 tests)
+- **Setup:** 2 hours
+- **Test writing:** 15-20 hours
+- **Debugging:** 5-8 hours
+- **Total:** 22-30 hours
 
-Sources (in order of priority):
-1. Environment variables (CI/CD)
-2. `keystore.properties` file (local dev)
-3. Debug keystore fallback
+### Phase 4: UI Components (50 tests)
+- **Main Menu:** 4-6 hours
+- **Game Screen:** 6-8 hours
+- **Results Screen:** 4-6 hours
+- **Total:** 14-20 hours
 
-### 3. Build Flavor System
-The project supports multiple distribution channels:
-- Standard: Google Play
-- Amazon: Amazon Appstore (different applicationId suffix)
+### Phase 5: Integration (20 tests)
+- **User journeys:** 6-8 hours
+- **Data persistence:** 4-6 hours
+- **Total:** 10-14 hours
 
-### 4. Comprehensive Testing Setup
-- Unit tests with JUnit 5 (modern approach)
-- Instrumented tests with emulator
-- UI tests with Compose testing framework
-- Coverage tracking with JaCoCo
-- Strict coverage requirements (80%/95%)
+### Phase 6: Coverage Enhancement
+- **Measurement:** 2 hours
+- **Gap analysis:** 2 hours
+- **New tests:** 10-15 hours
+- **Total:** 14-19 hours
 
-### 5. Gradle Wrapper
-The project uses Gradle wrapper:
-- Unix: `simpleGame/gradlew`
-- Windows: `simpleGame/gradlew.bat`
-- Ensures consistent Gradle version across environments
+### Phase 7-9: Documentation & Execution
+- **Performance tests:** 10-12 hours
+- **Documentation:** 6-8 hours
+- **Test scripts:** 4-6 hours
+- **Total:** 20-26 hours
 
----
-
-## Migration Considerations
-
-### What IS Migrating to Local
-
-✅ **High Value for Local Development:**
-1. Build APK (debug and release)
-2. Run unit tests
-3. **Run instrumented tests** (with emulator setup documentation)
-4. Generate coverage reports
-5. Run lint checks
-6. **Security scanning (Trivy)** - with auto-install option
-7. Combined "run all" script
-
-✅ **Medium Value:**
-1. Pre-commit hooks for quick validation
-
-❌ **NOT Migrating:**
-1. ~~Slack notifications~~ - Removed (not needed for local development)
-2. Play Store deployment - Deferred to Phase 10 (future work)
-3. PR comments with coverage - Keep in GitHub Actions
-
-### Platform Considerations
-
-**Windows (Primary Development Environment):**
-- Use PowerShell for scripts
-- Use `gradlew.bat` instead of `./gradlew`
-- Handle path separators correctly (`\` vs `/`)
-- Consider Windows-specific permissions
-
-**Linux/macOS (Secondary):**
-- Use Bash scripts
-- Use `./gradlew`
-- Standard Unix permissions
-
-### Script Design Principles
-
-1. **Fail Fast:** Stop immediately on errors
-2. **Clear Output:** Use colors and formatting
-3. **Progress Indicators:** Show what's happening
-4. **Error Messages:** Helpful, actionable
-5. **Exit Codes:** Proper codes for CI/CD integration
-6. **Idempotent:** Can run multiple times safely
-7. **Dependency Checks:** Verify prerequisites before running
+### **Grand Total:** 84-115 hours (~2-3 weeks of dedicated work)
 
 ---
 
-## Technical Challenges and Solutions
+## Technical Considerations
 
-### Challenge 1: Gradle Daemon
-**Issue:** Gradle daemon can cause issues in scripts
-**Solution:** Add `--no-daemon` flag for cleaner script execution
+### Emulator Test Challenges
+1. **Execution Time:** Instrumented tests are slower than unit tests
+2. **Flakiness:** UI tests can be flaky due to timing
+3. **Setup:** Emulator must be running
+4. **CI/CD Integration:** GitHub Actions with emulator setup
+5. **Resource Usage:** Emulator consumes significant CPU/memory
 
-### Challenge 2: Working Directory
-**Issue:** Scripts must run from correct directory
-**Solution:** All scripts should `cd simpleGame/` before executing Gradle commands
+### Mitigation Strategies
+- Use `@SdkSuppress` for version-specific tests
+- Use explicit waits instead of implicit timing
+- Use test tags to group fast/slow tests
+- Use Compose UI testing with `waitForIdle()`
+- Run instrumented tests in parallel where possible
 
-### Challenge 3: Permissions
-**Issue:** `gradlew` needs execute permission on Unix
-**Solution:** Check and fix permissions in script: `chmod +x gradlew`
+### Test Data Management
+- Use `FakeGameRepository` for deterministic tests
+- Use seeded random number generators for reproducibility
+- Create test fixtures for common scenarios
+- Isolate test data from production data
 
-### Challenge 4: Java Version
-**Issue:** Requires Java 17
-**Solution:** Check JAVA_HOME at start of script, provide clear error message
-
-### Challenge 5: Build Variants
-**Issue:** Multiple flavors and build types
-**Solution:** Use command-line arguments or default to `standardDebug`
-
-### Challenge 6: Coverage Verification
-**Issue:** Coverage verification might fail during development
-**Solution:** Make coverage verification optional or display warning only
-
-### Challenge 7: Instrumented Tests (NEW)
-**Issue:** Requires Android emulator to be running
-**Solution:**
-- Check for running emulator before attempting tests
-- Provide option to skip if emulator not available
-- Document emulator setup requirements
-- Provide commands to start emulator from script
-
-### Challenge 8: Trivy Security Scanner (NEW)
-**Issue:** Trivy may not be installed on developer's machine
-**Solution:**
-- Check for Trivy installation before running
-- Offer to auto-install with user confirmation
-- Provide installation instructions for Windows/Linux/macOS
-- Fall back to warning if installation declined
-
----
-
-## Output Locations Reference
-
-| Output Type | Location | Notes |
-|------------|----------|-------|
-| APK (debug) | `simpleGame/app/build/outputs/apk/standard/debug/` | `.apk` files |
-| APK (release) | `simpleGame/app/build/outputs/apk/standard/release/` | `.apk` files |
-| Test results | `simpleGame/app/build/test-results/` | XML and binary |
-| Test reports | `simpleGame/app/build/reports/tests/` | HTML |
-| Coverage report | `simpleGame/app/build/reports/jacoco/` | XML + HTML |
-| Lint report | `simpleGame/app/build/reports/lint-results-*.html` | HTML |
-
----
-
-## Commands Reference
-
-### Build Commands
-```bash
-# Debug APK (standard flavor)
-./gradlew assembleStandardDebug
-
-# Release APK (standard flavor)
-./gradlew assembleStandardRelease
-
-# Debug APK (amazon flavor)
-./gradlew assembleAmazonDebug
-
-# Release APK (amazon flavor)
-./gradlew assembleAmazonRelease
-```
-
-### Test Commands
-```bash
-# Unit tests
-./gradlew testStandardDebugUnitTest
-
-# Instrumented tests (requires emulator)
-./gradlew connectedStandardDebugAndroidTest
-
-# Coverage report
-./gradlew jacocoTestReport
-
-# Coverage verification
-./gradlew jacocoTestCoverageVerification
-```
-
-### Lint Commands
-```bash
-# Lint standard debug
-./gradlew lintStandardDebug
-
-# Lint amazon debug
-./gradlew lintAmazonDebug
-```
-
-### Clean Commands
-```bash
-# Clean build outputs
-./gradlew clean
-
-# Clean specific build
-./gradlew cleanStandardDebug
-```
-
-### Security Commands
-```bash
-# Run Trivy security scan
-trivy fs --format table --output report.txt simpleGame/
-
-# Run Trivy with SARIF output (for GitHub Security)
-trivy fs --format sarif --output trivy-results.sarif simpleGame/
-
-# Install Trivy (if not already installed)
-# On Linux/macOS:
-curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
-
-# On Windows (using Chocolatey):
-choco install trivy
-```
+### Mock Strategy
+- Mock external dependencies (DataStore, analytics)
+- Use Fake implementations for repository
+- Avoid over-mocking (test real interactions)
+- Use MockK's `relaxed = false` for strict verification
 
 ---
 
 ## Next Steps
 
-1. ✅ Create task plan
-2. ✅ Document findings
-3. ✅ Create build scripts (Phase 2)
-4. ✅ Create test scripts including instrumented tests (Phase 3)
-5. ✅ Create lint scripts (Phase 5)
-6. ✅ Create security scan scripts with Trivy (Phase 4)
-7. ✅ Create combined script (Phase 6)
-8. ✅ Create documentation (Phase 8)
-9. ✅ Test and validate (Phase 9)
-10. ❌ Google Play deployment (Phase 10 - Future)
+1. ✅ **Phase 1:** Complete - Analysis done
+2. ⏳ **Phase 2:** Fix 3 failing tests (PREREQUISITE)
+3. ⏳ **Phase 3:** Create gameplay scenario tests
+4. ⏳ **Phase 4:** Create UI component tests
+5. ⏳ **Phase 5:** Expand integration tests
+6. ⏳ **Phase 6:** Measure and improve coverage
+7. ⏳ **Phase 7:** Add performance tests (optional)
+8. ⏳ **Phase 8:** Create test execution scripts
+9. ⏳ **Phase 9:** Write documentation
+10. ⏳ **Phase 10:** Final validation
 
 ---
 
-## Validation Results (Session 4: 2025-02-07)
+## Recommendations
 
-### Environment Tested
-- **OS:** Windows 11
-- **Shell:** PowerShell 5.x (via powershell.exe)
-- **Gradle:** 8.9 (downloaded during validation)
-- **Java:** 21 (from Android Studio JBR)
+### Immediate Actions (This Session)
+1. **Fix the 3 failing tests** - Must do before adding more tests
+2. **Run coverage report** - Establish baseline
+3. **Create test infrastructure** - Base classes, utilities
 
-### Script Validation Summary
+### This Week
+1. Implement Phase 3 (Gameplay Scenarios)
+2. Start Phase 4 (UI Components)
 
-| Script | Syntax | Functionality | Issues Found | Status |
-|--------|--------|---------------|--------------|--------|
-| build.ps1 | ✅ Valid | ✅ Works | Time format fixed | ✅ Ready |
-| test.ps1 | ✅ Valid | ⚠️ Needs SDK | Percentages, time fixed | ✅ Ready |
-| lint.ps1 | ✅ Valid | ⚠️ Needs SDK | Time format fixed | ✅ Ready |
-| security.ps1 | ✅ Valid | ✅ Works | Time format fixed | ✅ Ready |
-| run-all.ps1 | ✅ Valid | ⚠️ Needs SDK | Time format fixed | ✅ Ready |
-| pre-commit.ps1 | ✅ Valid | ⚠️ Needs SDK | Time format fixed | ✅ Ready |
-| install-dependencies.ps1 | ⚠️ Not tested | - | - | ⏳ Pending |
-| Bash scripts (.sh) | ⏳ Not tested | - | - | ⏳ Pending |
+### Next Week
+1. Complete Phase 4
+2. Implement Phase 5 (Integration)
+3. Start Phase 6 (Coverage)
 
-### Fixes Applied
-
-**1. PowerShell String Escaping Issues**
-- **Problem:** PowerShell parser errors with percentage signs and time format strings
-- **Root Cause:**
-  - `%` is a special character in PowerShell (used with `-f` format operator)
-  - `.ToString('mm\:ss')` was not properly escaping backslashes for .NET format strings
-- **Solution:**
-  - Escaped percentages: `90%` → `90``%`
-  - Double-escaped backslashes: `'mm\:ss'` → `'mm\\:ss'`
-- **Files Modified:** build.ps1, test.ps1, lint.ps1, run-all.ps1, security.ps1, pre-commit.ps1
-
-### Known Limitations
-
-1. **PATH Inheritance:** Scripts must be run in native PowerShell, not via `powershell.exe -File` from bash
-2. **local.properties Required:** Android SDK location must be configured in `simpleGame/local.properties`
-3. **Bash Scripts:** Not tested on Linux/macOS - validation deferred
-4. **Trivy Optional:** Security scan requires Trivy installation (script offers to install)
-
-### Recommendations
-
-1. **Before Using Scripts:**
-   - Run `install-dependencies.ps1` OR
-   - Ensure Java 17 and Android SDK are installed
-   - Create `simpleGame/local.properties` with: `sdk.dir=<path to Android SDK>`
-
-2. **For First-Time Setup:**
-   ```powershell
-   # Option 1: Automated install (requires Chocolatey and Admin)
-   scripts\local-ci\install-dependencies.ps1
-
-   # Option 2: Manual setup
-   # 1. Install Java 17 from https://adoptium.net/
-   # 2. Install Android Studio from https://developer.android.com/studio
-   # 3. Create simpleGame\local.properties with SDK path
-   ```
-
-3. **Running Scripts:**
-   ```powershell
-   # From PowerShell (recommended)
-   cd C:\Users\plner\AndroidStudioProjects\gravityWell\GravityWell
-   .\scripts\local-ci\run-all.ps1
-
-   # NOT from bash (PATH issues)
-   ```
+### Following Week
+1. Complete Phase 6
+2. Phase 7 (Performance - optional)
+3. Phase 8-9 (Documentation)
 
 ---
 
-## Validation Results (Session 5: 2026-02-08)
+## Conclusion
 
-### Final Validation Summary
+The Gravity Well game has a solid foundation with 39 existing unit tests, but requires:
+1. **Immediate fixes** for 3 failing tests
+2. **Comprehensive expansion** to reach 200+ tests
+3. **95% coverage** through systematic testing
+4. **Emulator-based tests** for gameplay verification
+5. **UI component tests** for visual correctness
 
-**All 8 PowerShell scripts validated and ready for production use.**
-
-| Script | Syntax | Prerequisites | Status |
-|--------|--------|---------------|--------|
-| build.ps1 | ✅ Valid | ✅ Gradle working | ✅ Ready |
-| test.ps1 | ✅ Valid | ✅ Fixed time format | ✅ Ready |
-| lint.ps1 | ✅ Valid | ✅ Gradle working | ✅ Ready |
-| security.ps1 | ✅ Valid | ⚠️ Trivy optional | ✅ Ready |
-| run-all.ps1 | ✅ Valid | ✅ All dependencies | ✅ Ready |
-| pre-commit.ps1 | ✅ Valid | ✅ Fast validation | ✅ Ready |
-| install-dependencies.ps1 | ✅ Valid | ⚠️ Needs admin | ✅ Ready |
-| install-git-hooks.ps1 | ✅ Valid | ✅ Git hooks | ✅ Ready |
-
-### Fixes Applied (Session 5)
-
-**test.ps1 Time Format Strings:**
-- **Problem:** 4 occurrences of `.ToString('mm\:ss')` causing parse errors
-- **Fixed:** Changed to `.ToString('mm\\:ss')` for proper .NET format escaping
-- **Lines:** 93, 96, 136, 139
-
-### Environment Validation
-
-**Working Configuration:**
-- OS: Windows 11
-- Shell: PowerShell 5.x
-- Gradle: 8.9
-- Android SDK: Configured in local.properties
-- Build directory: `simpleGame/`
-
-**Optional Components:**
-- Trivy: Not installed (script will offer to install)
-- ADB: Not in PATH (instrumented tests require emulator)
-- Java: Not in PATH (Gradle uses embedded/Android Studio Java)
-
-### Usage Recommendations
-
-**Correct:**
-```powershell
-# From PowerShell directly
-cd C:\Users\plner\AndroidStudioProjects\gravityWell\GravityWell
-.\scripts\local-ci\run-all.ps1
-```
-
-**Incorrect:**
-```bash
-# From bash - causes Unicode corruption
-powershell.exe -File scripts/local-ci/run-all.ps1
-```
-
-### Test Report
-
-Comprehensive test report created: `CI_TEST_REPORT.md`
-
-**Contents:**
-- Detailed test results for each script
-- Prerequisites checklist
-- Known issues and workarounds
-- Usage examples
-- Next steps
-
----
-
-## Migration Complete
-
-**Status:** ✅ All 9 core phases completed successfully + Final validation (Session 5)
-
-**Summary:**
-- ✅ 14 PowerShell scripts created and validated
-- ✅ 14 Bash scripts created (validation pending on Unix)
-- ✅ Comprehensive documentation (LOCAL_CI.md)
-- ✅ Dependency installation script
-- ✅ All syntax errors fixed
-- ✅ Ready for production use (after SDK setup)
-
-**Total Lines of Code:** ~2,400 lines across 28 scripts (PS + Bash)
-
-**Remaining Work (Optional):**
-- ⏳ Test Bash scripts on Linux/macOS
-- ⏳ Phase 10: Google Play deployment (future work)
-- ⏳ Update README.md to reference LOCAL_CI.md
-
----
-
-## Updated Migration Scope
-
-### Changes Made (2025-02-07)
-
-**Added to Local Migration:**
-- ✅ Instrumented tests (with emulator setup)
-- ✅ Security scanning (Trivy with auto-install)
-
-**Removed from Scope:**
-- ❌ Slack notifications (not needed for local)
-
-**Deferred to Later:**
-- ⏳ Google Play deployment (Phase 10 - future work)
-
-### Rationale
-
-1. **Instrumented Tests**: While complex, having them run locally (with emulator) catches issues that unit tests miss. Will provide clear documentation and fallback options.
-
-2. **Security Scanning**: Trivy is lightweight and easy to install. Running locally helps developers catch vulnerabilities early before pushing to CI.
-
-3. **Slack Notifications**: Not needed for local development since the developer is already at the terminal watching the output.
-
-4. **Play Store Deployment**: Complex setup with service accounts and API keys. Better handled in GitHub Actions for now, with potential local support in Phase 10.
-
+With dedicated effort over 2-3 weeks, the test suite can be comprehensive, reliable, and serve as a foundation for confident development and deployment.
