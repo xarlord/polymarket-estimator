@@ -5,12 +5,23 @@ import com.gravitywell.game.domain.entity.*
 import com.gravitywell.game.domain.usecase.*
 import com.gravitywell.game.presentation.game.GameUiState
 import com.gravitywell.game.presentation.game.canvas.CanvasGameState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.jupiter.api.AfterAll
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.BeforeAll
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
@@ -26,6 +37,22 @@ class IntegrationTest {
     private lateinit var resetGame: ResetGameUseCase
     private lateinit var endGame: EndGameUseCase
     private lateinit var gravityReversal: GravityReversalUseCase
+
+    companion object {
+        private val testDispatcher = UnconfinedTestDispatcher()
+
+        @BeforeAll
+        @JvmStatic
+        fun setupDispatchers() {
+            Dispatchers.setMain(testDispatcher)
+        }
+
+        @AfterAll
+        @JvmStatic
+        fun tearDownDispatchers() {
+            Dispatchers.resetMain()
+        }
+    }
 
     @BeforeEach
     fun setup() {

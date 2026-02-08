@@ -26,8 +26,8 @@ class GamePreferencesTest {
     @BeforeEach
     fun setup() {
         // Setup default mock behaviors
-        coEvery { mockDataStore.edit(any(), any()) } coAnswers {
-            val transform = secondArg<(MutablePreferences) -> Unit>()
+        coEvery { mockDataStore.edit(any()) } coAnswers {
+            val transform = firstArg<suspend (MutablePreferences) -> Unit>()
             val mockPrefs = mockk<MutablePreferences>(relaxed = true)
             transform(mockPrefs)
             mockPrefs
@@ -76,7 +76,7 @@ class GamePreferencesTest {
         fun `updates sound enabled preference`() = runTest {
             gamePreferences.setSoundEnabled(false)
 
-            coVerify { mockDataStore.edit(any(), any()) }
+            coVerify { mockDataStore.edit(any()) }
         }
     }
 
@@ -133,7 +133,7 @@ class GamePreferencesTest {
             val mockMutablePrefs = mockk<MutablePreferences>(relaxed = true)
             coEvery { mockDataStore.data } returns flowOf(prefs)
             coEvery {
-                mockDataStore.edit(any(), any())
+                mockDataStore.edit(any())
             } coAnswers {
                 val transform = secondArg<(MutablePreferences) -> Unit>()
                 transform(mockMutablePrefs)
@@ -153,7 +153,7 @@ class GamePreferencesTest {
             val mockMutablePrefs = mockk<MutablePreferences>(relaxed = true)
             coEvery { mockDataStore.data } returns flowOf(prefs)
             coEvery {
-                mockDataStore.edit(any(), any())
+                mockDataStore.edit(any())
             } coAnswers {
                 val transform = secondArg<(MutablePreferences) -> Unit>()
                 transform(mockMutablePrefs)
@@ -174,7 +174,7 @@ class GamePreferencesTest {
         fun `removes current score and distance from preferences`() = runTest {
             gamePreferences.clearCurrentGame()
 
-            coVerify { mockDataStore.edit(any(), any()) }
+            coVerify { mockDataStore.edit(any()) }
         }
     }
 }

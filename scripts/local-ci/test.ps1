@@ -90,10 +90,10 @@ Write-Info ""
 
 if ($UnitTestsExitCode -eq 0) {
     Write-Success "✓ Unit tests passed"
-    Write-Info "Time: $($UnitTestsTime.ToString('mm\:ss'))"
+    Write-Info "Time: $($UnitTestsTime.ToString('mm\\:ss'))"
 } else {
     Write-Error "✗ Unit tests failed"
-    Write-Info "Time: $($UnitTestsTime.ToString('mm\:ss'))"
+    Write-Info "Time: $($UnitTestsTime.ToString('mm\\:ss'))"
     $TestExitCode = 2
 }
 
@@ -133,10 +133,10 @@ if (-not $SkipInstrumented) {
 
         if ($InstrumentedExitCode -eq 0) {
             Write-Success "✓ Instrumented tests passed"
-            Write-Info "Time: $($InstrumentedTime.ToString('mm\:ss'))"
+            Write-Info "Time: $($InstrumentedTime.ToString('mm\\:ss'))"
         } else {
             Write-Error "✗ Instrumented tests failed"
-            Write-Info "Time: $($InstrumentedTime.ToString('mm\:ss'))"
+            Write-Info "Time: $($InstrumentedTime.ToString('mm\\:ss'))"
             $TestExitCode = 2
         }
     } else {

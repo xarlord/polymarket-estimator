@@ -3,6 +3,7 @@ package com.gravitywell.game.domain.usecase
 import com.gravitywell.game.data.FakeGameRepository
 import com.gravitywell.game.domain.entity.*
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested

@@ -132,7 +132,7 @@ class GameStateTest {
         }
 
         @Test
-        fun `returns 1.2x multiplier for streak 3-4`() {
+        fun `returns 1-2x multiplier for streak 3-4`() {
             listOf(3, 4).forEach { streak ->
                 val state = GameState(streak = streak)
                 assertEquals(1.2f, state.getComboMultiplier(), "Failed for streak: $streak")
@@ -140,7 +140,7 @@ class GameStateTest {
         }
 
         @Test
-        fun `returns 1.5x multiplier for streak 5-9`() {
+        fun `returns 1-5x multiplier for streak 5-9`() {
             listOf(5, 6, 7, 8, 9).forEach { streak ->
                 val state = GameState(streak = streak)
                 assertEquals(1.5f, state.getComboMultiplier(), "Failed for streak: $streak")

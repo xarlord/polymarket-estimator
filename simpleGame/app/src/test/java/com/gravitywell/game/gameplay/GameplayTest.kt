@@ -3,13 +3,18 @@ package com.gravitywell.game.gameplay
 import com.gravitywell.game.data.FakeGameRepository
 import com.gravitywell.game.domain.entity.*
 import com.gravitywell.game.domain.usecase.*
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -31,7 +36,7 @@ class GameplayTest {
     private lateinit var currentState: GameState
 
     @BeforeEach
-    fun setup() {
+    fun setup() = runTest {
         repository = FakeGameRepository()
         gamePhysics = GamePhysicsUseCase(repository, ObstacleGeneratorUseCase(repository))
         resetGame = ResetGameUseCase(repository)
@@ -70,11 +75,11 @@ class GameplayTest {
             // 5. Continue until game over (particle out of bounds)
             var gameOver = false
             repeat(100) {
-                currentState = gamePhysics(currentState, 0.1f, 1080f, 2340f)
-                if (currentState == null) {
+                val newState = gamePhysics(currentState, 0.1f, 1080f, 2340f)
+                if (newState == null) {
                     gameOver = true
                 } else {
-                    this.currentState = currentState
+                    currentState = newState
                 }
             }
 
@@ -210,7 +215,7 @@ class GameplayTest {
 
             currentState = startGame(currentState.copy(
                 particle = Particle(x = 540f, y = 900f, radius = 10f),
-                gravityWells = persistentListOf(*wells),
+                gravityWells = persistentListOf(wells[0], wells[1], wells[2]),
                 obstacles = persistentListOf()
             ))
 
