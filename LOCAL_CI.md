@@ -101,6 +101,40 @@ adb version    # Should show Android Debug Bridge
 | `pre-commit` | Quick validation before commit | `pre-commit.ps1` | `pre-commit.sh` |
 | `install-git-hooks` | Install pre-commit hook | `install-git-hooks.ps1` | `install-git-hooks.sh` |
 
+### Test Execution Scripts (Phase 8)
+
+| Script | Purpose | Duration | When to Use |
+|--------|---------|----------|-------------|
+| `run-smoke-tests` | Quick sanity check | < 2 min | Rapid iteration, basic validation |
+| `run-regression-tests` | Full validation | ~10 min | Before commits, PR validation |
+| `run-coverage-tests` | Coverage verification | ~15 min | Before PRs, coverage review |
+| `run-full-tests` | Complete suite | ~30 min | Final validation, pre-release |
+
+**Location:** `scripts/testing/`
+
+**PowerShell (Windows):**
+```powershell
+# Quick sanity check (< 2 minutes)
+.\scripts\testing\run-smoke-tests.ps1
+
+# Full validation (~10 minutes)
+.\scripts\testing\run-regression-tests.ps1
+
+# Coverage verification (~15 minutes)
+.\scripts\testing\run-coverage-tests.ps1
+
+# Complete suite (~30 minutes)
+.\scripts\testing\run-full-tests.ps1 -SkipEmulator
+```
+
+**Bash (Linux/macOS):**
+```bash
+# Complete suite (~30 minutes)
+./scripts/testing/run-full-tests.sh --skip-emulator
+```
+
+**Documentation:** See `scripts/testing/README.md` for detailed usage
+
 ---
 
 ## Usage Examples
@@ -536,6 +570,35 @@ tasks.register<JacocoCoverageVerification>("jacocoTestCoverageVerification") {
 - Faster feedback (run only what you need)
 - Debugging specific failures
 - Parallel execution on multiple machines
+
+### Q: When should I use test execution scripts vs local CI scripts?
+
+**A:**
+- **Local CI scripts** (`scripts/local-ci/`): Comprehensive CI/CD pipeline including build, test, lint, security
+- **Test execution scripts** (`scripts/testing/`): Focused test execution with timing and reporting
+
+**Use local CI scripts when:**
+- You want complete CI/CD pipeline validation
+- You need build + test + lint + security together
+- You're preparing for PR submission
+
+**Use test execution scripts when:**
+- You want focused test execution
+- You need timing and performance metrics
+- You're doing rapid test iteration
+- You want to run specific test categories (smoke, regression, coverage)
+
+**Example workflow:**
+```powershell
+# Rapid iteration - use smoke tests (fast)
+.\scripts\testing\run-smoke-tests.ps1
+
+# Before commit - use regression tests (comprehensive)
+.\scripts\testing\run-regression-tests.ps1
+
+# Before PR - use full local CI (complete validation)
+.\scripts\local-ci\run-all.ps1
+```
 
 ### Q: Can I run scripts in parallel?
 
