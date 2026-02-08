@@ -209,7 +209,7 @@ steps:
       # Note: Release APK build handled separately
       # This stage prepares release assets
       - |
-        echo "Release preparation for ${{CI_COMMIT_TAG}}"
+        echo "Release preparation for ${CI_COMMIT_TAG}"
         # Create release directory
         mkdir -p release
         # Copy debug APK as placeholder (release APK should be built separately)
@@ -225,23 +225,23 @@ steps:
       evaluate: 'CI_COMMIT_TAG != null'
 
 # ========== Pipeline Actions ==========
-# Notify on pipeline completion
-notify:
-  image: plugins/slack
-  settings:
-    webhook: https://hooks.slack.com/services/YOUR/WEBHOOK/URL
-    channel: ci-cd
-  when:
-    status:
-      - success
-      - failure
-  template: |
-    Build {{build.number}} finished with status {{build.status}}.
-    Commit: {{commit.sha[:8]}} by {{commit.author}}
-    Branch: {{commit.branch}}
-    {{if build.link}}
-    View details: {{build.link}}
-    {{end}}
+# Notify on pipeline completion (DISABLED - configure Slack webhook to enable)
+# notify:
+#   image: plugins/slack
+#   settings:
+#     webhook: https://hooks.slack.com/services/YOUR/WEBHOOK/URL
+#     channel: ci-cd
+#   when:
+#     status:
+#       - success
+#       - failure
+#   template: |
+#     Build {{build.number}} finished with status {{build.status}}.
+#     Commit: {{commit.sha[:8]}} by {{commit.author}}
+#     Branch: {{commit.branch}}
+#     {{if build.link}}
+#     View details: {{build.link}}
+#     {{end}}
 
 # ========== Volumes for Caching ==========
 volumes:
@@ -263,9 +263,8 @@ platform:
 
 # ========== Triggers ==========
 skip_clone: false
-clone_depth: 0
+clone_depth: 50
 
 # ========== Workspace Configuration ==========
 workspace:
   base: /woodpecker/src
-  path: simpleGame
