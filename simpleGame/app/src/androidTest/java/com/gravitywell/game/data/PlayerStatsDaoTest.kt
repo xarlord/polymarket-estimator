@@ -13,8 +13,8 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import kotlin.test.assertEquals
-import kotlin.test.assertNull
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 
 /**
  * Integration tests for PlayerStatsDao.
@@ -39,7 +39,7 @@ class PlayerStatsDaoTest {
     }
 
     @Test
-    fun `insertPlayerStats inserts and retrieves stats`() = runTest {
+    fun insertPlayerStats_insertsAndRetrievesStats() = runTest {
         val stats = PlayerStatsEntity(
             total_games_played = 5,
             total_distance = 1000f,
@@ -62,13 +62,13 @@ class PlayerStatsDaoTest {
     }
 
     @Test
-    fun `getPlayerStats returns null when no stats exist`() = runTest {
+    fun getPlayerStats_returnsNullWhenNoStatsExist() = runTest {
         val result = dao.getPlayerStatsSync()
         assertNull(result)
     }
 
     @Test
-    fun `incrementGamesPlayed increments total games`() = runTest {
+    fun incrementGamesPlayed_incrementsTotalGames() = runTest {
         dao.insertPlayerStats(
             PlayerStatsEntity(total_games_played = 1)
         )
@@ -80,7 +80,7 @@ class PlayerStatsDaoTest {
     }
 
     @Test
-    fun `addDistance accumulates total distance`() = runTest {
+    fun addDistance_accumulatesTotalDistance() = runTest {
         dao.insertPlayerStats(
             PlayerStatsEntity(total_distance = 500f)
         )
@@ -92,7 +92,7 @@ class PlayerStatsDaoTest {
     }
 
     @Test
-    fun `incrementCollectibles increments total collectibles`() = runTest {
+    fun incrementCollectibles_incrementsTotalCollectibles() = runTest {
         dao.insertPlayerStats(
             PlayerStatsEntity(total_collectibles = 5)
         )
@@ -104,7 +104,7 @@ class PlayerStatsDaoTest {
     }
 
     @Test
-    fun `updateLongestStreak updates when new streak is higher`() = runTest {
+    fun updateLongestStreak_updatesWhenNewStreakIsHigher() = runTest {
         dao.insertPlayerStats(
             PlayerStatsEntity(longest_streak = 5)
         )
@@ -116,7 +116,7 @@ class PlayerStatsDaoTest {
     }
 
     @Test
-    fun `updateLongestStreak keeps existing when new streak is lower`() = runTest {
+    fun updateLongestStreak_keepsExistingWhenNewStreakIsLower() = runTest {
         dao.insertPlayerStats(
             PlayerStatsEntity(longest_streak = 10)
         )
@@ -128,18 +128,18 @@ class PlayerStatsDaoTest {
     }
 
     @Test
-    fun `getPlayerStats emits flow updates`() = runTest {
+    fun getPlayerStats_emitsFlowUpdates() = runTest {
         dao.insertPlayerStats(
             PlayerStatsEntity(total_games_played = 1)
         )
 
         val flow = dao.getPlayerStats()
-        val first = flow.first()
+        val first = flow.first()!!
         assertEquals(1, first.total_games_played)
 
         dao.incrementGamesPlayed()
 
-        val second = flow.first()
+        val second = flow.first()!!
         assertEquals(2, second.total_games_played)
     }
 }

@@ -21,6 +21,8 @@ class ResultsScreenTest {
     fun gameOverText_isDisplayed() {
         composeTestRule.setContent {
             ResultsScreen(
+                score = 100,
+                isHighScore = false,
                 onPlayAgain = {},
                 onMainMenu = {}
             )
@@ -35,6 +37,8 @@ class ResultsScreenTest {
         var playAgainClicked = false
         composeTestRule.setContent {
             ResultsScreen(
+                score = 100,
+                isHighScore = false,
                 onPlayAgain = { playAgainClicked = true },
                 onMainMenu = {}
             )
@@ -51,6 +55,8 @@ class ResultsScreenTest {
         var mainMenuClicked = false
         composeTestRule.setContent {
             ResultsScreen(
+                score = 100,
+                isHighScore = false,
                 onPlayAgain = {},
                 onMainMenu = { mainMenuClicked = true }
             )
@@ -66,6 +72,8 @@ class ResultsScreenTest {
     fun allButtons_areClickable() {
         composeTestRule.setContent {
             ResultsScreen(
+                score = 100,
+                isHighScore = false,
                 onPlayAgain = {},
                 onMainMenu = {}
             )
@@ -82,6 +90,8 @@ class ResultsScreenTest {
     fun playAgainButton_isLarger_thanMainMenuButton() {
         composeTestRule.setContent {
             ResultsScreen(
+                score = 100,
+                isHighScore = false,
                 onPlayAgain = {},
                 onMainMenu = {}
             )

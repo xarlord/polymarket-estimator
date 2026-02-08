@@ -338,14 +338,51 @@ com.gravitywell.game/
 
 ---
 
+## Windows File Lock Issue (Session 3: 2026-02-08)
+
+### Problem
+JaCoCo coverage report fails on Windows due to file lock:
+```
+java.io.IOException: Unable to delete directory
+...build/test-results/testStandardDebugUnitTest/binary
+- output.bin (file locked by Java process)
+```
+
+### Attempted Solutions
+1. Kill Java processes - Gradle daemon restarts
+2. Delete directories using robocopy - File remains locked
+3. Rename locked file before deletion - File reappears
+4. Run tests in background - Same issue
+5. Run with --no-daemon - Same issue
+
+### Root Cause
+Gradle's test runner creates output.bin and keeps it open during execution.
+On Windows, the file handle is not released quickly enough, causing
+subsequent test runs to fail when trying to clean the directory.
+
+### Workaround Options
+1. **Skip coverage measurement on Windows** - Run JaCoCo only on CI (Linux)
+2. **Use gradlew clean before tests** - Adds ~30 seconds to build time
+3. **Disable parallel test execution** - May prevent file lock
+4. **Use different test output directory** - Configure separate output per variant
+
+### Decision
+**SKIP** baseline coverage measurement for now. Proceed with Phase 3 (Emulator Tests).
+Coverage can be measured:
+- On GitHub Actions CI (Linux/macOS) - no file lock issues
+- Later when Windows-specific solution is implemented
+- Using Android Studio's built-in coverage tool (IDE-based)
+
+---
+
 ## Next Steps
 
 1. ✅ **Phase 1:** Complete - Analysis done
-2. ⏳ **Phase 2:** Fix 3 failing tests (PREREQUISITE)
-3. ⏳ **Phase 3:** Create gameplay scenario tests
+2. ✅ **Phase 2:** Complete - All tests fixed (39/39 passing)
+3. ⏳ **Phase 3:** Create gameplay scenario tests (NEXT - Emulator-based)
 4. ⏳ **Phase 4:** Create UI component tests
 5. ⏳ **Phase 5:** Expand integration tests
-6. ⏳ **Phase 6:** Measure and improve coverage
+6. ⏳ **Phase 6:** Measure and improve coverage (deferred - Windows file lock issue)
 7. ⏳ **Phase 7:** Add performance tests (optional)
 8. ⏳ **Phase 8:** Create test execution scripts
 9. ⏳ **Phase 9:** Write documentation

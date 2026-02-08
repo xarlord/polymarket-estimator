@@ -69,7 +69,7 @@ class MainMenuScreenTest {
         }
 
         composeTestRule.onNodeWithText("PLAY")
-            .assert(isDisplayed())
+            .assertIsDisplayed()
             .assert(hasMinTouchTargetSize())
     }
 }
