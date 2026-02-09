@@ -540,33 +540,41 @@ start simpleGame/app/build/reports/jacoco/jacocoTestReport/html/index.html
 
 ## CI/CD Integration
 
-### Woodpecker CI
+### Jenkins Multi-Agent CI/CD
 
-**Configuration:** `.woodpecker.yml`
+**Configuration:** `Jenkinsfile` in project root
+
+**Platform:** Jenkins with 3 agents
+- agent-build (2 executors) - Build APKs
+- agent-test (2 executors) - Run tests
+- agent-util (2 executors) - Quality checks
 
 **Pipeline stages:**
-1. Build - `assembleStandardDebug`
-2. Test - Unit tests + coverage (80% min)
-3. Lint - `lintStandardDebug`
-4. Security - Trivy vulnerability scanner
-5. Instrumented Tests - API 29 emulator (optional)
-6. Artifacts - APK, test results, coverage, lint, security
-7. Release - Tag-based (if applicable)
+1. Pre-Flight Checks - Environment validation
+2. Checkout - Source code retrieval
+3. Security Scan - Secret and vulnerability scanning
+4. Build APK - Compile Standard Debug APK
+5. Test Execution - Unit tests + coverage
+6. Android Lint - Code quality checks
+7. Quality Gates - Enforce 95% coverage, all tests pass
+8. Self-Healing - Cleanup and preparation
 
-**Skip tests in commits:**
-- `[skip ci]` - Skip all CI
-- `[skip instrumented]` - Skip emulator tests only
+**Coverage enforcement:** 95% minimum (blocks build if below)
 
-**Triggers:**
-- Push to main, develop, new-main
-- Pull requests to main, develop
-- Tagged releases
+**Access:**
+- Local: http://localhost:8080
+- Remote (Tailscale): http://pepe-pc.tail5e0de4.ts.net:8080
 
-### GitHub Actions (Disabled)
+**Monitoring:**
+- Grafana: http://localhost:3001 (admin/admin)
+- Prometheus: http://localhost:9090
 
-**Status:** Disabled (renamed to `.github/workflows/ci.yml.disabled`)
+**See:** `docs/JENKINS_CI.md` for complete Jenkins documentation
 
-**To re-enable:** Rename `ci.yml.disabled` back to `ci.yml`
+### GitHub Actions (Not Used)
+
+**Status:** Not configured for this project
+**CI/CD:** Handled by Jenkins multi-agent pipeline
 
 ---
 
