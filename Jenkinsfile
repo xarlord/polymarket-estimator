@@ -12,7 +12,8 @@ pipeline {
         JAVA_VERSION = '17'
         COVERAGE_TARGET = '0.95'
         BUILD_VARIANT = 'standard'
-        PROJECT_DIR = "simpleGame"  // Android project subdirectory
+        BUILD_VARIANT_CAP = 'Standard'  // Capitalized version for Gradle tasks
+        PROJECT_DIR = "simpleGame"
     }
 
     stages {
@@ -85,14 +86,14 @@ pipeline {
                     echo "🔨 Building APKs"
                 }
 
-                sh '''
+                sh """
                     cd ${PROJECT_DIR}
                     echo "Cleaning previous builds..."
                     ./gradlew clean
                     echo "Building ${BUILD_VARIANT} Debug APK..."
-                    ./gradlew assemble${BUILD_VARIANT.capitalize()}Debug --no-daemon --stacktrace
+                    ./gradlew assemble${BUILD_VARIANT_CAP}Debug --no-daemon --stacktrace
                     echo "Build completed successfully ✓"
-                '''
+                """
 
                 // Archive APK
                 archiveArtifacts artifacts: '${PROJECT_DIR}/app/build/outputs/apk/**/*.apk', fingerprint: true
@@ -105,12 +106,12 @@ pipeline {
                     echo "🧪 Running Tests"
                 }
 
-                sh '''
+                sh """
                     cd ${PROJECT_DIR}
                     echo "Running unit tests..."
-                    ./gradlew test${BUILD_VARIANT.capitalize()}DebugUnitTest --no-daemon --stacktrace
+                    ./gradlew test${BUILD_VARIANT_CAP}DebugUnitTest --no-daemon --stacktrace
                     echo "Unit tests completed ✓"
-                '''
+                """
 
                 // Publish test results (allowEmptyResults handles case when no tests exist)
                 junit testResults: '${PROJECT_DIR}/app/build/test-results/**/*.xml', allowEmptyResults: true
@@ -123,12 +124,12 @@ pipeline {
                     echo "🔍 Running Android Lint"
                 }
 
-                sh '''
+                sh """
                     cd ${PROJECT_DIR}
                     echo "Running lint analysis..."
-                    ./gradlew lint${BUILD_VARIANT.capitalize()}Debug --no-daemon --stacktrace
+                    ./gradlew lint${BUILD_VARIANT_CAP}Debug --no-daemon --stacktrace
                     echo "Lint analysis completed ✓"
-                '''
+                """
 
                 // Publish lint results
                 androidLint pattern: '${PROJECT_DIR}/app/build/reports/lint-results-*.xml', canComputeNew: false
