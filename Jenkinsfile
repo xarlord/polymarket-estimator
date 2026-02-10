@@ -124,13 +124,8 @@ pipeline {
                     echo "Unit tests completed ✓"
                 '''
 
-                // Publish test results
+                // Publish test results (allowEmptyResults handles case when no tests exist)
                 junit testResults: 'simpleGame/app/build/test-results/**/*.xml', allowEmptyResults: true
-            }
-            post {
-                always {
-                    junit 'simpleGame/app/build/test-results/**/*.xml' || echo "No test results found"
-                }
             }
         }
 
@@ -218,16 +213,10 @@ pipeline {
 
         failure {
             echo "❌ Pipeline FAILED"
-            // Notifications can be added here
         }
 
         unstable {
             echo "⚠️ Pipeline UNSTABLE (some tests failed or coverage below target)"
-        }
-
-        always {
-            // Clean up workspace
-            cleanWs()
         }
     }
 }
