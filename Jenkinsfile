@@ -1,5 +1,5 @@
 pipeline {
-    agent none
+    agent any
 
     options {
         buildDiscarder(logRotator(numToKeepStr: '30'))
@@ -16,9 +16,6 @@ pipeline {
 
     stages {
         stage('Pre-Flight Checks') {
-            agent {
-                label 'agent-util'
-            }
             steps {
                 script {
                     echo "🔍 Pre-Flight Checks"
@@ -38,9 +35,6 @@ pipeline {
         }
 
         stage('Checkout') {
-            agent {
-                label 'agent-util'
-            }
             steps {
                 script {
                     echo "📥 Checking out source code"
@@ -57,9 +51,6 @@ pipeline {
         }
 
         stage('Security Scan') {
-            agent {
-                label 'agent-util'
-            }
             steps {
                 script {
                     echo "🔒 Security Scanning"
@@ -86,9 +77,6 @@ pipeline {
         }
 
         stage('Build APK') {
-            agent {
-                label 'agent-build'
-            }
             steps {
                 script {
                     echo "🔨 Building APKs"
@@ -109,9 +97,6 @@ pipeline {
         }
 
         stage('Test Execution') {
-            agent {
-                label 'agent-test'
-            }
             steps {
                 script {
                     echo "🧪 Running Tests"
@@ -130,9 +115,6 @@ pipeline {
         }
 
         stage('Android Lint') {
-            agent {
-                label 'agent-util'
-            }
             steps {
                 script {
                     echo "🔍 Running Android Lint"
@@ -151,9 +133,6 @@ pipeline {
         }
 
         stage('Quality Gates') {
-            agent {
-                label 'agent-test'
-            }
             steps {
                 script {
                     echo "🚪 Enforcing Quality Gates"
@@ -177,9 +156,6 @@ pipeline {
         }
 
         stage('Self-Healing') {
-            agent {
-                label 'agent-util'
-            }
             steps {
                 script {
                     echo "🔄 Self-Healing & Cleanup"
