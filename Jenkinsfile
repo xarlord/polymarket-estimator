@@ -12,8 +12,15 @@ pipeline {
         JAVA_VERSION = '17'
         COVERAGE_TARGET = '0.95'
         BUILD_VARIANT = 'standard'
-        BUILD_VARIANT_CAP = 'Standard'  // Capitalized version for Gradle tasks
+        BUILD_VARIANT_CAP = 'Standard'
         PROJECT_DIR = "simpleGame"
+
+        // Android SDK Configuration
+        // Adjust this path based on your Jenkins agent setup:
+        // - If Jenkins agent can access Windows FS: /mnt/c/Users/plner/AppData/Local/Android/Sdk
+        // - If Android SDK is in container: /opt/android-sdk
+        ANDROID_HOME = '/opt/android-sdk'
+        ANDROID_SDK_ROOT = '/opt/android-sdk'
     }
 
     stages {
@@ -25,6 +32,7 @@ pipeline {
                     echo "Build Variant: ${BUILD_VARIANT}"
                     echo "Coverage Target: ${COVERAGE_TARGET}"
                     echo "Project Directory: ${PROJECT_DIR}"
+                    echo "Android SDK: ${ANDROID_HOME}"
                 }
 
                 sh '''
@@ -35,6 +43,25 @@ pipeline {
                     ./gradlew --version
                     echo "Pre-flight checks passed ✓"
                 '''
+            }
+        }
+
+        stage('Setup Android SDK') {
+            steps {
+                script {
+                    echo "📱 Setting up Android SDK"
+                }
+
+                // Create local.properties if it doesn't exist
+                sh """
+                    if [ ! -f ${PROJECT_DIR}/local.properties ]; then
+                        echo "Creating local.properties..."
+                        echo "sdk.dir=${ANDROID_HOME}" > ${PROJECT_DIR}/local.properties
+                        echo "✓ Created local.properties"
+                    else
+                        echo "✓ local.properties already exists"
+                    fi
+                """
             }
         }
 
@@ -60,15 +87,12 @@ pipeline {
                     echo "🔒 Security Scanning"
                 }
 
-                // Secret scanning
                 sh '''
                     echo "Scanning for secrets..."
-                    # Check source files for potential secrets
                     find . -name "*.kt" -o -name "*.java" -o -name "*.xml" -o -name "*.gradle" | head -20
                     echo "Secret scan completed ✓"
                 '''
 
-                // Vulnerability scanning (if tools available)
                 sh '''
                     if command -v trivy &> /dev/null; then
                         echo "Running Trivy vulnerability scan..."
@@ -95,7 +119,6 @@ pipeline {
                     echo "Build completed successfully ✓"
                 """
 
-                // Archive APK
                 archiveArtifacts artifacts: '${PROJECT_DIR}/app/build/outputs/apk/**/*.apk', fingerprint: true
             }
         }
@@ -113,7 +136,6 @@ pipeline {
                     echo "Unit tests completed ✓"
                 """
 
-                // Publish test results (allowEmptyResults handles case when no tests exist)
                 junit testResults: '${PROJECT_DIR}/app/build/test-results/**/*.xml', allowEmptyResults: true
             }
         }
@@ -131,7 +153,6 @@ pipeline {
                     echo "Lint analysis completed ✓"
                 """
 
-                // Publish lint results
                 androidLint pattern: '${PROJECT_DIR}/app/build/reports/lint-results-*.xml', canComputeNew: false
             }
         }
@@ -151,7 +172,6 @@ pipeline {
                     echo "Quality gates passed ✓"
                 '''
 
-                // Publish coverage
                 jacoco execPattern: '${PROJECT_DIR}/app/build/jacoco/*.exec',
                         classPattern: '${PROJECT_DIR}/app/build/intermediates/javac/**/*.class',
                         sourcePattern: '${PROJECT_DIR}/app/src/main/java',
@@ -172,7 +192,6 @@ pipeline {
                     echo "Cleanup completed ✓"
                 '''
 
-                // Clean workspace
                 cleanWs()
             }
         }
