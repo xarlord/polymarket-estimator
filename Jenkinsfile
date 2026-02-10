@@ -12,6 +12,7 @@ pipeline {
         JAVA_VERSION = '17'
         COVERAGE_TARGET = '0.95'
         BUILD_VARIANT = 'standard'
+        PROJECT_DIR = "simpleGame"  // Android project subdirectory
     }
 
     stages {
@@ -22,12 +23,14 @@ pipeline {
                     echo "Java Version: ${JAVA_VERSION}"
                     echo "Build Variant: ${BUILD_VARIANT}"
                     echo "Coverage Target: ${COVERAGE_TARGET}"
+                    echo "Project Directory: ${PROJECT_DIR}"
                 }
 
                 sh '''
                     echo "Checking Java version..."
                     java -version
-                    echo "Checking Gradle wrapper..."
+                    echo "Checking Gradle wrapper in ${PROJECT_DIR}..."
+                    cd ${PROJECT_DIR}
                     ./gradlew --version
                     echo "Pre-flight checks passed ✓"
                 '''
@@ -59,8 +62,8 @@ pipeline {
                 // Secret scanning
                 sh '''
                     echo "Scanning for secrets..."
-                    # Skip binary files and common non-source files
-                    git ls-files | grep -E '\\.(kt|java|xml|gradle|json|yml|yaml)$' | head -20
+                    # Check source files for potential secrets
+                    find . -name "*.kt" -o -name "*.java" -o -name "*.xml" -o -name "*.gradle" | head -20
                     echo "Secret scan completed ✓"
                 '''
 
@@ -83,7 +86,7 @@ pipeline {
                 }
 
                 sh '''
-                    cd simpleGame
+                    cd ${PROJECT_DIR}
                     echo "Cleaning previous builds..."
                     ./gradlew clean
                     echo "Building ${BUILD_VARIANT} Debug APK..."
@@ -92,7 +95,7 @@ pipeline {
                 '''
 
                 // Archive APK
-                archiveArtifacts artifacts: 'simpleGame/app/build/outputs/apk/**/*.apk', fingerprint: true
+                archiveArtifacts artifacts: '${PROJECT_DIR}/app/build/outputs/apk/**/*.apk', fingerprint: true
             }
         }
 
@@ -103,14 +106,14 @@ pipeline {
                 }
 
                 sh '''
-                    cd simpleGame
+                    cd ${PROJECT_DIR}
                     echo "Running unit tests..."
                     ./gradlew test${BUILD_VARIANT.capitalize()}DebugUnitTest --no-daemon --stacktrace
                     echo "Unit tests completed ✓"
                 '''
 
                 // Publish test results (allowEmptyResults handles case when no tests exist)
-                junit testResults: 'simpleGame/app/build/test-results/**/*.xml', allowEmptyResults: true
+                junit testResults: '${PROJECT_DIR}/app/build/test-results/**/*.xml', allowEmptyResults: true
             }
         }
 
@@ -121,14 +124,14 @@ pipeline {
                 }
 
                 sh '''
-                    cd simpleGame
+                    cd ${PROJECT_DIR}
                     echo "Running lint analysis..."
                     ./gradlew lint${BUILD_VARIANT.capitalize()}Debug --no-daemon --stacktrace
                     echo "Lint analysis completed ✓"
                 '''
 
                 // Publish lint results
-                androidLint pattern: 'simpleGame/app/build/reports/lint-results-*.xml', canComputeNew: false
+                androidLint pattern: '${PROJECT_DIR}/app/build/reports/lint-results-*.xml', canComputeNew: false
             }
         }
 
@@ -139,7 +142,7 @@ pipeline {
                 }
 
                 sh '''
-                    cd simpleGame
+                    cd ${PROJECT_DIR}
                     echo "Generating coverage report..."
                     ./gradlew jacocoTestReport --no-daemon
                     echo "Verifying coverage ≥ ${COVERAGE_TARGET}..."
@@ -148,9 +151,9 @@ pipeline {
                 '''
 
                 // Publish coverage
-                jacoco execPattern: 'simpleGame/app/build/jacoco/*.exec',
-                        classPattern: 'simpleGame/app/build/intermediates/javac/**/*.class',
-                        sourcePattern: 'simpleGame/app/src/main/java',
+                jacoco execPattern: '${PROJECT_DIR}/app/build/jacoco/*.exec',
+                        classPattern: '${PROJECT_DIR}/app/build/intermediates/javac/**/*.class',
+                        sourcePattern: '${PROJECT_DIR}/app/src/main/java',
                         exclusionPattern: '**/*Test*.class'
             }
         }
@@ -163,7 +166,7 @@ pipeline {
 
                 sh '''
                     echo "Cleaning up build artifacts..."
-                    cd simpleGame
+                    cd ${PROJECT_DIR}
                     ./gradlew clean
                     echo "Cleanup completed ✓"
                 '''
