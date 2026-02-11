@@ -119,7 +119,7 @@ pipeline {
                     echo "Build completed successfully ✓"
                 """
 
-                archiveArtifacts artifacts: '${PROJECT_DIR}/app/build/outputs/apk/**/*.apk', fingerprint: true
+                archiveArtifacts artifacts: 'simpleGame/app/build/outputs/apk/**/*.apk', fingerprint: true
             }
         }
 
@@ -136,7 +136,7 @@ pipeline {
                     echo "Unit tests completed ✓"
                 """
 
-                junit testResults: '${PROJECT_DIR}/app/build/test-results/**/*.xml', allowEmptyResults: true
+                junit testResults: 'simpleGame/app/build/test-results/**/*.xml', allowEmptyResults: true
             }
         }
 
@@ -153,7 +153,7 @@ pipeline {
                     echo "Lint analysis completed ✓"
                 """
 
-                androidLint pattern: '${PROJECT_DIR}/app/build/reports/lint-results-*.xml', canComputeNew: false
+                androidLint pattern: 'simpleGame/app/build/reports/lint-results-*.xml', canComputeNew: false
             }
         }
 
@@ -172,9 +172,9 @@ pipeline {
                     echo "Quality gates passed ✓"
                 '''
 
-                jacoco execPattern: '${PROJECT_DIR}/app/build/jacoco/*.exec',
-                        classPattern: '${PROJECT_DIR}/app/build/intermediates/javac/**/*.class',
-                        sourcePattern: '${PROJECT_DIR}/app/src/main/java',
+                jacoco execPattern: 'simpleGame/app/build/jacoco/*.exec',
+                        classPattern: 'simpleGame/app/build/intermediates/javac/**/*.class',
+                        sourcePattern: 'simpleGame/app/src/main/java',
                         exclusionPattern: '**/*Test*.class'
             }
         }
