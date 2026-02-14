@@ -1,6 +1,15 @@
 pipeline {
     agent any
 
+    triggers {
+        githubPush()
+    }
+    options {
+        buildDiscarder(logRotator(numToKeepStr: '30'))
+        timestamps()
+        timeout(time: 1, unit: 'HOURS')
+    }
+
     options {
         buildDiscarder(logRotator(numToKeepStr: '30'))
         timestamps()
@@ -14,6 +23,11 @@ pipeline {
         BUILD_VARIANT = 'standard'
         BUILD_VARIANT_CAP = 'Standard'
         PROJECT_DIR = "simpleGame"
+        SKIP_CODE_REVIEW = 'false' // Skip review checks for direct pushes to main
+        PR_DESCRIPTION = '' // Filled by Jenkins from GitHub PR
+        PR_TITLE = '' // Filled by Jenkins from GitHub PR
+        PR_AUTHOR = '' // Filled by Jenkins from GitHub PR
+    }
 
         // Android SDK Configuration
         // Adjust this path based on your Jenkins agent setup:
@@ -24,6 +38,43 @@ pipeline {
     }
 
     stages {
+        stage('Code Review Check') {
+            when {
+                not {
+                    branch 'main'
+                }
+            }
+            steps {
+                script {
+                    echo "📋 Code Review Check"
+                }
+                sh """
+                    echo "Checking pull request requirements..."
+
+                    # Validate PR has description
+                    if [ -z "\${PR_DESCRIPTION}" ]; then
+                        echo "ERROR: Pull request must have a description"
+                        exit 1
+                    fi
+
+                    # Validate PR title format
+                    if ! echo "\${PR_TITLE}" | grep -qE "^(feat|fix|docs|refactor|test|chore|ci|build)\\(.+): "; then
+                        echo "ERROR: PR title must follow conventional commits format"
+                        echo "Expected: type(scope): description"
+                        exit 1
+                    fi
+
+                    # Check PR size (limit to 1000 files changed)
+                    CHANGED_FILES=$(git diff --name-only origin/main | wc -l)
+                    if [ "\${CHANGED_FILES}" -gt 1000 ]; then
+                        echo "WARNING: Large PR (\${CHANGED_FILES} files). Consider splitting."
+                    fi
+
+                    echo "✓ Code review checks passed"
+                }
+            }
+        }
+
         stage('Pre-Flight Checks') {
             steps {
                 script {
@@ -203,6 +254,13 @@ pipeline {
                 echo "📊 Pipeline Execution Summary"
                 echo "Status: ${currentBuild.result}"
                 echo "Duration: ${currentBuild.durationString}"
+
+                // Indicate if code review was performed
+                if [ -z "${SKIP_CODE_REVIEW}" ]; then
+                    echo "📋 Code Review: Completed (Pull Request)"
+                else
+                    echo "📋 Code Review: Skipped (Direct push to main)"
+                fi
             }
         }
 
