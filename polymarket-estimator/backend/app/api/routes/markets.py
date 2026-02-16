@@ -1,3 +1,9 @@
+"""
+Market API Routes.
+
+Endpoints for retrieving market data, momentum analysis, and correlations.
+"""
+
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, Path
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -7,20 +13,53 @@ from app.core.redis import get_redis
 from app.models import Market, OddsSnapshot, Correlation
 from app.services.momentum import MomentumService
 from app.services.correlations import CorrelationEngine
+from app.api.routes.schemas import (
+    MarketResponse,
+    OddsSnapshotResponse,
+    MomentumResponse,
+    TrendingMarketResponse,
+    CorrelatedMarketsResponse,
+    TimeFrame,
+)
 
 router = APIRouter()
 
-# Valid timeframes for momentum calculations
-VALID_TIMEFRAMES = ["5min", "15min", "1hr", "24hr"]
 
-
-@router.get("/markets", response_model=List[dict])
+@router.get(
+    "/markets",
+    response_model=List[MarketResponse],
+    summary="Get all markets",
+    description="Retrieve a list of all prediction markets, optionally sorted by momentum metrics.",
+    responses={
+        400: {"description": "Invalid sort parameters"},
+        200: {"description": "List of markets"}
+    }
+)
 async def get_markets(
-    sort_by: Optional[str] = Query(None, description="Sort by field (e.g., 'momentum')"),
-    timeframe: Optional[str] = Query(None, description="Timeframe for momentum sorting (e.g., '5min')"),
+    sort_by: Optional[str] = Query(
+        None,
+        description="Sort field. Use 'momentum' to sort by momentum strength.",
+        examples=["momentum"]
+    ),
+    timeframe: Optional[str] = Query(
+        None,
+        description="Timeframe for momentum sorting (required when sort_by='momentum')",
+        examples=["5min"]
+    ),
     db: AsyncSession = Depends(get_db),
 ):
-    """Get all markets, optionally sorted by momentum"""
+    """
+    Get all markets.
+
+    Returns a list of all prediction markets in the system. Use the `sort_by`
+    parameter set to 'momentum' to sort markets by their momentum strength,
+    which requires also specifying a `timeframe`.
+
+    **Example:**
+    ```
+    GET /api/markets?sort_by=momentum&timeframe=5min
+    ```
+    """
     result = await db.execute(select(Market))
     markets = result.scalars().all()
 
@@ -44,10 +83,10 @@ async def get_markets(
             )
 
         # Validate timeframe
-        if timeframe not in VALID_TIMEFRAMES:
+        if timeframe not in [t.value for t in TimeFrame]:
             raise HTTPException(
                 status_code=400,
-                detail=f"Invalid timeframe. Must be one of: {', '.join(VALID_TIMEFRAMES)}"
+                detail=f"Invalid timeframe. Must be one of: {', '.join([t.value for t in TimeFrame])}"
             )
 
         # Get momentum data and sort
@@ -76,19 +115,53 @@ async def get_markets(
     return market_list
 
 
-@router.get("/markets/trending")
+@router.get(
+    "/markets/trending",
+    response_model=List[TrendingMarketResponse],
+    summary="Get trending markets",
+    description="Retrieve the top trending markets based on momentum strength for a given timeframe.",
+    responses={
+        400: {"description": "Invalid timeframe"},
+        200: {"description": "List of trending markets"}
+    }
+)
 async def get_trending_markets(
-    timeframe: str = Query("5min", description="Timeframe for trending (5min, 15min, 1hr, 24hr)"),
-    limit: int = Query(20, ge=1, le=100, description="Number of trending markets to return"),
+    timeframe: str = Query(
+        "5min",
+        description="Timeframe for trending calculation",
+        examples=["5min", "15min", "1hr", "24hr"]
+    ),
+    limit: int = Query(
+        20,
+        ge=1,
+        le=100,
+        description="Number of trending markets to return"
+    ),
     db: AsyncSession = Depends(get_db),
     redis=Depends(get_redis),
 ):
-    """Get top trending markets by momentum strength"""
+    """
+    Get trending markets.
+
+    Returns the markets with the highest momentum strength for the specified
+    timeframe. Results are cached in Redis for 30 seconds.
+
+    **Timeframes:**
+    - `5min`: 5-minute momentum
+    - `15min`: 15-minute momentum
+    - `1hr`: 1-hour momentum
+    - `24hr`: 24-hour momentum
+
+    **Example:**
+    ```
+    GET /api/markets/trending?timeframe=5min&limit=10
+    ```
+    """
     # Validate timeframe
-    if timeframe not in VALID_TIMEFRAMES:
+    if timeframe not in [t.value for t in TimeFrame]:
         raise HTTPException(
             status_code=400,
-            detail=f"Invalid timeframe. Must be one of: {', '.join(VALID_TIMEFRAMES)}"
+            detail=f"Invalid timeframe. Must be one of: {', '.join([t.value for t in TimeFrame])}"
         )
 
     # Check Redis cache first (ignore connection errors)
@@ -115,9 +188,30 @@ async def get_trending_markets(
     return trending
 
 
-@router.get("/markets/{market_id}")
-async def get_market(market_id: str, db: AsyncSession = Depends(get_db)):
-    """Get market details"""
+@router.get(
+    "/markets/{market_id}",
+    response_model=MarketResponse,
+    summary="Get market details",
+    description="Retrieve detailed information about a specific market.",
+    responses={
+        404: {"description": "Market not found"},
+        200: {"description": "Market details"}
+    }
+)
+async def get_market(
+    market_id: str = Path(..., description="Polymarket market ID"),
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Get market details.
+
+    Retrieves complete information for a specific market using its Polymarket ID.
+
+    **Example:**
+    ```
+    GET /api/markets/0x1234567890abcdef
+    ```
+    """
     result = await db.execute(select(Market).where(Market.polymarket_id == market_id))
     market = result.scalar_one_or_none()
 
@@ -129,12 +223,35 @@ async def get_market(market_id: str, db: AsyncSession = Depends(get_db)):
         "polymarket_id": market.polymarket_id,
         "question": market.question,
         "status": market.status,
+        "ends_at": market.end_date.isoformat() if market.end_date else None,
     }
 
 
-@router.get("/markets/{market_id}/history")
-async def get_market_history(market_id: str, db: AsyncSession = Depends(get_db)):
-    """Get odds history for a market"""
+@router.get(
+    "/markets/{market_id}/history",
+    response_model=List[OddsSnapshotResponse],
+    summary="Get market price history",
+    description="Retrieve historical odds data for a specific market.",
+    responses={
+        404: {"description": "Market not found"},
+        200: {"description": "List of price snapshots"}
+    }
+)
+async def get_market_history(
+    market_id: str = Path(..., description="Polymarket market ID"),
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Get market price history.
+
+    Returns up to 100 historical price snapshots for the specified market,
+    ordered from most recent to oldest.
+
+    **Example:**
+    ```
+    GET /api/markets/0x1234567890abcdef/history
+    ```
+    """
     # First get market
     market_result = await db.execute(select(Market).where(Market.polymarket_id == market_id))
     market = market_result.scalar_one_or_none()
@@ -162,12 +279,36 @@ async def get_market_history(market_id: str, db: AsyncSession = Depends(get_db))
     ]
 
 
-@router.get("/markets/{market_id}/momentum")
+@router.get(
+    "/markets/{market_id}/momentum",
+    response_model=MomentumResponse,
+    summary="Get market momentum analysis",
+    description="Retrieve momentum indicators for a specific market across multiple timeframes.",
+    responses={
+        404: {"description": "Market not found"},
+        200: {"description": "Momentum analysis data"}
+    }
+)
 async def get_market_momentum(
-    market_id: int = Path(..., description="Market ID (integer)"),
+    market_id: int = Path(..., description="Internal market ID (integer)"),
     db: AsyncSession = Depends(get_db),
 ):
-    """Get momentum data for a specific market"""
+    """
+    Get market momentum analysis.
+
+    Returns comprehensive momentum analysis including:
+    - Price change percentage
+    - Simple Moving Averages (3, 7, 14 periods)
+    - Trend strength score (0-100)
+    - Trend direction
+
+    Data is provided for multiple timeframes: 5min, 15min, 1hr, 24hr.
+
+    **Example:**
+    ```
+    GET /api/markets/123/momentum
+    ```
+    """
     # Verify market exists
     market_result = await db.execute(select(Market).where(Market.id == market_id))
     market = market_result.scalar_one_or_none()
@@ -188,14 +329,48 @@ async def get_market_momentum(
     }
 
 
-@router.get("/markets/{market_id}/correlated")
+@router.get(
+    "/markets/{market_id}/correlated",
+    response_model=CorrelatedMarketsResponse,
+    summary="Get correlated markets",
+    description="Find markets that are correlated with the specified market.",
+    responses={
+        404: {"description": "Market not found"},
+        200: {"description": "List of correlated markets"}
+    }
+)
 async def get_correlated_markets(
-    market_id: int = Path(..., description="Market ID (integer)"),
-    limit: int = Query(10, ge=1, le=50, description="Number of correlated markets to return"),
-    min_correlation: float = Query(0.5, ge=0, le=1, description="Minimum correlation coefficient"),
+    market_id: int = Path(..., description="Internal market ID (integer)"),
+    limit: int = Query(
+        10,
+        ge=1,
+        le=50,
+        description="Maximum number of correlated markets to return"
+    ),
+    min_correlation: float = Query(
+        0.5,
+        ge=0,
+        le=1,
+        description="Minimum correlation coefficient (-1 to 1)"
+    ),
     db: AsyncSession = Depends(get_db),
 ):
-    """Get markets correlated with the given market"""
+    """
+    Get correlated markets.
+
+    Returns a list of markets whose price movements are correlated with the
+    specified market. Correlation is measured using Pearson correlation coefficient.
+
+    **Correlation values:**
+    - `1.0`: Perfect positive correlation
+    - `0.0`: No correlation
+    - `-1.0`: Perfect negative correlation
+
+    **Example:**
+    ```
+    GET /api/markets/123/correlated?min_correlation=0.7&limit=5
+    ```
+    """
     # Verify market exists
     market_result = await db.execute(select(Market).where(Market.id == market_id))
     market = market_result.scalar_one_or_none()
