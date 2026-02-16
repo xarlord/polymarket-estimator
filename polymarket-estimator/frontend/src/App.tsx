@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
 import { marketsApi, apiHealthApi, momentumApi } from './lib/api'
+import { getWebSocketManager } from './lib/websocket'
 import type { Market, TrendingMarket } from './lib/api'
 import MarketDetailView from './components/MarketDetailView'
 
 // Views
 type View = 'markets' | 'trending' | 'about'
+type ConnectionStatus = 'connecting' | 'connected' | 'disconnected' | 'error'
 
 function App() {
   const [view, setView] = useState<View>('markets')
@@ -14,10 +16,56 @@ function App() {
   const [health, setHealth] = useState<string>('unknown')
   const [selectedTimeframe, setSelectedTimeframe] = useState<string>('5min')
   const [selectedMarket, setSelectedMarket] = useState<Market | null>(null)
+  const [wsStatus, setWsStatus] = useState<ConnectionStatus>('disconnected')
+
+  useEffect(() => {
+    loadData()
+    initWebSocket()
+
+    return () => {
+      const wsManager = getWebSocketManager()
+      wsManager.disconnect()
+    }
+  }, [])
 
   useEffect(() => {
     loadData()
   }, [selectedTimeframe])
+
+  const initWebSocket = () => {
+    const wsManager = getWebSocketManager()
+
+    // Subscribe to status changes
+    const unsubscribeStatus = wsManager.onStatusChange((status) => {
+      setWsStatus(status)
+    })
+
+    // Subscribe to market updates
+    const unsubscribeMarkets = wsManager.subscribe('market_update', (payload) => {
+      // Update markets list when data changes
+      if (view === 'markets') {
+        setMarkets((prevMarkets) =>
+          prevMarkets.map((m) =>
+            m.id === payload.market_id ? { ...m, ...payload.updates } : m
+          )
+        )
+      }
+    })
+
+    // Subscribe to new price data
+    const unsubscribePrices = wsManager.subscribe('price_update', (payload) => {
+      // Handle real-time price updates
+      console.log('Price update received:', payload)
+    })
+
+    wsManager.connect()
+
+    return () => {
+      unsubscribeStatus()
+      unsubscribeMarkets()
+      unsubscribePrices()
+    }
+  }
 
   const loadData = async () => {
     setLoading(true)
@@ -46,6 +94,34 @@ function App() {
     setSelectedMarket(null)
   }
 
+  const toggleWebSocket = () => {
+    const wsManager = getWebSocketManager()
+    if (wsStatus === 'connected') {
+      wsManager.disconnect()
+    } else {
+      wsManager.connect()
+    }
+  }
+
+  // Connection status indicator
+  const getStatusColor = () => {
+    switch (wsStatus) {
+      case 'connected': return 'bg-green-500'
+      case 'connecting': return 'bg-yellow-500 animate-pulse'
+      case 'error': return 'bg-red-500'
+      default: return 'bg-gray-400'
+    }
+  }
+
+  const getStatusText = () => {
+    switch (wsStatus) {
+      case 'connected': return 'Live'
+      case 'connecting': return 'Connecting...'
+      case 'error': return 'Error'
+      default: return 'Offline'
+    }
+  }
+
   // If a market is selected, show detail view
   if (selectedMarket) {
     return (
@@ -63,20 +139,36 @@ function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">
-                Polymarket Estimator
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="text-3xl font-bold text-gray-900">
+                  Polymarket Estimator
+                </h1>
+                {/* WebSocket Status */}
+                <div className="flex items-center gap-2">
+                  <span className={`w-2 h-2 rounded-full ${getStatusColor()}`}></span>
+                  <span className="text-xs text-gray-500">{getStatusText()}</span>
+                </div>
+              </div>
               <p className="text-sm text-gray-600 mt-1">
-                Status: {health === 'healthy' ? '✅ Connected' : '❌ Disconnected'}
+                API: {health === 'healthy' ? '✅ Connected' : '❌ Disconnected'}
               </p>
             </div>
-            <button
-              onClick={refreshData}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-              disabled={loading}
-            >
-              {loading ? 'Loading...' : 'Refresh'}
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={toggleWebSocket}
+                className="px-3 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-sm"
+                title={wsStatus === 'connected' ? 'Disable real-time updates' : 'Enable real-time updates'}
+              >
+                {wsStatus === 'connected' ? '🔴 Live' : '🟡 Offline'}
+              </button>
+              <button
+                onClick={refreshData}
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                disabled={loading}
+              >
+                {loading ? 'Loading...' : 'Refresh'}
+              </button>
+            </div>
           </div>
 
           {/* Navigation */}
@@ -369,6 +461,7 @@ function AboutView() {
           <li>Trending market identification</li>
           <li>Market correlation analysis</li>
           <li>Trading signal generation</li>
+          <li>Live WebSocket updates</li>
         </ul>
 
         <h3 className="text-lg font-semibold text-gray-900 mt-6 mb-3">API Documentation</h3>
