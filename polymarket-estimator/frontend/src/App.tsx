@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
-import { marketsApi, healthApi, momentumApi } from './lib/api'
+import { marketsApi, apiHealthApi, momentumApi } from './lib/api'
 import type { Market, TrendingMarket } from './lib/api'
+import MarketDetailView from './components/MarketDetailView'
 
 // Views
 type View = 'markets' | 'trending' | 'about'
@@ -12,6 +13,7 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [health, setHealth] = useState<string>('unknown')
   const [selectedTimeframe, setSelectedTimeframe] = useState<string>('5min')
+  const [selectedMarket, setSelectedMarket] = useState<Market | null>(null)
 
   useEffect(() => {
     loadData()
@@ -21,7 +23,7 @@ function App() {
     setLoading(true)
     try {
       const [healthStatus] = await Promise.all([
-        healthApi.getHealth().then(r => r.status).catch(() => 'error'),
+        apiHealthApi.getHealth().then(r => r.status).catch(() => 'error'),
         view === 'trending'
           ? momentumApi.getTrending(selectedTimeframe, 20).then(setTrending).catch(() => setTrending([]))
           : marketsApi.getMarkets().then(setMarkets).catch(() => setMarkets([]))
@@ -34,6 +36,24 @@ function App() {
 
   const refreshData = () => {
     loadData()
+  }
+
+  const handleMarketClick = (market: Market) => {
+    setSelectedMarket(market)
+  }
+
+  const handleBack = () => {
+    setSelectedMarket(null)
+  }
+
+  // If a market is selected, show detail view
+  if (selectedMarket) {
+    return (
+      <MarketDetailView
+        market={selectedMarket}
+        onBack={handleBack}
+      />
+    )
   }
 
   return (
@@ -98,7 +118,7 @@ function App() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {view === 'markets' && (
-          <MarketsView markets={markets} loading={loading} />
+          <MarketsView markets={markets} loading={loading} onMarketClick={handleMarketClick} />
         )}
         {view === 'trending' && (
           <TrendingView
@@ -106,6 +126,7 @@ function App() {
             loading={loading}
             timeframe={selectedTimeframe}
             onTimeframeChange={setSelectedTimeframe}
+            onMarketClick={handleMarketClick}
           />
         )}
         {view === 'about' && <AboutView />}
@@ -115,7 +136,15 @@ function App() {
 }
 
 // Markets View Component
-function MarketsView({ markets, loading }: { markets: Market[]; loading: boolean }) {
+function MarketsView({
+  markets,
+  loading,
+  onMarketClick
+}: {
+  markets: Market[]
+  loading: boolean
+  onMarketClick: (market: Market) => void
+}) {
   if (loading) {
     return (
       <div className="bg-white rounded-lg shadow-md p-8 text-center">
@@ -140,7 +169,7 @@ function MarketsView({ markets, loading }: { markets: Market[]; loading: boolean
       </div>
       <ul className="divide-y divide-gray-200">
         {markets.map((market) => (
-          <MarketCard key={market.id} market={market} />
+          <MarketCard key={market.id} market={market} onClick={onMarketClick} />
         ))}
       </ul>
     </div>
@@ -152,12 +181,14 @@ function TrendingView({
   trending,
   loading,
   timeframe,
-  onTimeframeChange
+  onTimeframeChange,
+  onMarketClick
 }: {
   trending: TrendingMarket[]
   loading: boolean
   timeframe: string
   onTimeframeChange: (tf: string) => void
+  onMarketClick: (market: Market) => void
 }) {
   const timeframes = ['5min', '15min', '1hr', '24hr']
 
@@ -209,33 +240,17 @@ function TrendingView({
         ) : (
           <ul className="divide-y divide-gray-200">
             {trending.map((market, index) => (
-              <li key={market.market_id} className="px-6 py-4 hover:bg-gray-50 transition-colors">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3">
-                      <span className="text-2xl font-bold text-blue-600">#{index + 1}</span>
-                      <h3 className="text-lg font-medium text-gray-900">{market.question}</h3>
-                    </div>
-                    <p className="text-sm text-gray-500 mt-1">ID: {market.polymarket_id}</p>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    {market.yes_price !== undefined && market.yes_price !== null && (
-                      <div className="text-right">
-                        <p className="text-sm text-gray-500">Current Price</p>
-                        <p className="text-lg font-semibold text-gray-900">
-                          {(market.yes_price * 100).toFixed(1)}¢
-                        </p>
-                      </div>
-                    )}
-                    <div className="text-right">
-                      <p className="text-sm text-gray-500">Momentum</p>
-                      <p className="text-lg font-semibold text-green-600">
-                        {market.momentum_strength.toFixed(1)}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </li>
+              <TrendingMarketCard
+                key={market.market_id}
+                market={market}
+                rank={index + 1}
+                onClick={() => onMarketClick({
+                  id: String(market.market_id),
+                  polymarket_id: market.polymarket_id,
+                  question: market.question,
+                  status: 'active'
+                })}
+              />
             ))}
           </ul>
         )}
@@ -245,7 +260,13 @@ function TrendingView({
 }
 
 // Market Card Component
-function MarketCard({ market }: { market: Market }) {
+function MarketCard({
+  market,
+  onClick
+}: {
+  market: Market
+  onClick: (market: Market) => void
+}) {
   const statusColors = {
     active: 'bg-green-100 text-green-800',
     closed: 'bg-gray-100 text-gray-800',
@@ -253,7 +274,10 @@ function MarketCard({ market }: { market: Market }) {
   }
 
   return (
-    <li className="px-6 py-4 hover:bg-gray-50 transition-colors">
+    <li
+      className="px-6 py-4 hover:bg-gray-50 transition-colors cursor-pointer"
+      onClick={() => onClick(market)}
+    >
       <div className="flex items-center justify-between">
         <div className="flex-1">
           <h3 className="text-lg font-medium text-gray-900">{market.question}</h3>
@@ -270,8 +294,56 @@ function MarketCard({ market }: { market: Market }) {
             )}
           </div>
         </div>
-        <div className="ml-4">
-          <p className="text-sm text-gray-500">ID: {market.polymarket_id}</p>
+        <div className="ml-4 text-gray-400">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </li>
+  )
+}
+
+// Trending Market Card Component
+function TrendingMarketCard({
+  market,
+  rank,
+  onClick
+}: {
+  market: TrendingMarket
+  rank: number
+  onClick: () => void
+}) {
+  return (
+    <li className="px-6 py-4 hover:bg-gray-50 transition-colors cursor-pointer" onClick={onClick}>
+      <div className="flex items-center justify-between">
+        <div className="flex-1">
+          <div className="flex items-center gap-3">
+            <span className="text-2xl font-bold text-blue-600">#{rank}</span>
+            <h3 className="text-lg font-medium text-gray-900">{market.question}</h3>
+          </div>
+          <p className="text-sm text-gray-500 mt-1">ID: {market.polymarket_id}</p>
+        </div>
+        <div className="flex items-center gap-4">
+          {market.yes_price !== undefined && market.yes_price !== null && (
+            <div className="text-right">
+              <p className="text-sm text-gray-500">Current Price</p>
+              <p className="text-lg font-semibold text-gray-900">
+                {(market.yes_price * 100).toFixed(1)}¢
+              </p>
+            </div>
+          )}
+          <div className="text-right">
+            <p className="text-sm text-gray-500">Momentum</p>
+            <p className="text-lg font-semibold text-green-600">
+              {market.momentum_strength.toFixed(1)}
+            </p>
+          </div>
+          <div className="text-gray-400">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
         </div>
       </div>
     </li>
