@@ -9,6 +9,7 @@ from app.core.database import init_db
 from app.core.logging import setup_logging
 from app.core.middleware import RequestContextMiddleware, SecurityHeadersMiddleware
 from app.core.rate_limit import rate_limit_middleware, get_rate_limiter, RateLimitDep
+from app.core.monitoring import get_performance_metrics, format_metrics_for_prometheus
 from app.api.websocket import manager, websocket_endpoint
 from app.api.routes import markets
 
@@ -88,6 +89,28 @@ async def root():
             "window": settings.rate_limit_window,
         }
     }
+
+
+@app.get("/metrics")
+async def metrics(request: Request):
+    """
+    Performance metrics endpoint.
+
+    Returns application metrics for monitoring.
+    Can be scraped by Prometheus or other monitoring systems.
+    """
+    endpoint = request.query_params.get("endpoint")
+
+    accept_header = request.headers.get("accept", "")
+    if "prometheus" in accept_header or request.query_params.get("format") == "prometheus":
+        # Return Prometheus text format
+        return Response(
+            content=format_metrics_for_prometheus(),
+            media_type="text/plain",
+        )
+
+    # Return JSON format
+    return await get_performance_metrics(request)
 
 
 @app.get("/rate-limit-test")
