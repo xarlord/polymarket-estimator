@@ -16,25 +16,7 @@
 
 ### Medium Priority Issues
 
-#### [MED-001] No API Documentation
-**Status**: Open
-**Priority**: P2
-**Phase**: Backend Enhancement
-
-**Description**: API lacks Swagger/OpenAPI documentation.
-
-**Impact**:
-- Difficult for frontend developers to integrate
-- No interactive API testing
-- Unclear endpoint contracts
-
-**Recommended Actions**:
-1. Add FastAPI Swagger UI
-2. Document request/response schemas
-3. Add examples for each endpoint
-4. Generate OpenAPI spec
-
----
+#### [MED-002] Test Coverage Verification Needed
 
 #### [MED-002] Test Coverage Verification Needed
 **Status**: Open
@@ -212,25 +194,41 @@ LOG_FORMAT=json
 
 ---
 
+### [MED-001] No API Documentation ✓
+**Status**: Closed
+**Resolved**: 2025-02-16
+**Resolution**: Added comprehensive API documentation with Pydantic schemas
+
+**Actions Taken**:
+1. ✓ Created schemas.py with typed request/response models
+2. ✓ Added examples and validation rules to all schemas
+3. ✓ Enhanced all market endpoints with detailed docstrings
+4. ✓ Added proper summary and description for OpenAPI/Swagger
+5. ✓ Added response models for type safety
+
+**Result**: API documentation available at /docs (Swagger UI) and /redoc (ReDoc)
+
+---
+
 ## Finding Summary
 
 | Severity | Open | Closed | Total |
 |----------|------|--------|-------|
 | Critical | 0 | 2 | 2 |
 | High | 0 | 3 | 3 |
-| Medium | 3 | 0 | 3 |
+| Medium | 2 | 1 | 3 |
 | Low | 2 | 0 | 2 |
 
-**Total Open**: 5 (down from 10)
-**Total Closed**: 5
-**Completion**: 50%
+**Total Open**: 4 (down from 10)
+**Total Closed**: 6
+**Completion**: 60%
 
 ---
 
 ## Next Steps
 
 ### Immediate (Phase 2)
-1. Address MED-001: Add API documentation (FastAPI Swagger)
+1. ~~Address MED-001: Add API documentation~~ ✓ COMPLETED
 2. Address MED-002: Run test coverage report
 3. Set up local development environment with docker-compose
 
