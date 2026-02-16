@@ -1,12 +1,14 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, WebSocket
+from fastapi import FastAPI, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.core.config import get_settings
 from app.core.database import init_db
 from app.core.logging import setup_logging
 from app.core.middleware import RequestContextMiddleware, SecurityHeadersMiddleware
+from app.core.rate_limit import rate_limit_middleware, get_rate_limiter, RateLimitDep
 from app.api.websocket import manager, websocket_endpoint
 from app.api.routes import markets
 
@@ -26,6 +28,21 @@ async def lifespan(app: FastAPI):
     pass
 
 
+class RateLimitMiddleware(BaseHTTPMiddleware):
+    """Middleware wrapper for rate limiting."""
+
+    async def dispatch(self, request: Request, call_next):
+        # Apply rate limiting to all API routes
+        if request.url.path.startswith("/api/"):
+            return await rate_limit_middleware(
+                request,
+                call_next,
+                limiter_name="default",
+                tokens=1.0
+            )
+        return await call_next(request)
+
+
 app = FastAPI(
     title="Polymarket Estimator",
     description="Real-time Polymarket analysis platform with momentum indicators and correlation analysis",
@@ -33,7 +50,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Add custom middleware
+# Add middleware (order matters)
+app.add_middleware(RateLimitMiddleware)
 app.add_middleware(RequestContextMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
 
@@ -64,11 +82,37 @@ async def root():
         "version": "0.1.0",
         "docs": "/docs",
         "health": "/health",
-        "websocket": "/ws"
+        "websocket": "/ws",
+        "rate_limit": {
+            "requests": settings.rate_limit_requests,
+            "window": settings.rate_limit_window,
+        }
+    }
+
+
+@app.get("/rate-limit-test")
+async def rate_limit_test(request: Request):
+    """
+    Test endpoint for rate limiting.
+
+    Make multiple requests quickly to see rate limiting in action.
+    Uses a stricter rate limit (10 requests per minute).
+    """
+    # This endpoint uses a stricter rate limit
+    _ = RateLimitDep("strict")(request)
+
+    return {
+        "message": "Request allowed",
+        "rate_limit": {
+            "limiter": "strict",
+            "requests": 10,
+            "window": 60,
+        },
+        "client": request.headers.get("X-Forwarded-For", request.client.host if request.client else "unknown")
     }
 
 
 @app.websocket("/ws")
-async def websocket_route(websocket: WebSocket):
+async def websocket_route(websocket):
     """WebSocket endpoint for real-time market updates."""
     await websocket_endpoint(websocket)
