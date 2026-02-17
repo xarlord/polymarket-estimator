@@ -95,6 +95,7 @@ def reset(yes):
 @click.option('--count', default=10, help='Number of sample markets to create')
 def seed(count):
     """Load seed data for development."""
+    from datetime import datetime, timezone
     click.echo(f'Creating {count} sample markets...')
 
     async def _seed():
@@ -105,7 +106,7 @@ def seed(count):
                     polymarket_id=f"0x{i:040x}",
                     question=f"Sample market question {i+1}",
                     description=f"This is a sample market for testing purposes #{i+1}",
-                    end_date="2025-12-31T23:59:59Z",
+                    end_date=datetime(2025, 12, 31, 23, 59, 59, tzinfo=timezone.utc),
                     outcome_type="BINARY",
                     status="ACTIVE",
                 )
