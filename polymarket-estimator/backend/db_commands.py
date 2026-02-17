@@ -25,10 +25,9 @@ from alembic import command
 project_root = Path(__file__).parent
 sys.path.insert(0, str(project_root))
 
-from app.core.database import async_engine, async_session_maker
+from app.core.database import engine, async_session_maker, Base
 from app.core.config import get_settings
 from app.models.market import Market
-from app.models.momentum import Momentum
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 
 
@@ -64,7 +63,7 @@ def drop(yes):
         click.confirm('WARNING: This will delete all data! Continue?', abort=True)
 
     async def _drop():
-        async with async_engine.begin() as conn:
+        async with engine.begin() as conn:
             await conn.run_sync(lambda sync_conn: Base.metadata.drop_all(sync_conn))
         click.echo('✓ All tables dropped')
 
@@ -80,7 +79,7 @@ def reset(yes):
 
     async def _reset():
         # Drop all tables
-        async with async_engine.begin() as conn:
+        async with engine.begin() as conn:
             await conn.run_sync(lambda sync_conn: Base.metadata.drop_all(sync_conn))
             click.echo('✓ Tables dropped')
 
@@ -103,11 +102,12 @@ def seed(count):
             # Create sample markets
             for i in range(count):
                 market = Market(
-                    condition_id=f"0x{i:040x}",
+                    polymarket_id=f"0x{i:040x}",
                     question=f"Sample market question {i+1}",
                     description=f"This is a sample market for testing purposes #{i+1}",
                     end_date="2025-12-31T23:59:59Z",
-                    created_at="2025-01-01T00:00:00Z",
+                    outcome_type="BINARY",
+                    status="ACTIVE",
                 )
                 session.add(market)
 
@@ -166,7 +166,7 @@ def show():
             market_count = market_result.scalar()
 
             # Count momentum records
-            momentum_result = await session.execute(text("SELECT COUNT(*) FROM momentum"))
+            momentum_result = await session.execute(text("SELECT COUNT(*) FROM momentum_snapshots"))
             momentum_count = momentum_result.scalar()
 
             click.echo('\n=== Database Statistics ===')
@@ -178,6 +178,4 @@ def show():
 
 
 if __name__ == '__main__':
-    # Import Base after adding to path
-    from app.core.database import Base
     cli()
