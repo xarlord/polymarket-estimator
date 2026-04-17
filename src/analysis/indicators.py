@@ -153,9 +153,9 @@ def add_all_indicators(df: pd.DataFrame) -> pd.DataFrame:
 
     # Bollinger Bands
     bb_df = calculate_bollinger_bands(result)
-    result["BB_Upper"] = bb_df["BBU_20_2.0"]
-    result["BB_Middle"] = bb_df["BBM_20_2.0"]
-    result["BB_Lower"] = bb_df["BBL_20_2.0"]
+    result["BB_Upper"] = bb_df["BBU_20_2.0_2.0"]
+    result["BB_Middle"] = bb_df["BBM_20_2.0_2.0"]
+    result["BB_Lower"] = bb_df["BBL_20_2.0_2.0"]
 
     # ATR
     result["ATR"] = calculate_atr(result)
