@@ -35,14 +35,16 @@ def analyze(
 
     try:
         fetcher = MarketDataFetcher()
-        df = fetcher.get_stock_data(ticker, period=period)
+        with console.status(f"[yellow]Fetching data for {ticker}...[/yellow]", spinner="dots"):
+            df = fetcher.get_stock_data(ticker, period=period)
 
         if df.empty:
             console.print(f"[red]No data found for {ticker}[/red]")
             raise typer.Exit(1)
 
         signal_gen = SignalGenerator()
-        signal = signal_gen.analyze_stock(ticker, df)
+        with console.status(f"[yellow]Calculating indicators and signals...[/yellow]", spinner="dots"):
+            signal = signal_gen.analyze_stock(ticker, df)
 
         # Display signal
         signal_color = {
@@ -89,14 +91,16 @@ def backtest(
         else:
             period = "1y"
 
-        df = fetcher.get_stock_data(ticker, period=period)
+        with console.status(f"[yellow]Fetching historical data for {ticker}...[/yellow]", spinner="dots"):
+            df = fetcher.get_stock_data(ticker, period=period)
 
         if df.empty:
             console.print(f"[red]No data found for {ticker}[/red]")
             raise typer.Exit(1)
 
         engine = BacktestEngine()
-        result = engine.run(df, strategy, initial_capital=initial)
+        with console.status(f"[yellow]Running backtest simulation...[/yellow]", spinner="dots"):
+            result = engine.run(df, strategy, initial_capital=initial)
 
         # Display results
         console.print(f"\n[bold]Backtest Results: {strategy}[/]")
@@ -130,7 +134,8 @@ def paper_trade(
             storage=storage,
         )
 
-        result = engine.start([ticker], duration=duration)
+        with console.status(f"[yellow]Initializing paper trading engine...[/yellow]", spinner="dots"):
+            result = engine.start([ticker], duration=duration)
 
         console.print(f"\n[green]Paper trading started![/]")
         console.print(f"Ticker: {ticker}")
@@ -138,7 +143,8 @@ def paper_trade(
         console.print(f"Initial Balance: ${balance:,.2f}")
 
         # Process the ticker once
-        signal_result = engine.process_ticker(ticker)
+        with console.status(f"[yellow]Processing initial signals for {ticker}...[/yellow]", spinner="dots"):
+            signal_result = engine.process_ticker(ticker)
         if signal_result:
             console.print(f"\nSignal: {signal_result}")
 
@@ -272,9 +278,20 @@ def market(
         table.add_column("Price", justify="right")
         table.add_column("Change %", justify="right")
 
-        for ticker in popular_tickers[:5]:  # Show top 5
+        with console.status("[yellow]Fetching market data for top tickers...[/yellow]", spinner="dots"):
+            results = []
+            for ticker in popular_tickers[:5]:  # Show top 5
+                try:
+                    info = fetcher.get_stock_info(ticker)
+                    results.append((ticker, info))
+                except Exception:
+                    results.append((ticker, None))
+
+        for ticker, info in results:
+            if info is None:
+                table.add_row(ticker, "N/A", "N/A")
+                continue
             try:
-                info = fetcher.get_stock_info(ticker)
                 price = info.get("currentPrice") or info.get("regularMarketPrice")
                 change_pct = info.get("previousClose") and (
                     ((price - info["previousClose"]) / info["previousClose"]) * 100
