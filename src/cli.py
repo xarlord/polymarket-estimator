@@ -31,11 +31,11 @@ def analyze(
     show_chart: bool = typer.Option(False, "--show-chart", help="Display price chart"),
 ):
     """Analyze a stock and get trading recommendations."""
-    console.print(f"[yellow]Analyzing {ticker}...[/yellow]")
-
     try:
         fetcher = MarketDataFetcher()
-        df = fetcher.get_stock_data(ticker, period=period)
+
+        with console.status(f"[yellow]Analyzing {ticker}...[/yellow]"):
+            df = fetcher.get_stock_data(ticker, period=period)
 
         if df.empty:
             console.print(f"[red]No data found for {ticker}[/red]")
@@ -76,8 +76,6 @@ def backtest(
     initial: float = typer.Option(10000, "--initial", "-I", help="Initial capital"),
 ):
     """Backtest a strategy on historical data."""
-    console.print(f"[yellow]Backtesting {strategy} strategy on {ticker}...[/yellow]")
-
     try:
         fetcher = MarketDataFetcher()
 
@@ -89,7 +87,8 @@ def backtest(
         else:
             period = "1y"
 
-        df = fetcher.get_stock_data(ticker, period=period)
+        with console.status(f"[yellow]Backtesting {strategy} strategy on {ticker}...[/yellow]"):
+            df = fetcher.get_stock_data(ticker, period=period)
 
         if df.empty:
             console.print(f"[red]No data found for {ticker}[/red]")
