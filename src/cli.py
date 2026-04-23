@@ -31,18 +31,17 @@ def analyze(
     show_chart: bool = typer.Option(False, "--show-chart", help="Display price chart"),
 ):
     """Analyze a stock and get trading recommendations."""
-    console.print(f"[yellow]Analyzing {ticker}...[/yellow]")
-
     try:
-        fetcher = MarketDataFetcher()
-        df = fetcher.get_stock_data(ticker, period=period)
+        with console.status(f"[yellow]Analyzing {ticker}...[/yellow]", spinner="dots"):
+            fetcher = MarketDataFetcher()
+            df = fetcher.get_stock_data(ticker, period=period)
 
-        if df.empty:
-            console.print(f"[red]No data found for {ticker}[/red]")
-            raise typer.Exit(1)
+            if df.empty:
+                console.print(f"[red]No data found for {ticker}[/red]")
+                raise typer.Exit(1)
 
-        signal_gen = SignalGenerator()
-        signal = signal_gen.analyze_stock(ticker, df)
+            signal_gen = SignalGenerator()
+            signal = signal_gen.analyze_stock(ticker, df)
 
         # Display signal
         signal_color = {
@@ -76,27 +75,26 @@ def backtest(
     initial: float = typer.Option(10000, "--initial", "-I", help="Initial capital"),
 ):
     """Backtest a strategy on historical data."""
-    console.print(f"[yellow]Backtesting {strategy} strategy on {ticker}...[/yellow]")
-
     try:
-        fetcher = MarketDataFetcher()
+        with console.status(f"[yellow]Backtesting {strategy} strategy on {ticker}...[/yellow]", spinner="dots"):
+            fetcher = MarketDataFetcher()
 
-        # Determine period from dates
-        if start and end:
-            # For now, use a default period
-            # TODO: Implement date range filtering
-            period = "1y"
-        else:
-            period = "1y"
+            # Determine period from dates
+            if start and end:
+                # For now, use a default period
+                # TODO: Implement date range filtering
+                period = "1y"
+            else:
+                period = "1y"
 
-        df = fetcher.get_stock_data(ticker, period=period)
+            df = fetcher.get_stock_data(ticker, period=period)
 
-        if df.empty:
-            console.print(f"[red]No data found for {ticker}[/red]")
-            raise typer.Exit(1)
+            if df.empty:
+                console.print(f"[red]No data found for {ticker}[/red]")
+                raise typer.Exit(1)
 
-        engine = BacktestEngine()
-        result = engine.run(df, strategy, initial_capital=initial)
+            engine = BacktestEngine()
+            result = engine.run(df, strategy, initial_capital=initial)
 
         # Display results
         console.print(f"\n[bold]Backtest Results: {strategy}[/]")
@@ -120,17 +118,16 @@ def paper_trade(
     ticker: str = typer.Option(..., "--ticker", "-t", help="Ticker to trade"),
 ):
     """Start paper trading with virtual money."""
-    console.print(f"[yellow]Starting paper trading...[/yellow]")
-
     try:
-        storage = Storage()
-        engine = PaperTradingEngine(
-            initial_balance=balance,
-            strategy=strategy,
-            storage=storage,
-        )
+        with console.status("[yellow]Starting paper trading...[/yellow]", spinner="dots"):
+            storage = Storage()
+            engine = PaperTradingEngine(
+                initial_balance=balance,
+                strategy=strategy,
+                storage=storage,
+            )
 
-        result = engine.start([ticker], duration=duration)
+            result = engine.start([ticker], duration=duration)
 
         console.print(f"\n[green]Paper trading started![/]")
         console.print(f"Ticker: {ticker}")
@@ -266,27 +263,28 @@ def market(
     popular_tickers = ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA", "TSLA", "META", "AMD"]
 
     try:
-        fetcher = MarketDataFetcher()
-        table = Table(show_header=True, header_style="bold magenta")
-        table.add_column("Ticker", style="cyan")
-        table.add_column("Price", justify="right")
-        table.add_column("Change %", justify="right")
+        with console.status("[yellow]Fetching market data...[/yellow]", spinner="dots"):
+            fetcher = MarketDataFetcher()
+            table = Table(show_header=True, header_style="bold magenta")
+            table.add_column("Ticker", style="cyan")
+            table.add_column("Price", justify="right")
+            table.add_column("Change %", justify="right")
 
-        for ticker in popular_tickers[:5]:  # Show top 5
-            try:
-                info = fetcher.get_stock_info(ticker)
-                price = info.get("currentPrice") or info.get("regularMarketPrice")
-                change_pct = info.get("previousClose") and (
-                    ((price - info["previousClose"]) / info["previousClose"]) * 100
-                    if price
-                    else 0
-                )
+            for ticker in popular_tickers[:5]:  # Show top 5
+                try:
+                    info = fetcher.get_stock_info(ticker)
+                    price = info.get("currentPrice") or info.get("regularMarketPrice")
+                    change_pct = info.get("previousClose") and (
+                        ((price - info["previousClose"]) / info["previousClose"]) * 100
+                        if price
+                        else 0
+                    )
 
-                if price:
-                    change_str = f"{change_pct:+.2f}%" if change_pct else "N/A"
-                    table.add_row(ticker, f"${price:.2f}", change_str)
-            except Exception:
-                table.add_row(ticker, "N/A", "N/A")
+                    if price:
+                        change_str = f"{change_pct:+.2f}%" if change_pct else "N/A"
+                        table.add_row(ticker, f"${price:.2f}", change_str)
+                except Exception:
+                    table.add_row(ticker, "N/A", "N/A")
 
         console.print(table)
         console.print("\n[dim]* Data from Yahoo Finance via yfinance[/dim]")
