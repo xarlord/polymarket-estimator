@@ -35,14 +35,16 @@ def analyze(
 
     try:
         fetcher = MarketDataFetcher()
-        df = fetcher.get_stock_data(ticker, period=period)
+        with console.status(f"[bold green]Fetching data for {ticker}...", spinner="dots"):
+            df = fetcher.get_stock_data(ticker, period=period)
 
         if df.empty:
             console.print(f"[red]No data found for {ticker}[/red]")
             raise typer.Exit(1)
 
         signal_gen = SignalGenerator()
-        signal = signal_gen.analyze_stock(ticker, df)
+        with console.status(f"[bold green]Generating signals for {ticker}...", spinner="dots"):
+            signal = signal_gen.analyze_stock(ticker, df)
 
         # Display signal
         signal_color = {
@@ -89,14 +91,16 @@ def backtest(
         else:
             period = "1y"
 
-        df = fetcher.get_stock_data(ticker, period=period)
+        with console.status(f"[bold green]Fetching data for {ticker}...", spinner="dots"):
+            df = fetcher.get_stock_data(ticker, period=period)
 
         if df.empty:
             console.print(f"[red]No data found for {ticker}[/red]")
             raise typer.Exit(1)
 
         engine = BacktestEngine()
-        result = engine.run(df, strategy, initial_capital=initial)
+        with console.status(f"[bold green]Running {strategy} backtest...", spinner="dots"):
+            result = engine.run(df, strategy, initial_capital=initial)
 
         # Display results
         console.print(f"\n[bold]Backtest Results: {strategy}[/]")
@@ -130,7 +134,8 @@ def paper_trade(
             storage=storage,
         )
 
-        result = engine.start([ticker], duration=duration)
+        with console.status("[bold green]Starting paper trading engine...", spinner="dots"):
+            result = engine.start([ticker], duration=duration)
 
         console.print(f"\n[green]Paper trading started![/]")
         console.print(f"Ticker: {ticker}")
@@ -138,7 +143,8 @@ def paper_trade(
         console.print(f"Initial Balance: ${balance:,.2f}")
 
         # Process the ticker once
-        signal_result = engine.process_ticker(ticker)
+        with console.status(f"[bold green]Processing {ticker}...", spinner="dots"):
+            signal_result = engine.process_ticker(ticker)
         if signal_result:
             console.print(f"\nSignal: {signal_result}")
 
@@ -272,21 +278,22 @@ def market(
         table.add_column("Price", justify="right")
         table.add_column("Change %", justify="right")
 
-        for ticker in popular_tickers[:5]:  # Show top 5
-            try:
-                info = fetcher.get_stock_info(ticker)
-                price = info.get("currentPrice") or info.get("regularMarketPrice")
-                change_pct = info.get("previousClose") and (
-                    ((price - info["previousClose"]) / info["previousClose"]) * 100
-                    if price
-                    else 0
-                )
+        with console.status("[bold green]Fetching market overview...", spinner="dots"):
+            for ticker in popular_tickers[:5]:  # Show top 5
+                try:
+                    info = fetcher.get_stock_info(ticker)
+                    price = info.get("currentPrice") or info.get("regularMarketPrice")
+                    change_pct = info.get("previousClose") and (
+                        ((price - info["previousClose"]) / info["previousClose"]) * 100
+                        if price
+                        else 0
+                    )
 
-                if price:
-                    change_str = f"{change_pct:+.2f}%" if change_pct else "N/A"
-                    table.add_row(ticker, f"${price:.2f}", change_str)
-            except Exception:
-                table.add_row(ticker, "N/A", "N/A")
+                    if price:
+                        change_str = f"{change_pct:+.2f}%" if change_pct else "N/A"
+                        table.add_row(ticker, f"${price:.2f}", change_str)
+                except Exception:
+                    table.add_row(ticker, "N/A", "N/A")
 
         console.print(table)
         console.print("\n[dim]* Data from Yahoo Finance via yfinance[/dim]")
