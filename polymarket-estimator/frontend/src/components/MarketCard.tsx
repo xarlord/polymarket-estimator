@@ -17,7 +17,15 @@ export function MarketCard({ market, momentumData, isLoadingMomentum }: MarketCa
   return (
     <>
       <div
+        role="button"
+        tabIndex={0}
         onClick={() => setShowDetail(true)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setShowDetail(true);
+          }
+        }}
         style={{
           backgroundColor: 'white',
           borderRadius: '8px',
