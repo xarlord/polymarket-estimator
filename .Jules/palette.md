@@ -1,0 +1,3 @@
+## $(date +%Y-%m-%d) - Keyboard Accessibility for Inline-styled React Components
+**Learning:** When making interactive `div` elements accessible (adding `role="button"`, `tabIndex={0}`, etc.) in components that rely purely on inline styles, you can implement focus states by managing a local `isFocused` state via `onFocus` and `onBlur` handlers, instead of attempting to add external CSS classes that might clash with the inline architecture.
+**Action:** Apply this pattern when adding keyboard focus indicators to legacy or heavily inline-styled components to maintain consistency and avoid external stylesheet dependencies.

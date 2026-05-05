@@ -13,11 +13,20 @@ interface MarketCardProps {
 
 export function MarketCard({ market, momentumData, isLoadingMomentum }: MarketCardProps) {
   const [showDetail, setShowDetail] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
 
   return (
     <>
       <div
+        role="button"
+        tabIndex={0}
         onClick={() => setShowDetail(true)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            setShowDetail(true)
+          }
+        }}
         style={{
           backgroundColor: 'white',
           borderRadius: '8px',
@@ -25,7 +34,9 @@ export function MarketCard({ market, momentumData, isLoadingMomentum }: MarketCa
           boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
           cursor: 'pointer',
           border: '1px solid #e5e7eb',
-          transition: 'box-shadow 0.2s ease',
+          outline: isFocused ? '2px solid #3b82f6' : 'none',
+          outlineOffset: '2px',
+          transition: 'box-shadow 0.2s ease, outline 0.2s ease',
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)'
@@ -33,6 +44,8 @@ export function MarketCard({ market, momentumData, isLoadingMomentum }: MarketCa
         onMouseLeave={(e) => {
           e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)'
         }}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
           <h3 style={{ margin: 0, flex: 1, fontSize: '1rem', color: '#111827' }}>
