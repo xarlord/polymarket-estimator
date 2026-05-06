@@ -159,7 +159,18 @@ export function WatchlistSection({
             )}
 
             {/* Market Card - wrap in div for click handling */}
-            <div onClick={() => handleMarketClick(market)}>
+            <div
+              onClick={() => handleMarketClick(market)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  handleMarketClick(market)
+                }
+              }}
+              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+            >
               <MarketCard market={market} history={history?.[market.id]} />
             </div>
           </div>
