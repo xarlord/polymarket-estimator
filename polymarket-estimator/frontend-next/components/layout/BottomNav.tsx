@@ -28,7 +28,7 @@ const iconMap: Record<string, LucideIcon> = {
 
 export function BottomNav({ items, currentPath, className }: BottomNavProps) {
   return (
-    <nav
+    <nav aria-label="Bottom Navigation"
       className={cn(
         'fixed bottom-0 left-0 right-0 border-t bg-background',
         'max-w-[430px] mx-auto',
@@ -42,7 +42,7 @@ export function BottomNav({ items, currentPath, className }: BottomNavProps) {
 
           return (
             <li key={item.href}>
-              <Link
+              <Link aria-label={item.label}
                 href={item.href}
                 className={cn(
                   'flex flex-col items-center gap-1',
