@@ -1,0 +1,3 @@
+## 2024-05-12 - Standardize Keyboard Navigation for Clickable Elements
+**Learning:** Found instances where custom interactive components (like clickable wrapper `div`s) were implemented using only `onClick` handlers, missing keyboard support for screen reader and keyboard navigation users. This creates an accessibility barrier where elements appear interactive but cannot be activated without a mouse.
+**Action:** When implementing custom clickable wrappers or converting non-interactive elements into buttons, always include `role="button"`, `tabIndex={0}`, and `onKeyDown` listeners (handling 'Enter' and 'Space') to ensure standard keyboard interaction and focusability, alongside proper focus indicators.
