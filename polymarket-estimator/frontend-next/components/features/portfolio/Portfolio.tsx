@@ -221,6 +221,13 @@ function PositionCard({
     onPositionClick?.(position)
   }
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      handleClick()
+    }
+  }
+
   const handleClose = (e: React.MouseEvent) => {
     e.stopPropagation()
     onCloseClick?.(position.id)
@@ -233,8 +240,12 @@ function PositionCard({
     <div
       data-testid={`position-card-${position.id}`}
       onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={0}
       className={cn(
         'bg-card border rounded-lg p-4 cursor-pointer transition-all hover:shadow-md',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
         onPositionClick && 'hover:border-primary/50'
       )}
     >
@@ -297,7 +308,11 @@ function PositionCard({
           <button
             data-testid={`close-${position.id}`}
             onClick={handleClose}
-            className="p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0"
+            aria-label="Close position"
+            className={cn(
+              "p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
+            )}
           >
             <X className="h-4 w-4 text-muted-foreground" />
           </button>

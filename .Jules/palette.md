@@ -1,0 +1,3 @@
+## 2024-05-13 - Keyboard Accessibility for Custom Interactive Elements
+**Learning:** Custom interactive elements (like `div`s functioning as buttons or list items) must include explicit keyboard support. This entails adding `role="button"` (or other appropriate roles), `tabIndex={0}`, an `onKeyDown` handler to capture 'Enter' and 'Space' key presses, and visible focus states (e.g., using Tailwind's `focus-visible` classes). This pattern was necessary for `PositionCard` in `Portfolio.tsx`.
+**Action:** When designing or refactoring clickable non-interactive HTML elements (like `div` or `span`), proactively verify and add comprehensive keyboard navigation and focus-visible styling to ensure full accessibility for screen reader and keyboard-only users.
