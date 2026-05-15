@@ -1,7 +1,7 @@
 """Tests for configuration module."""
 
-import os
-from unittest.mock import patch
+
+
 
 import pytest
 from pydantic import ValidationError
@@ -71,7 +71,7 @@ class TestSettings:
     async def test_jwt_settings(self):
         """Test JWT settings."""
         settings = Settings()
-        assert settings.jwt_secret == "your-secret-key-change-in-production"
+        assert settings.jwt_secret == "test-secret"
         assert settings.jwt_algorithm == "HS256"
         assert settings.jwt_expiration == 3600
 

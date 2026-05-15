@@ -2,16 +2,17 @@
 
 import asyncio
 import os
-import tempfile
-from pathlib import Path
 from typing import AsyncGenerator, Generator
 
 import pytest
+
+# Set required environment variables for tests
+os.environ["JWT_SECRET"] = "test-secret"
+# pylint: disable=wrong-import-position
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import StaticPool
 
 from app.core.database import Base
-from app.models import Market, OddsSnapshot, OrderBookSnapshot, Correlation, Signal, MomentumSnapshot
 
 
 # Use in-memory SQLite for tests
