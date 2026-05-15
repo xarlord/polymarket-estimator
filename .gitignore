@@ -62,3 +62,4 @@ Thumbs.db
 
 # Git worktrees
 .worktrees/
+coverage.xml
