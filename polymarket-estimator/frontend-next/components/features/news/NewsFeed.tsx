@@ -154,9 +154,17 @@ function NewsArticleCard({
 
   return (
     <article
+      role="button"
+      tabIndex={0}
       data-testid={`news-article-${article.id}`}
       onClick={handleClick}
-      className="bg-card border rounded-lg p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/50"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          handleClick()
+        }
+      }}
+      className="bg-card border rounded-lg p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       <div className="flex gap-4">
         {/* Thumbnail */}
