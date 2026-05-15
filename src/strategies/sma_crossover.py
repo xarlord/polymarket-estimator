@@ -1,6 +1,5 @@
 """SMA (Simple Moving Average) crossover trading strategy."""
 
-from datetime import datetime
 from typing import Dict
 
 import pandas as pd
