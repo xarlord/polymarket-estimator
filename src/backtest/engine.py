@@ -4,6 +4,7 @@ from datetime import datetime
 from typing import Dict, List, Optional
 
 import pandas as pd
+import numpy as np
 
 from src.analysis.indicators import add_all_indicators
 from src.strategies.base import Action, BaseStrategy, StrategyResult
@@ -23,7 +24,6 @@ class BacktestEngine:
 
     def __init__(self):
         """Initialize backtest engine."""
-        pass
 
     def run(
         self,
@@ -91,28 +91,22 @@ class BacktestEngine:
         Returns:
             Maximum drawdown as percentage
         """
-        peak = strategy.initial_capital
-        max_dd = 0.0
+        if df.empty:
+            return 0.0
 
-        # Simple implementation - track equity curve
-        equity = strategy.initial_capital
+        # Vectorized implementation - track equity curve
         position = 0
 
-        for _, row in df.iterrows():
-            price = row["Close"]
-            if position > 0:
-                equity = strategy.cash + (position * price)
-            else:
-                equity = strategy.cash
+        if position > 0:
+            equities = strategy.cash + (position * df["Close"].to_numpy())
+        else:
+            equities = np.full(len(df), strategy.cash)
 
-            if equity > peak:
-                peak = equity
+        running_peak = np.maximum.accumulate(equities)
+        running_peak = np.maximum(running_peak, strategy.initial_capital)
 
-            drawdown = (peak - equity) / peak
-            if drawdown > max_dd:
-                max_dd = drawdown
-
-        return max_dd
+        drawdowns = (running_peak - equities) / running_peak
+        return float(drawdowns.max()) if len(drawdowns) > 0 else 0.0
 
     def _calculate_sharpe_ratio(self, trades: List) -> float:
         """
