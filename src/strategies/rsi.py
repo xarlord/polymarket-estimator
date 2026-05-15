@@ -1,6 +1,5 @@
 """RSI (Relative Strength Index) trading strategy."""
 
-from datetime import datetime
 from typing import Dict
 
 import pandas as pd
