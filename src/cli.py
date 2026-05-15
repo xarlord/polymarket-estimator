@@ -1,6 +1,7 @@
 """NASDAQ Trading Bot CLI - Main entry point."""
 
 from typing import Optional
+import concurrent.futures
 
 import typer
 from rich.console import Console
@@ -272,9 +273,22 @@ def market(
         table.add_column("Price", justify="right")
         table.add_column("Change %", justify="right")
 
-        for ticker in popular_tickers[:5]:  # Show top 5
+        def fetch_info(ticker):
             try:
                 info = fetcher.get_stock_info(ticker)
+                return ticker, info
+            except Exception:
+                return ticker, None
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+            results = list(executor.map(fetch_info, popular_tickers[:5]))
+
+        for ticker, info in results:
+            if info is None:
+                table.add_row(ticker, "N/A", "N/A")
+                continue
+
+            try:
                 price = info.get("currentPrice") or info.get("regularMarketPrice")
                 change_pct = info.get("previousClose") and (
                     ((price - info["previousClose"]) / info["previousClose"]) * 100
