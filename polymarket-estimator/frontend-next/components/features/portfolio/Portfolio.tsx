@@ -237,6 +237,14 @@ function PositionCard({
         'bg-card border rounded-lg p-4 cursor-pointer transition-all hover:shadow-md',
         onPositionClick && 'hover:border-primary/50'
       )}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          handleClick()
+        }
+      }}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
@@ -298,6 +306,7 @@ function PositionCard({
             data-testid={`close-${position.id}`}
             onClick={handleClose}
             className="p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0"
+            aria-label={`Close position for ${position.marketQuestion}`}
           >
             <X className="h-4 w-4 text-muted-foreground" />
           </button>
