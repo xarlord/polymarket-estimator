@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import ConfigDict, Field, field_validator, model_validator, ValidationInfo
+from pydantic import ConfigDict, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings
 
 
@@ -84,7 +84,6 @@ class Settings(BaseSettings):
 
     # JWT (for future authentication)
     jwt_secret: str = Field(
-        default="your-secret-key-change-in-production",
         description="JWT secret key"
     )
     jwt_algorithm: str = Field(
