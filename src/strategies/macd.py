@@ -1,6 +1,5 @@
 """MACD (Moving Average Convergence Divergence) trading strategy."""
 
-from datetime import datetime
 from typing import Dict
 
 import pandas as pd
