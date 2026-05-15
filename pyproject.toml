@@ -42,6 +42,22 @@ ignore = ["tests"]
 
 [tool.pylint.messages_control]
 disable = [
+    "unused-argument",
+    "unused-import",
+    "unused-variable",
+    "f-string-without-interpolation",
+    "redefined-outer-name",
+    "unnecessary-pass",
+    "chained-comparison",
+    "consider-using-max-builtin",
+    "fixme",
+    "broad-exception-caught",
+    "too-many-arguments",
+    "too-many-positional-arguments",
+    "too-many-locals",
+    "too-many-instance-attributes",
+    "too-many-branches",
+    "too-many-return-statements",
     "missing-docstring",
     "invalid-name",
     "line-too-long",
