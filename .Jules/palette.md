@@ -1,0 +1,3 @@
+## 2024-05-16 - Add keyboard support for custom interactive card components
+**Learning:** Found a common pattern where clickable `div` components (e.g., `NotificationCard`) lacked keyboard support (focus, enter/space handling), making them inaccessible to keyboard users. Using `onClick` without appropriate semantic roles and `tabIndex` prevents non-mouse interactions.
+**Action:** Always ensure that custom interactive components (like cards or rows with `onClick` handlers) include `role="button"`, `tabIndex={0}`, and `onKeyDown` handlers for Space and Enter keys, along with `focus-visible` styles.
