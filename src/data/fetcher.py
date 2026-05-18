@@ -1,8 +1,5 @@
 """Market data fetching module using yfinance."""
 
-from datetime import datetime, timedelta
-from typing import Optional
-
 import pandas as pd
 import yfinance as yf
 
