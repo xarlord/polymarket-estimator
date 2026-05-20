@@ -165,6 +165,7 @@ export function Notifications({
         {showMarkAllRead && onMarkAllAsRead && unreadCount > 0 && (
           <button
             role="button"
+            aria-label="Mark all notifications as read"
             onClick={onMarkAllAsRead}
             className="text-xs text-primary hover:bg-primary/10 px-2 py-1 rounded transition-colors"
           >
@@ -298,6 +299,7 @@ function NotificationCard({
         {showDismiss && onDismiss && (
           <button
             data-testid={`dismiss-${notification.id}`}
+            aria-label="Dismiss notification"
             onClick={handleDismiss}
             className="p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0"
           >

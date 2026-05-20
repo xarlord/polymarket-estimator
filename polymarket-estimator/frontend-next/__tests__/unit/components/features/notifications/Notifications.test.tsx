@@ -189,7 +189,7 @@ describe('Notifications', () => {
       />
     )
 
-    const markAllButton = screen.getByRole('button', { name: /mark all as read/i })
+    const markAllButton = screen.getByRole('button', { name: /mark all notifications as read/i })
     await user.click(markAllButton)
 
     expect(onMarkAllAsRead).toHaveBeenCalled()
