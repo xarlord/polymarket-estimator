@@ -250,10 +250,18 @@ function NotificationCard({
     <div
       data-testid={`notification-${notification.id}`}
       onClick={handleClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={(e) => {
+        if (onClick && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault()
+          handleClick()
+        }
+      }}
       className={cn(
-        'bg-card border rounded-lg p-4 cursor-pointer transition-all hover:shadow-md relative',
+        'bg-card border rounded-lg p-4 cursor-pointer transition-all hover:shadow-md relative outline-none',
         !notification.read && 'border-primary/30 bg-primary/5',
-        onClick && 'hover:border-primary/50'
+        onClick && 'hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1'
       )}
     >
       {/* Unread indicator */}
@@ -299,9 +307,11 @@ function NotificationCard({
           <button
             data-testid={`dismiss-${notification.id}`}
             onClick={handleDismiss}
-            className="p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0"
+            aria-label="Dismiss notification"
+            title="Dismiss"
+            className="p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <X className="h-4 w-4 text-muted-foreground" />
+            <X className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
           </button>
         )}
       </div>
