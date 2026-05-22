@@ -120,6 +120,8 @@ export function Settings({
             </button>
             <button
               onClick={onLogout}
+              aria-label="Log Out"
+              title="Log Out"
               className="px-4 py-2 text-sm font-medium text-destructive border border-destructive/20 rounded-lg hover:bg-destructive/10 transition-colors"
             >
               <LogOut className="h-4 w-4" />
