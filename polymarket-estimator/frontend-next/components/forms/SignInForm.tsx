@@ -104,9 +104,9 @@ export function SignInForm({ onSubmit, className }: SignInFormProps) {
           />
           <button
             type="button"
-            aria-label={showPassword ? 'Hide' : 'Show'}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
           >
             {showPassword ? (
               <EyeOff className="h-5 w-5" />
