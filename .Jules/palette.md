@@ -1,0 +1,3 @@
+## 2024-05-24 - Interactive Element Visual Verification via DOM
+**Learning:** Due to pre-existing build/resolution issues in the `frontend-next` project (specifically regarding `@/lib/utils`), starting the Next.js dev server or running full tests fails out-of-the-box. This blocked standard visual verification of small UI changes (like testing button focus rings).
+**Action:** For micro-UX improvements on isolated interactive elements under these conditions, inject the component's HTML/CSS representation directly into an isolated playwright `setContent` script to safely verify specific states (e.g., keyboard focus states, outlines) without fighting project-wide broken dependencies.
