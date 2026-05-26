@@ -37,10 +37,12 @@ export function TopBar({
             <button
               onClick={onBack}
               aria-label="Go back"
+              title="Go back"
               className={cn(
                 'flex h-8 w-8 items-center justify-center rounded-full',
                 'hover:bg-accent',
-                'transition-colors'
+                'transition-colors',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-background'
               )}
             >
               <ArrowLeft className="h-5 w-5" />
@@ -55,9 +57,11 @@ export function TopBar({
             className={cn(
               'flex h-8 w-8 items-center justify-center rounded-full',
               'hover:bg-accent',
-              'transition-colors'
+              'transition-colors',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-background'
             )}
             aria-label={actionLabel}
+            title={actionLabel}
           >
             <MoreHorizontal className="h-5 w-5" />
           </button>

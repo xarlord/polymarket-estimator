@@ -48,6 +48,7 @@ export function BottomNav({ items, currentPath, className }: BottomNavProps) {
                   'flex flex-col items-center gap-1',
                   'px-4 py-2 rounded-lg',
                   'transition-colors',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-background',
                   isActive
                     ? 'text-primary'
                     : 'text-muted-foreground hover:text-foreground'
