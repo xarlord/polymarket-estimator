@@ -4,7 +4,7 @@
  */
 'use client'
 
-import { TrendingUp, TrendingDown, Minus } from 'lucide-react'
+import { TrendingUp, TrendingDown, Minus, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -106,16 +106,47 @@ export function TradingBar({
           <label htmlFor="shares-input" className="text-muted-foreground">
             Shares:
           </label>
-          <input
-            id="shares-input"
-            type="number"
-            role="spinbutton"
-            aria-label="shares"
-            min={1}
-            value={shares}
-            onChange={handleSharesChange}
-            className="w-20 px-2 py-1 border rounded text-center"
-          />
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={() => setShares((prev) => Math.max(1, Number(prev) - 1))}
+              disabled={shares <= 1}
+              aria-label="Decrease shares"
+              className={cn(
+                'flex items-center justify-center h-8 w-8 rounded-l border border-r-0',
+                'bg-muted/50 hover:bg-muted transition-colors',
+                'focus:outline-none focus:ring-2 focus:ring-primary focus:z-10',
+                shares <= 1 && 'opacity-50 cursor-not-allowed'
+              )}
+            >
+              <Minus className="h-3 w-3" />
+            </button>
+            <input
+              id="shares-input"
+              type="number"
+              role="spinbutton"
+              aria-label="shares"
+              min={1}
+              value={shares}
+              onChange={handleSharesChange}
+              className={cn(
+                'w-16 h-8 px-2 border text-center appearance-none',
+                'focus:outline-none focus:ring-2 focus:ring-primary focus:z-10'
+              )}
+            />
+            <button
+              type="button"
+              onClick={() => setShares((prev) => Number(prev) + 1)}
+              aria-label="Increase shares"
+              className={cn(
+                'flex items-center justify-center h-8 w-8 rounded-r border border-l-0',
+                'bg-muted/50 hover:bg-muted transition-colors',
+                'focus:outline-none focus:ring-2 focus:ring-primary focus:z-10'
+              )}
+            >
+              <Plus className="h-3 w-3" />
+            </button>
+          </div>
           <span className="text-muted-foreground">
             Total: {formatDollars(totalCost)}
           </span>
