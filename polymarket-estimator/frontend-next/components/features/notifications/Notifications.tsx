@@ -164,9 +164,8 @@ export function Notifications({
         </div>
         {showMarkAllRead && onMarkAllAsRead && unreadCount > 0 && (
           <button
-            role="button"
             onClick={onMarkAllAsRead}
-            className="text-xs text-primary hover:bg-primary/10 px-2 py-1 rounded transition-colors"
+            className="text-xs text-primary hover:bg-primary/10 px-2 py-1 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Mark All as Read
           </button>
@@ -246,12 +245,23 @@ function NotificationCard({
     onDismiss?.(notification.id)
   }
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      handleClick()
+    }
+  }
+
   return (
     <div
       data-testid={`notification-${notification.id}`}
       onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={0}
       className={cn(
         'bg-card border rounded-lg p-4 cursor-pointer transition-all hover:shadow-md relative',
+        'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
         !notification.read && 'border-primary/30 bg-primary/5',
         onClick && 'hover:border-primary/50'
       )}
@@ -299,7 +309,8 @@ function NotificationCard({
           <button
             data-testid={`dismiss-${notification.id}`}
             onClick={handleDismiss}
-            className="p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0"
+            aria-label="Dismiss notification"
+            className="p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <X className="h-4 w-4 text-muted-foreground" />
           </button>
