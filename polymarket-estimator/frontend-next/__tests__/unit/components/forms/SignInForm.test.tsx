@@ -17,7 +17,9 @@ describe('SignInForm', () => {
     render(<SignInForm />)
 
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument()
-    expect(screen.getByLabelText(/password/i)).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: /email/i })).toBeInTheDocument()
+    // password input isn't a generic textbox role, so we get by label text with exact false to avoid matching the "Show password" button
+    expect(screen.getByLabelText(/^Password\s*\*/)).toBeInTheDocument()
   })
 
   it('renders sign in button', () => {
