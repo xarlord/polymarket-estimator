@@ -1,0 +1,3 @@
+## 2026-06-04 - Form Validation Accessibility
+**Learning:** Forms using `react-hook-form` in this app lacked explicit programmatic linking for error states (missing `aria-invalid` and `aria-describedby` pointing to error IDs with `role="alert"`). They also lacked distinct focus states for erroneous fields to visually communicate issues.
+**Action:** Always verify that input fields dynamically link to their respective error messages using `aria-describedby` when an error is present, apply `aria-invalid`, and ensure the error messages have an ID and `role="alert"`. Additionally, enhance the error field's `focus:ring` styling to indicate an error state (e.g. `focus:ring-destructive`).
