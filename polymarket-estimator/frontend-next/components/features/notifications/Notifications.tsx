@@ -241,6 +241,13 @@ function NotificationCard({
     onClick?.(notification)
   }
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      handleClick()
+    }
+  }
+
   const handleDismiss = (e: React.MouseEvent) => {
     e.stopPropagation()
     onDismiss?.(notification.id)
@@ -250,10 +257,13 @@ function NotificationCard({
     <div
       data-testid={`notification-${notification.id}`}
       onClick={handleClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? handleKeyDown : undefined}
       className={cn(
         'bg-card border rounded-lg p-4 cursor-pointer transition-all hover:shadow-md relative',
         !notification.read && 'border-primary/30 bg-primary/5',
-        onClick && 'hover:border-primary/50'
+        onClick && 'hover:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary'
       )}
     >
       {/* Unread indicator */}
@@ -299,7 +309,8 @@ function NotificationCard({
           <button
             data-testid={`dismiss-${notification.id}`}
             onClick={handleDismiss}
-            className="p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0"
+            aria-label="Dismiss notification"
+            className="p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-primary"
           >
             <X className="h-4 w-4 text-muted-foreground" />
           </button>
