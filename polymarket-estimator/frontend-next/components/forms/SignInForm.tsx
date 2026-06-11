@@ -70,16 +70,18 @@ export function SignInForm({ onSubmit, className }: SignInFormProps) {
           type="email"
           placeholder="you@example.com"
           aria-label="Email"
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "email-error" : undefined}
           className={cn(
             'w-full px-3 py-2 rounded-md border',
             'bg-background',
             'focus:outline-none focus:ring-2 focus:ring-primary',
-            errors.email && 'border-destructive'
+            errors.email && 'border-destructive focus:ring-destructive'
           )}
           {...register('email')}
         />
         {errors.email && (
-          <p className="text-sm text-destructive">{errors.email.message}</p>
+          <p id="email-error" role="alert" className="text-sm text-destructive">{errors.email.message}</p>
         )}
       </div>
 
@@ -94,11 +96,13 @@ export function SignInForm({ onSubmit, className }: SignInFormProps) {
             type={showPassword ? 'text' : 'password'}
             placeholder="Enter your password"
             aria-label="Password"
+            aria-invalid={!!errors.password}
+            aria-describedby={errors.password ? "password-error" : undefined}
             className={cn(
               'w-full px-3 py-2 pr-10 rounded-md border',
               'bg-background',
               'focus:outline-none focus:ring-2 focus:ring-primary',
-              errors.password && 'border-destructive'
+              errors.password && 'border-destructive focus:ring-destructive'
             )}
             {...register('password')}
           />
@@ -116,13 +120,13 @@ export function SignInForm({ onSubmit, className }: SignInFormProps) {
           </button>
         </div>
         {errors.password && (
-          <p className="text-sm text-destructive">{errors.password.message}</p>
+          <p id="password-error" role="alert" className="text-sm text-destructive">{errors.password.message}</p>
         )}
       </div>
 
       {/* Error Message */}
       {error && (
-        <div className="p-3 rounded-md bg-destructive/10 text-destructive text-sm">
+        <div role="alert" className="p-3 rounded-md bg-destructive/10 text-destructive text-sm">
           {error}
         </div>
       )}
