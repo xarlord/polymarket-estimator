@@ -1,0 +1,3 @@
+## 2024-06-24 - Form Validation Accessibility
+**Learning:** For React Hook Form validation, simply displaying an error message string below the input isn't enough for screen reader and keyboard-first users. They need immediate semantic linkages and visual focus feedback.
+**Action:** When implementing form validation, always link inputs to their errors using `aria-describedby` and `aria-invalid={!!error}`. Ensure error messages have an `id` and `role="alert"`. Additionally, enhance the input's focus state (e.g. `focus:ring-destructive`) when it is in an error state to provide clear visual feedback during keyboard navigation.
