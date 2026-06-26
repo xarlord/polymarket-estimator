@@ -16,8 +16,8 @@ describe('SignInForm', () => {
   it('renders email and password inputs', () => {
     render(<SignInForm />)
 
-    expect(screen.getByLabelText(/email/i)).toBeInTheDocument()
-    expect(screen.getByLabelText(/password/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Email$/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Password$/i)).toBeInTheDocument()
   })
 
   it('renders sign in button', () => {
@@ -89,7 +89,7 @@ describe('SignInForm', () => {
     render(<SignInForm />)
 
     const passwordInput = screen.getByPlaceholderText(/enter your password/i)
-    const toggleButton = screen.getByRole('button', { name: /show/i })
+    const toggleButton = screen.getByRole('button', { name: /show password/i })
 
     // Initially password is hidden
     expect(passwordInput).toHaveAttribute('type', 'password')
