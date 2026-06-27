@@ -299,6 +299,7 @@ function NotificationCard({
           <button
             data-testid={`dismiss-${notification.id}`}
             onClick={handleDismiss}
+            aria-label="Dismiss notification"
             className="p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0"
           >
             <X className="h-4 w-4 text-muted-foreground" />
