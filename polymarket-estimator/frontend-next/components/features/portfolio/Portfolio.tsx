@@ -297,6 +297,7 @@ function PositionCard({
           <button
             data-testid={`close-${position.id}`}
             onClick={handleClose}
+            aria-label="Close position"
             className="p-1 rounded-md hover:bg-accent transition-colors flex-shrink-0"
           >
             <X className="h-4 w-4 text-muted-foreground" />
