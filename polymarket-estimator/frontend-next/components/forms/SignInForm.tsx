@@ -73,13 +73,17 @@ export function SignInForm({ onSubmit, className }: SignInFormProps) {
           className={cn(
             'w-full px-3 py-2 rounded-md border',
             'bg-background',
-            'focus:outline-none focus:ring-2 focus:ring-primary',
-            errors.email && 'border-destructive'
+            'focus:outline-none focus:ring-2',
+            errors.email ? 'border-destructive focus:ring-destructive' : 'focus:ring-primary'
           )}
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "email-error" : undefined}
           {...register('email')}
         />
         {errors.email && (
-          <p className="text-sm text-destructive">{errors.email.message}</p>
+          <p id="email-error" role="alert" className="text-sm text-destructive">
+            {errors.email.message}
+          </p>
         )}
       </div>
 
@@ -97,16 +101,18 @@ export function SignInForm({ onSubmit, className }: SignInFormProps) {
             className={cn(
               'w-full px-3 py-2 pr-10 rounded-md border',
               'bg-background',
-              'focus:outline-none focus:ring-2 focus:ring-primary',
-              errors.password && 'border-destructive'
+              'focus:outline-none focus:ring-2',
+              errors.password ? 'border-destructive focus:ring-destructive' : 'focus:ring-primary'
             )}
+            aria-invalid={!!errors.password}
+            aria-describedby={errors.password ? "password-error" : undefined}
             {...register('password')}
           />
           <button
             type="button"
-            aria-label={showPassword ? 'Hide' : 'Show'}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary rounded-md"
           >
             {showPassword ? (
               <EyeOff className="h-5 w-5" />
@@ -116,7 +122,9 @@ export function SignInForm({ onSubmit, className }: SignInFormProps) {
           </button>
         </div>
         {errors.password && (
-          <p className="text-sm text-destructive">{errors.password.message}</p>
+          <p id="password-error" role="alert" className="text-sm text-destructive">
+            {errors.password.message}
+          </p>
         )}
       </div>
 
