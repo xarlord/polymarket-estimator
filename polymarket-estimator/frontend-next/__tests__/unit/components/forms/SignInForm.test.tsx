@@ -17,7 +17,7 @@ describe('SignInForm', () => {
     render(<SignInForm />)
 
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument()
-    expect(screen.getByLabelText(/password/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Password$/i)).toBeInTheDocument()
   })
 
   it('renders sign in button', () => {
