@@ -16,8 +16,8 @@ describe('SignInForm', () => {
   it('renders email and password inputs', () => {
     render(<SignInForm />)
 
-    expect(screen.getByLabelText(/email/i)).toBeInTheDocument()
-    expect(screen.getByLabelText(/password/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^email$/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^password$/i)).toBeInTheDocument()
   })
 
   it('renders sign in button', () => {
@@ -42,7 +42,7 @@ describe('SignInForm', () => {
     const user = userEvent.setup()
     render(<SignInForm />)
 
-    const emailInput = screen.getByLabelText(/email/i)
+    const emailInput = screen.getByLabelText(/^email$/i)
     await user.type(emailInput, 'invalid-email')
     await user.tab()
 
@@ -55,7 +55,7 @@ describe('SignInForm', () => {
     const user = userEvent.setup()
     render(<SignInForm />)
 
-    const emailInput = screen.getByLabelText(/email/i)
+    const emailInput = screen.getByLabelText(/^email$/i)
     await user.type(emailInput, 'test@example.com')
 
     const submitButton = screen.getByRole('button', { name: /^Sign In$/i })
@@ -72,7 +72,7 @@ describe('SignInForm', () => {
 
     render(<SignInForm onSubmit={onSubmit} />)
 
-    await user.type(screen.getByLabelText(/email/i), 'test@example.com')
+    await user.type(screen.getByLabelText(/^email$/i), 'test@example.com')
     await user.type(screen.getByPlaceholderText(/enter your password/i), 'password123')
     await user.click(screen.getByRole('button', { name: /^Sign In$/i }))
 
@@ -109,7 +109,7 @@ describe('SignInForm', () => {
 
     render(<SignInForm onSubmit={onSubmit} />)
 
-    await user.type(screen.getByLabelText(/email/i), 'test@example.com')
+    await user.type(screen.getByLabelText(/^email$/i), 'test@example.com')
     await user.type(screen.getByPlaceholderText(/enter your password/i), 'password123')
     await user.click(screen.getByRole('button', { name: /^Sign In$/i }))
 
@@ -127,7 +127,7 @@ describe('SignInForm', () => {
 
     render(<SignInForm onSubmit={onSubmit} />)
 
-    await user.type(screen.getByLabelText(/email/i), 'test@example.com')
+    await user.type(screen.getByLabelText(/^email$/i), 'test@example.com')
     await user.type(screen.getByPlaceholderText(/enter your password/i), 'wrong-password')
     await user.click(screen.getByRole('button', { name: /^Sign In$/i }))
 

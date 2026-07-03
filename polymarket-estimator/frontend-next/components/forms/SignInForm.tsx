@@ -69,17 +69,20 @@ export function SignInForm({ onSubmit, className }: SignInFormProps) {
           id="email"
           type="email"
           placeholder="you@example.com"
-          aria-label="Email"
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? 'email-error' : undefined}
           className={cn(
             'w-full px-3 py-2 rounded-md border',
             'bg-background',
             'focus:outline-none focus:ring-2 focus:ring-primary',
-            errors.email && 'border-destructive'
+            errors.email && 'border-destructive focus:ring-destructive'
           )}
           {...register('email')}
         />
         {errors.email && (
-          <p className="text-sm text-destructive">{errors.email.message}</p>
+          <p id="email-error" role="alert" className="text-sm text-destructive">
+            {errors.email.message}
+          </p>
         )}
       </div>
 
@@ -93,36 +96,39 @@ export function SignInForm({ onSubmit, className }: SignInFormProps) {
             id="password"
             type={showPassword ? 'text' : 'password'}
             placeholder="Enter your password"
-            aria-label="Password"
+            aria-invalid={!!errors.password}
+            aria-describedby={errors.password ? 'password-error' : undefined}
             className={cn(
               'w-full px-3 py-2 pr-10 rounded-md border',
               'bg-background',
               'focus:outline-none focus:ring-2 focus:ring-primary',
-              errors.password && 'border-destructive'
+              errors.password && 'border-destructive focus:ring-destructive'
             )}
             {...register('password')}
           />
           <button
             type="button"
-            aria-label={showPassword ? 'Hide' : 'Show'}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 rounded-sm"
           >
             {showPassword ? (
-              <EyeOff className="h-5 w-5" />
+              <EyeOff className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <Eye className="h-5 w-5" />
+              <Eye className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
         </div>
         {errors.password && (
-          <p className="text-sm text-destructive">{errors.password.message}</p>
+          <p id="password-error" role="alert" className="text-sm text-destructive">
+            {errors.password.message}
+          </p>
         )}
       </div>
 
       {/* Error Message */}
       {error && (
-        <div className="p-3 rounded-md bg-destructive/10 text-destructive text-sm">
+        <div role="alert" className="p-3 rounded-md bg-destructive/10 text-destructive text-sm">
           {error}
         </div>
       )}

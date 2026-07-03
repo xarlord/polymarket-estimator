@@ -1,0 +1,3 @@
+## 2026-07-03 - React Hook Form Accessibility
+**Learning:** By default, simple error messages in `react-hook-form` setups lack proper screen reader associations. While input border colors turn destructive (red), keyboard and screen reader users may not perceive the error context or visually locate the field with focus if the focus state doesn't reflect the error.
+**Action:** Always link form inputs to their error messages using `aria-invalid={!!errors.field}` and `aria-describedby={errors.field ? 'field-error' : undefined}`. Ensure error messages have an `id` and `role="alert"`. Additionally, add `focus:ring-destructive` alongside `border-destructive` so that the error state remains visually distinct when the input has focus.
